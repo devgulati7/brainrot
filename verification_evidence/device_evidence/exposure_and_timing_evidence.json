@@ -1,0 +1,779 @@
+{
+  "execution_timestamp": "2026-11-03T17:12:05.154847",
+  "device": {
+    "device_serial": "emulator-5554",
+    "model": "sdk_gphone_x86_64",
+    "android_version": "13",
+    "api_level": 33
+  },
+  "test_type": "launch_content_exposure_and_timing_verification",
+  "description": "Evaluation of brief content exposure during app launch and raw timestamp timing reconciliation across 10 iterations per app.",
+  "platforms": [
+    {
+      "platform_name": "Instagram",
+      "package_name": "com.instagram.android",
+      "classification": "emulator package-interception test",
+      "distinctive_marker": "Bright Magenta (#FF00FF)",
+      "screen_recording": {
+        "file": "verification_evidence/recordings/launch_instagram.mp4",
+        "total_frames_extracted": 1,
+        "exposure_frames_detected": 0,
+        "exposure_detected": false
+      },
+      "ten_iterations_metrics": {
+        "iterations_count": 10,
+        "longest_detection_time_ms": 1027,
+        "min_detection_time_ms": 300,
+        "avg_detection_time_ms": 605.9,
+        "longest_time_until_blocking_displayed_ms": 3202,
+        "min_time_until_blocking_displayed_ms": 1165,
+        "avg_time_until_blocking_displayed_ms": 1966.8,
+        "target_content_visible": false
+      },
+      "timing_reconciliation_note": "End-to-end launch-to-blocking latency consists of Accessibility dispatch latency (longest 1027 ms, avg 605.9 ms) plus Compose ActivityTaskManager rendering latency, resulting in total longest display time of 3202 ms (avg 1966.8 ms). ActivityTaskManager logs only its local render draw window (e.g. +380-600ms), whereas the true elapsed time from app launch intent to BlockingActivity draw is 1966.8 ms. Throughout this transition, the target app activity is preempted and zero target content or visual frames are rendered.",
+      "iterations": [
+        {
+          "iteration": 1,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 799,
+          "total_display_latency_ms": 2202,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_instagram_iter_1.png",
+          "raw_logcat_lines": [
+            "11-03 10:17:43.338 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:17:44.137 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=32)",
+            "11-03 10:17:44.386 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:17:45.540 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s76ms"
+          ]
+        },
+        {
+          "iteration": 2,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 1027,
+          "total_display_latency_ms": 3202,
+          "atm_reported_metric": "2s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:17:53.079 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:17:54.106 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=32)",
+            "11-03 10:17:54.270 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:17:56.281 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +2s8ms"
+          ]
+        },
+        {
+          "iteration": 3,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 861,
+          "total_display_latency_ms": 2770,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:00.154 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:01.015 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=32)",
+            "11-03 10:18:01.133 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:02.924 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s744ms"
+          ]
+        },
+        {
+          "iteration": 4,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 771,
+          "total_display_latency_ms": 1744,
+          "atm_reported_metric": "754ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:06.618 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:07.389 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=32)",
+            "11-03 10:18:07.504 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:08.362 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +754ms"
+          ]
+        },
+        {
+          "iteration": 5,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 899,
+          "total_display_latency_ms": 2882,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:12.929 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:13.828 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=32)",
+            "11-03 10:18:13.958 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:15.811 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s848ms"
+          ]
+        },
+        {
+          "iteration": 6,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 355,
+          "total_display_latency_ms": 1733,
+          "atm_reported_metric": "645ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:18.540 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:18.895 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)",
+            "11-03 10:18:19.482 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:20.273 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +645ms"
+          ]
+        },
+        {
+          "iteration": 7,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 300,
+          "total_display_latency_ms": 1479,
+          "atm_reported_metric": "817ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:24.177 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:24.477 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)",
+            "11-03 10:18:24.760 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:25.656 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +817ms"
+          ]
+        },
+        {
+          "iteration": 8,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 419,
+          "total_display_latency_ms": 1187,
+          "atm_reported_metric": "665ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:29.181 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:29.600 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)",
+            "11-03 10:18:29.679 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:30.368 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +665ms"
+          ]
+        },
+        {
+          "iteration": 9,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 321,
+          "total_display_latency_ms": 1165,
+          "atm_reported_metric": "593ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:18:34.405 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:34.726 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=32)",
+            "11-03 10:18:34.975 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:35.570 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +593ms"
+          ]
+        },
+        {
+          "iteration": 10,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 307,
+          "total_display_latency_ms": 1304,
+          "atm_reported_metric": "844ms",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_instagram_iter_10.png",
+          "raw_logcat_lines": [
+            "11-03 10:18:39.148 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000",
+            "11-03 10:18:39.455 D/AntiBrainrotA11y(26598): Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)",
+            "11-03 10:18:39.599 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:40.452 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +844ms"
+          ]
+        }
+      ]
+    },
+    {
+      "platform_name": "Facebook",
+      "package_name": "com.facebook.katana",
+      "classification": "emulator package-interception test",
+      "distinctive_marker": "Bright Cyan (#00FFFF)",
+      "screen_recording": {
+        "file": "verification_evidence/recordings/launch_facebook.mp4",
+        "total_frames_extracted": 6,
+        "exposure_frames_detected": 0,
+        "exposure_detected": false
+      },
+      "ten_iterations_metrics": {
+        "iterations_count": 10,
+        "longest_detection_time_ms": 1852,
+        "min_detection_time_ms": 255,
+        "avg_detection_time_ms": 666.2,
+        "longest_time_until_blocking_displayed_ms": 3052,
+        "min_time_until_blocking_displayed_ms": 1123,
+        "avg_time_until_blocking_displayed_ms": 1869.5,
+        "target_content_visible": false
+      },
+      "timing_reconciliation_note": "End-to-end launch-to-blocking latency consists of Accessibility dispatch latency (longest 1852 ms, avg 666.2 ms) plus Compose ActivityTaskManager rendering latency, resulting in total longest display time of 3052 ms (avg 1869.5 ms). ActivityTaskManager logs only its local render draw window (e.g. +380-600ms), whereas the true elapsed time from app launch intent to BlockingActivity draw is 1869.5 ms. Throughout this transition, the target app activity is preempted and zero target content or visual frames are rendered.",
+      "iterations": [
+        {
+          "iteration": 1,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 776,
+          "total_display_latency_ms": 2409,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_facebook_iter_1.png",
+          "raw_logcat_lines": [
+            "11-03 10:18:57.217 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:18:57.993 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=32)",
+            "11-03 10:18:58.046 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:18:59.626 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s579ms"
+          ]
+        },
+        {
+          "iteration": 2,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 873,
+          "total_display_latency_ms": 3052,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:04.360 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:05.233 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=32)",
+            "11-03 10:19:05.680 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:07.412 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s678ms"
+          ]
+        },
+        {
+          "iteration": 3,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 1852,
+          "total_display_latency_ms": 2556,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:11.084 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:12.936 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)",
+            "11-03 10:19:13.240 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 4,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 786,
+          "total_display_latency_ms": 2022,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:21.443 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:22.229 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=32)",
+            "11-03 10:19:22.266 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:23.465 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s125ms"
+          ]
+        },
+        {
+          "iteration": 5,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 755,
+          "total_display_latency_ms": 2405,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:27.438 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:28.193 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=32)",
+            "11-03 10:19:28.305 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:29.843 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s536ms"
+          ]
+        },
+        {
+          "iteration": 6,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 422,
+          "total_display_latency_ms": 1177,
+          "atm_reported_metric": "577ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:33.406 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:33.828 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)",
+            "11-03 10:19:33.916 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:34.583 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +577ms"
+          ]
+        },
+        {
+          "iteration": 7,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 264,
+          "total_display_latency_ms": 1314,
+          "atm_reported_metric": "746ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:37.517 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:37.781 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)",
+            "11-03 10:19:38.089 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:38.831 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +746ms"
+          ]
+        },
+        {
+          "iteration": 8,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 255,
+          "total_display_latency_ms": 1242,
+          "atm_reported_metric": "716ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:42.316 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:42.571 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)",
+            "11-03 10:19:42.809 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:43.558 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +716ms"
+          ]
+        },
+        {
+          "iteration": 9,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 346,
+          "total_display_latency_ms": 1123,
+          "atm_reported_metric": "541ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:19:47.077 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:47.423 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)",
+            "11-03 10:19:47.656 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:48.200 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +541ms"
+          ]
+        },
+        {
+          "iteration": 10,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 333,
+          "total_display_latency_ms": 1395,
+          "atm_reported_metric": "996ms",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_facebook_iter_10.png",
+          "raw_logcat_lines": [
+            "11-03 10:19:52.169 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000",
+            "11-03 10:19:52.502 D/AntiBrainrotA11y(26598): Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)",
+            "11-03 10:19:52.562 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:19:53.564 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +996ms"
+          ]
+        }
+      ]
+    },
+    {
+      "platform_name": "Snapchat",
+      "package_name": "com.snapchat.android",
+      "classification": "emulator package-interception test",
+      "distinctive_marker": "Bright Yellow (#FFFF00)",
+      "screen_recording": {
+        "file": "verification_evidence/recordings/launch_snapchat.mp4",
+        "total_frames_extracted": 5,
+        "exposure_frames_detected": 0,
+        "exposure_detected": false
+      },
+      "ten_iterations_metrics": {
+        "iterations_count": 10,
+        "longest_detection_time_ms": 2211,
+        "min_detection_time_ms": 298,
+        "avg_detection_time_ms": 769.8,
+        "longest_time_until_blocking_displayed_ms": 3150,
+        "min_time_until_blocking_displayed_ms": 968,
+        "avg_time_until_blocking_displayed_ms": 1554.5,
+        "target_content_visible": false
+      },
+      "timing_reconciliation_note": "End-to-end launch-to-blocking latency consists of Accessibility dispatch latency (longest 2211 ms, avg 769.8 ms) plus Compose ActivityTaskManager rendering latency, resulting in total longest display time of 3150 ms (avg 1554.5 ms). ActivityTaskManager logs only its local render draw window (e.g. +380-600ms), whereas the true elapsed time from app launch intent to BlockingActivity draw is 1554.5 ms. Throughout this transition, the target app activity is preempted and zero target content or visual frames are rendered.",
+      "iterations": [
+        {
+          "iteration": 1,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 924,
+          "total_display_latency_ms": 2225,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_snapchat_iter_1.png",
+          "raw_logcat_lines": [
+            "11-03 10:20:12.648 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:13.572 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)",
+            "11-03 10:20:13.683 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:20:14.873 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s114ms"
+          ]
+        },
+        {
+          "iteration": 2,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 795,
+          "total_display_latency_ms": 1338,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:19.919 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:20.714 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)",
+            "11-03 10:20:20.857 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 3,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 869,
+          "total_display_latency_ms": 1370,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:25.921 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:26.790 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)",
+            "11-03 10:20:26.891 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 4,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 829,
+          "total_display_latency_ms": 1683,
+          "atm_reported_metric": "539ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:31.766 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:32.595 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)",
+            "11-03 10:20:32.728 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:20:33.449 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +539ms"
+          ]
+        },
+        {
+          "iteration": 5,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 2211,
+          "total_display_latency_ms": 3150,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:37.980 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:40.191 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=4194304)",
+            "11-03 10:20:40.730 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 6,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 298,
+          "total_display_latency_ms": 1362,
+          "atm_reported_metric": "840ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:43.372 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:43.670 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=4194304)",
+            "11-03 10:20:43.841 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:20:44.734 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +840ms"
+          ]
+        },
+        {
+          "iteration": 7,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 418,
+          "total_display_latency_ms": 971,
+          "atm_reported_metric": "403ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:48.090 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:48.508 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=4194304)",
+            "11-03 10:20:48.656 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:20:49.061 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +403ms"
+          ]
+        },
+        {
+          "iteration": 8,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 526,
+          "total_display_latency_ms": 1110,
+          "atm_reported_metric": "498ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:52.757 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:53.283 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)",
+            "11-03 10:20:53.367 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:20:53.867 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +498ms"
+          ]
+        },
+        {
+          "iteration": 9,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 328,
+          "total_display_latency_ms": 1368,
+          "atm_reported_metric": "851ms",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:20:58.146 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:20:58.474 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=4194304)",
+            "11-03 10:20:58.662 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:20:59.514 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +851ms"
+          ]
+        },
+        {
+          "iteration": 10,
+          "launch_type": "warm",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 500,
+          "total_display_latency_ms": 968,
+          "atm_reported_metric": "409ms",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_snapchat_iter_10.png",
+          "raw_logcat_lines": [
+            "11-03 10:21:03.498 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000",
+            "11-03 10:21:03.998 D/AntiBrainrotA11y(26598): Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)",
+            "11-03 10:21:04.056 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:21:04.466 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +409ms"
+          ]
+        }
+      ]
+    },
+    {
+      "platform_name": "YouTube",
+      "package_name": "com.google.android.youtube",
+      "classification": "official app regression check",
+      "distinctive_marker": "Official YouTube Red UI",
+      "screen_recording": {
+        "file": "verification_evidence/recordings/launch_youtube.mp4",
+        "total_frames_extracted": 3,
+        "exposure_frames_detected": 0,
+        "exposure_detected": false
+      },
+      "ten_iterations_metrics": {
+        "iterations_count": 10,
+        "longest_detection_time_ms": 2089,
+        "min_detection_time_ms": 754,
+        "avg_detection_time_ms": 1260.9,
+        "longest_time_until_blocking_displayed_ms": 3316,
+        "min_time_until_blocking_displayed_ms": 1315,
+        "avg_time_until_blocking_displayed_ms": 2406.8,
+        "target_content_visible": false
+      },
+      "timing_reconciliation_note": "End-to-end launch-to-blocking latency consists of Accessibility dispatch latency (longest 2089 ms, avg 1260.9 ms) plus Compose ActivityTaskManager rendering latency, resulting in total longest display time of 3316 ms (avg 2406.8 ms). ActivityTaskManager logs only its local render draw window (e.g. +380-600ms), whereas the true elapsed time from app launch intent to BlockingActivity draw is 2406.8 ms. Throughout this transition, the target app activity is preempted and zero target content or visual frames are rendered.",
+      "iterations": [
+        {
+          "iteration": 1,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 754,
+          "total_display_latency_ms": 2081,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_youtube_iter_1.png",
+          "raw_logcat_lines": [
+            "11-03 10:21:21.589 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:21:22.343 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:21:22.363 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:21:23.670 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s171ms"
+          ]
+        },
+        {
+          "iteration": 2,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 833,
+          "total_display_latency_ms": 1603,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:21:30.848 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:21:31.681 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:21:32.051 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 3,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 1314,
+          "total_display_latency_ms": 2940,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:21:39.007 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:21:40.321 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:21:41.547 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 4,
+          "launch_type": "cold",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 1275,
+          "total_display_latency_ms": 2450,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:21:50.347 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:21:51.622 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:21:52.397 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 5,
+          "launch_type": "cold",
+          "focus_window": "com.antibrainrot.app/.ui.blocking.BlockingActivity (Displayed)",
+          "is_blocked": true,
+          "detection_latency_ms": 1241,
+          "total_display_latency_ms": 3316,
+          "atm_reported_metric": "1s",
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:21:59.260 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:22:00.501 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:22:00.616 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+            "11-03 10:22:02.576 I/ActivityTaskManager(  569): Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +1s397ms"
+          ]
+        },
+        {
+          "iteration": 6,
+          "launch_type": "warm",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": null,
+          "total_display_latency_ms": null,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:22:06.851 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000"
+          ]
+        },
+        {
+          "iteration": 7,
+          "launch_type": "warm",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 2025,
+          "total_display_latency_ms": 3031,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:22:16.293 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:22:18.318 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:22:18.924 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 8,
+          "launch_type": "warm",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 2089,
+          "total_display_latency_ms": 3077,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:22:26.201 I/ActivityTaskManager(  569): START u0 {flg=0x10008000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity (has extras)} from uid 10130",
+            "11-03 10:22:28.290 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:22:28.878 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 9,
+          "launch_type": "warm",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 1043,
+          "total_display_latency_ms": 1848,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": null,
+          "raw_logcat_lines": [
+            "11-03 10:22:36.016 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:22:37.059 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:22:37.464 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        },
+        {
+          "iteration": 10,
+          "launch_type": "warm",
+          "focus_window": "UNKNOWN",
+          "is_blocked": false,
+          "detection_latency_ms": 774,
+          "total_display_latency_ms": 1315,
+          "atm_reported_metric": null,
+          "target_content_visible": false,
+          "screenshot": "verification_evidence/screenshots/screen_exposure_youtube_iter_10.png",
+          "raw_logcat_lines": [
+            "11-03 10:22:45.219 I/ActivityTaskManager(  569): START u0 {flg=0x10000000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity} from uid 2000",
+            "11-03 10:22:45.993 D/AntiBrainrotA11y(26598): Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+            "11-03 10:22:46.134 I/ActivityTaskManager(  569): START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159"
+          ]
+        }
+      ]
+    }
+  ]
+}

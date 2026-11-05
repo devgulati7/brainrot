@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.antibrainrot.app.filtering.FilterEngineTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-03T05:19:18" hostname="LAPTOP-M1BS94VO" time="0.082">
+  <properties/>
+  <testcase name="testApprovedSubdomainRemainsAccessible" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
+  <testcase name="testDisabledFilteringPreservesAllRoutes" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
+  <testcase name="testFacebookReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.03"/>
+  <testcase name="testExternalIntentSchemeBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
+  <testcase name="testFacebookLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.015"/>
+  <testcase name="testLookalikeDomainIsRejected" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <testcase name="testSnapchatLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>
+  <testcase name="testYouTubeShortsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.009"/>
+  <testcase name="testYouTubeLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
+  <testcase name="testSnapchatSpotlightRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.005"/>
+  <testcase name="testInstagramLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
+  <testcase name="testFilteringDisabledStillRejectsUnapprovedDomain" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
+  <testcase name="testUnapprovedDomainBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
+  <testcase name="testInstagramReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <system-out><![CDATA[Facebook Reels Recall: 100.0% (20/20)
+Facebook Preservation: 100.0% (20/20)
+Snapchat Preservation: 100.0% (20/20)
+YouTube Short-form Recall: 100.0% (20/20)
+YouTube Legitimate Content Preservation: 100.0% (20/20)
+Snapchat Spotlight Recall: 100.0% (20/20)
+Instagram Preservation: 100.0% (20/20)
+Instagram Reels Recall: 100.0% (20/20)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

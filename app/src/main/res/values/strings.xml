@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Anti-Brainrot</string>
+    <string name="accessibility_service_description">Used solely to detect when configured social media apps are opened and redirect you to the filtered, distraction-free browser.</string>
+</resources>

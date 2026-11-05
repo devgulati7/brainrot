@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.antibrainrot.app.domain.TimeAndLimitsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-03T05:19:18" hostname="LAPTOP-M1BS94VO" time="0.006">
+  <properties/>
+  <testcase name="testStartOfDayComputation" classname="com.antibrainrot.app.domain.TimeAndLimitsTest" time="0.004"/>
+  <testcase name="testDailyUsageExceededLimitsClampGracefully" classname="com.antibrainrot.app.domain.TimeAndLimitsTest" time="0.0"/>
+  <testcase name="testDailyUsageProgressAndRemainingCalculation" classname="com.antibrainrot.app.domain.TimeAndLimitsTest" time="0.0"/>
+  <testcase name="testMidnightRolloverRecalculatesStartOfDay" classname="com.antibrainrot.app.domain.TimeAndLimitsTest" time="0.001"/>
+  <testcase name="testDailyLimitBoundaryCoercion" classname="com.antibrainrot.app.domain.TimeAndLimitsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

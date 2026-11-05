@@ -1,0 +1,53 @@
+{
+  "test_execution_timestamp": "2026-11-03T13:41:48+05:30",
+  "device": {
+    "device_serial": "emulator-5554",
+    "device_model": "sdk_gphone_x86_64",
+    "android_version": "13",
+    "api_level": 33
+  },
+  "app": {
+    "package_name": "com.antibrainrot.app",
+    "version_name": "1.0.0",
+    "version_code": 33
+  },
+  "permission_and_service_state": {
+    "accessibility_service": {
+      "service_component": "com.antibrainrot.app/com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService",
+      "accessibility_enabled": "1",
+      "status": "CONNECTED_AND_ACTIVE"
+    },
+    "usage_access": {
+      "permission": "android.permission.PACKAGE_USAGE_STATS",
+      "appops_mode": "allow",
+      "status": "GRANTED"
+    },
+    "system_alert_window": {
+      "permission": "android.permission.SYSTEM_ALERT_WINDOW",
+      "declared_in_manifest": false,
+      "appops_mode": "deny",
+      "status": "EXPLICITLY_DENIED"
+    }
+  },
+  "verification_target": {
+    "package_name": "com.google.android.youtube",
+    "platform_id": "YOUTUBE",
+    "launch_intent": "com.google.android.youtube/com.google.android.apps.youtube.app.WatchWhileActivity"
+  },
+  "execution_result": {
+    "interception_mechanism": "AntiBrainrotAccessibilityService launches standard full-screen ComponentActivity (BlockingActivity) with Intent.FLAG_ACTIVITY_NEW_TASK",
+    "overlay_required": false,
+    "security_exception_raised": false,
+    "top_focused_window": "mCurrentFocus=Window{53b0f59 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+    "blocking_displayed": true,
+    "scope_limitation": "Verified on Android 13 (API 33) emulator; not verified across other Android versions or OEM device manufacturers.",
+    "supporting_screenshot": "verification_evidence/screenshots/screen_blocking_without_overlay.png",
+    "logcat_trace": [
+      "AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)",
+      "AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube ... -> shouldBlock=true",
+      "AntiBrainrotA11y: Continuous blocking triggered for com.google.android.youtube (Native app restricted)",
+      "ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159",
+      "ActivityTaskManager: Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +4s190ms"
+    ]
+  }
+}

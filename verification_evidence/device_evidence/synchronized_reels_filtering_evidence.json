@@ -1,0 +1,62 @@
+{
+  "test_type": "Hardened Origin-Restricted WebMessageListener Bridge Verification",
+  "page_url": "https://www.instagram.com/",
+  "security_checks": {
+    "legacy_addJavascriptInterface_removed": true,
+    "secure_postMessage_bridge_active": true,
+    "out_of_range_rejected": true,
+    "negative_rejected": true,
+    "subframe_rejected": true,
+    "rate_limiting_enforced": false
+  },
+  "metrics": {
+    "raw_dom_nodes_tagged": 4,
+    "reels_cards_hidden": 2,
+    "app_topbar_rendered_text": "Filtering active (4 hidden)"
+  },
+  "after_filter": {
+    "page_url": "https://www.instagram.com/",
+    "card1_display": "none",
+    "card2_display": "none",
+    "link1_display": "none",
+    "link2_display": "none",
+    "post1_display": "block",
+    "post2_display": "block",
+    "reels_components_hidden": 2,
+    "dom_nodes_hidden": 4,
+    "hidden_elements_detail": [
+      {
+        "id": "fixture-reels-card-1",
+        "tagName": "DIV",
+        "role": "listitem",
+        "computedDisplay": "none"
+      },
+      {
+        "id": "fixture-reels-link-1",
+        "tagName": "A",
+        "role": null,
+        "computedDisplay": "none"
+      },
+      {
+        "id": "fixture-reels-card-2",
+        "tagName": "DIV",
+        "role": "listitem",
+        "computedDisplay": "none"
+      },
+      {
+        "id": "fixture-reels-link-2",
+        "tagName": "A",
+        "role": null,
+        "computedDisplay": "none"
+      }
+    ],
+    "window_antiBrainrotHiddenCount": 4
+  },
+  "logcat_lines": [
+    "--------- beginning of main",
+    "11-02 18:54:58.655  7106  7106 D AntiBrainrotBridge: Accepted valid filtering count: 4 from https://www.instagram.com (mainFrame=true)",
+    "11-02 18:54:58.656  7106  7106 D AntiBrainrotCallback: BrowserViewModel.onFilteringApplied called with count=4, isDegraded=false",
+    "11-02 18:54:58.659  7106  7106 D AntiBrainrotDiag: Filter applied on instagram: hidden 4 elements",
+    "11-02 18:54:58.660  7106  7106 D AntiBrainrotCallback: BrowserViewModel UI state updated: elementsHiddenCount=4, status=ACTIVE"
+  ]
+}

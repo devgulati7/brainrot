@@ -1,0 +1,58 @@
+{
+  "youtube": {
+    "platform_id": "youtube",
+    "platform_name": "YouTube",
+    "target_selector": "ytm-reel-shelf-renderer",
+    "preserved_selector": "ytm-video-with-context-renderer",
+    "target_visible_before": true,
+    "target_visible_after": false,
+    "preserved_visible_before": true,
+    "preserved_visible_after": true,
+    "tagged_hidden_count": 10,
+    "screenshot_before": "screen_youtube_fixture_before.png",
+    "screenshot_after": "screen_youtube_fixture_after.png",
+    "status": "Pass"
+  },
+  "instagram": {
+    "platform_id": "instagram",
+    "platform_name": "Instagram",
+    "target_selector": "div[data-page-type='reels']",
+    "preserved_selector": "article.instagram-normal-post",
+    "target_visible_before": true,
+    "target_visible_after": false,
+    "preserved_visible_before": true,
+    "preserved_visible_after": true,
+    "tagged_hidden_count": 3,
+    "screenshot_before": "screen_instagram_fixture_before.png",
+    "screenshot_after": "screen_instagram_fixture_after.png",
+    "status": "Pass"
+  },
+  "facebook": {
+    "platform_id": "facebook",
+    "platform_name": "Facebook",
+    "target_selector": "div[data-pagelet='Reels']",
+    "preserved_selector": "div.facebook-normal-post",
+    "target_visible_before": true,
+    "target_visible_after": false,
+    "preserved_visible_before": true,
+    "preserved_visible_after": true,
+    "tagged_hidden_count": 4,
+    "screenshot_before": "screen_facebook_fixture_before.png",
+    "screenshot_after": "screen_facebook_fixture_after.png",
+    "status": "Pass"
+  },
+  "snapchat": {
+    "platform_id": "snapchat",
+    "platform_name": "Snapchat",
+    "target_selector": "div[data-testid='spotlight-card']",
+    "preserved_selector": "div.snapchat-normal-chat",
+    "target_visible_before": true,
+    "target_visible_after": false,
+    "preserved_visible_before": true,
+    "preserved_visible_after": true,
+    "tagged_hidden_count": 4,
+    "screenshot_before": "screen_snapchat_fixture_before.png",
+    "screenshot_after": "screen_snapchat_fixture_after.png",
+    "status": "Pass"
+  }
+}

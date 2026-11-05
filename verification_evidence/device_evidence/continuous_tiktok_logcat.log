@@ -1,0 +1,9 @@
+--------- beginning of main
+11-03 00:51:29.158 17350 17350 D AntiBrainrotA11y: Event from supported package: com.zhiliaoapp.musically -> TIKTOK (type=4194304)
+11-03 00:51:29.158 17350 17350 D AntiBrainrotA11y: Switching foreground monitoring from null to com.zhiliaoapp.musically
+11-03 00:51:29.193 17350 17409 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.zhiliaoapp.musically (TIKTOK)
+11-03 00:51:29.266 17350 17350 D AntiBrainrotA11y: Event from supported package: com.zhiliaoapp.musically -> TIKTOK (type=32)
+11-03 00:51:29.416 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.zhiliaoapp.musically, effectiveUsage=196s, limit=60s, isLimitExceeded=true, focusActive=false -> shouldBlock=true
+11-03 00:51:29.416 17350 17405 D AntiBrainrotA11y: Continuous blocking triggered for com.zhiliaoapp.musically (Daily usage limit reached): effectiveUsage=196s >= limit=60s
+11-03 00:51:29.517 17350 17350 D AntiBrainrotA11y: Event from supported package: com.zhiliaoapp.musically -> TIKTOK (type=4194304)
+11-03 00:51:32.364 17350 17350 D AntiBrainrotA11y: Recorded 3 s of continuous foreground usage for com.zhiliaoapp.musically (accumulated=3s)

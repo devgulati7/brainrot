@@ -1,0 +1,5 @@
+--------- beginning of main
+11-02 18:54:58.655  7106  7106 D AntiBrainrotBridge: Accepted valid filtering count: 4 from https://www.instagram.com (mainFrame=true)
+11-02 18:54:58.656  7106  7106 D AntiBrainrotCallback: BrowserViewModel.onFilteringApplied called with count=4, isDegraded=false
+11-02 18:54:58.659  7106  7106 D AntiBrainrotDiag: Filter applied on instagram: hidden 4 elements
+11-02 18:54:58.660  7106  7106 D AntiBrainrotCallback: BrowserViewModel UI state updated: elementsHiddenCount=4, status=ACTIVE

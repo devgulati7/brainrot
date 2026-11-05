@@ -1,0 +1,119 @@
+{
+  "youtube_master_on_focus_on_below_limit": {
+    "platform": "YouTube",
+    "package_name": "com.google.android.youtube",
+    "master_blocking": "ON",
+    "focus_mode": "ON",
+    "configured_limit_minutes": 60,
+    "recorded_usage_minutes": 19.5,
+    "usage_condition": "Below Limit (Usage 19.5m < Limit 60m)",
+    "expected_outcome": "BLOCKED",
+    "actual_outcome": "BLOCKED",
+    "status": "Pass",
+    "device_verified": true,
+    "focus_window": "mCurrentFocus=Window{d3d33c4 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}"
+  },
+  "youtube_master_on_focus_on_above_limit": {
+    "platform": "YouTube",
+    "package_name": "com.google.android.youtube",
+    "master_blocking": "ON",
+    "focus_mode": "ON",
+    "configured_limit_minutes": 10,
+    "recorded_usage_minutes": 19.5,
+    "usage_condition": "Above Limit (Usage 19.5m >= Limit 10m)",
+    "expected_outcome": "BLOCKED",
+    "actual_outcome": "BLOCKED",
+    "status": "Pass",
+    "device_verified": true,
+    "focus_window": "mCurrentFocus=Window{d3d33c4 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}"
+  },
+  "youtube_master_on_focus_off_below_limit": {
+    "platform": "YouTube",
+    "package_name": "com.google.android.youtube",
+    "master_blocking": "ON",
+    "focus_mode": "OFF",
+    "configured_limit_minutes": 60,
+    "recorded_usage_minutes": 19.5,
+    "usage_condition": "Below Limit (Usage 19.5m < Limit 60m)",
+    "expected_outcome": "BLOCKED",
+    "actual_outcome": "BLOCKED",
+    "status": "Pass",
+    "device_verified": true,
+    "focus_window": "mCurrentFocus=Window{d3d33c4 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}"
+  },
+  "youtube_master_on_focus_off_above_limit": {
+    "platform": "YouTube",
+    "package_name": "com.google.android.youtube",
+    "master_blocking": "ON",
+    "focus_mode": "OFF",
+    "configured_limit_minutes": 10,
+    "recorded_usage_minutes": 19.5,
+    "usage_condition": "Above Limit (Usage 19.5m >= Limit 10m)",
+    "expected_outcome": "BLOCKED",
+    "actual_outcome": "BLOCKED",
+    "status": "Pass",
+    "device_verified": true,
+    "focus_window": "mCurrentFocus=Window{d3d33c4 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}"
+  },
+  "youtube_master_off_focus_on_above_limit": {
+    "platform": "YouTube",
+    "package_name": "com.google.android.youtube",
+    "master_blocking": "OFF",
+    "focus_mode": "ON",
+    "configured_limit_minutes": 10,
+    "recorded_usage_minutes": 19.5,
+    "usage_condition": "Above Limit (Usage 19.5m >= Limit 10m)",
+    "expected_outcome": "ACCESSIBLE",
+    "actual_outcome": "ACCESSIBLE",
+    "status": "Pass",
+    "device_verified": true,
+    "focus_window": "mCurrentFocus=Window{237f0f9 u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}"
+  },
+  "youtube_master_off_focus_off_below_limit": {
+    "platform": "YouTube",
+    "package_name": "com.google.android.youtube",
+    "master_blocking": "OFF",
+    "focus_mode": "OFF",
+    "configured_limit_minutes": 60,
+    "recorded_usage_minutes": 19.5,
+    "usage_condition": "Below Limit (Usage 19.5m < Limit 60m)",
+    "expected_outcome": "ACCESSIBLE",
+    "actual_outcome": "ACCESSIBLE",
+    "status": "Pass",
+    "device_verified": true,
+    "focus_window": "mCurrentFocus=Window{237f0f9 u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}"
+  },
+  "instagram_device_status": {
+    "platform": "Instagram",
+    "package_name": "com.instagram.android",
+    "device_status": "Unable to test",
+    "device_verified": false,
+    "reason": "Official package not installed on AVD image; headless emulator environment lacks Google Play Store sign-in; APK downloads from third-party web mirrors blocked by anti-bot verification.",
+    "policy_unit_test_status": "Pass (All 4 matrix combinations verified in BlockingPolicyTest and BlockingPolicyMatrixTest)"
+  },
+  "facebook_device_status": {
+    "platform": "Facebook",
+    "package_name": "com.facebook.katana",
+    "device_status": "Unable to test",
+    "device_verified": false,
+    "reason": "Official package not installed on AVD image; headless emulator environment lacks Google Play Store sign-in; APK downloads from third-party web mirrors blocked by anti-bot verification.",
+    "policy_unit_test_status": "Pass (All 4 matrix combinations verified in BlockingPolicyTest and BlockingPolicyMatrixTest)"
+  },
+  "snapchat_device_status": {
+    "platform": "Snapchat",
+    "package_name": "com.snapchat.android",
+    "device_status": "Unable to test",
+    "device_verified": false,
+    "reason": "Official package not installed on AVD image; headless emulator environment lacks Google Play Store sign-in; APK downloads from third-party web mirrors blocked by anti-bot verification.",
+    "policy_unit_test_status": "Pass (All 4 matrix combinations verified in BlockingPolicyTest and BlockingPolicyMatrixTest)"
+  },
+  "tiktok_supporting_technical_baseline": {
+    "platform": "TikTok",
+    "package_name": "com.zhiliaoapp.musically",
+    "scope": "Out-of-Scope Supporting Technical Baseline (Banned in India)",
+    "master_on_result": "BLOCKED",
+    "master_off_result": "ACCESSIBLE",
+    "device_verified": true,
+    "notes": "Retained strictly as supporting engineering evidence; excluded from core 4-platform product claims."
+  }
+}

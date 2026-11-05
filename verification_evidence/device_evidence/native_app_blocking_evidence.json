@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "device_model": "sdk_gphone_x86_64",
+    "android_version": "Android 13 (API 33)",
+    "installed_social_packages": [
+      "com.zhiliaoapp.musically",
+      "com.google.android.youtube",
+      "com.google.android.apps.youtube.music"
+    ],
+    "app_version": "1.0.0",
+    "accessibility_enabled": true,
+    "usage_access_allowed": true
+  },
+  "step_2_tiktok_focus": {
+    "status": "Pass",
+    "focus_window": "mCurrentFocus=Window{4914985 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+    "title_matched": true,
+    "reason_matched": true,
+    "screenshot": "screen_native_block_tiktok_focus.png"
+  },
+  "step_2_youtube_focus": {
+    "status": "Pass",
+    "focus_window": "mCurrentFocus=Window{2c9ac5e u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+    "title_matched": true,
+    "reason_matched": true,
+    "screenshot": "screen_native_block_youtube_focus.png"
+  },
+  "step_3_tiktok_unblocked": {
+    "status": "Pass",
+    "focus_window": "mCurrentFocus=Window{6815623 u0 com.zhiliaoapp.musically/android.app.Activity}",
+    "blocked_screen_appeared": false,
+    "screenshot": "screen_native_tiktok_allowed.png"
+  },
+  "step_3_youtube_unblocked": {
+    "status": "Pass",
+    "focus_window": "mCurrentFocus=Window{30c60d3 u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}",
+    "blocked_screen_appeared": false,
+    "screenshot": "screen_native_youtube_allowed.png"
+  },
+  "step_4a_global_blocking_off": {
+    "status": "Pass",
+    "focus_window": "mCurrentFocus=Window{6815623 u0 com.zhiliaoapp.musically/android.app.Activity}",
+    "blocked_screen_appeared": false,
+    "screenshot": "screen_native_blocking_global_disabled.png"
+  },
+  "step_4b_platform_disabled": {
+    "status": "Pass",
+    "focus_window": "mCurrentFocus=Window{6815623 u0 com.zhiliaoapp.musically/android.app.Activity}",
+    "blocked_screen_appeared": false,
+    "screenshot": "screen_native_blocking_platform_disabled.png"
+  },
+  "step_5_filtered_web_redirect": {
+    "status": "Pass",
+    "platform_tested": "tiktok",
+    "browser_focus_window": "mCurrentFocus=Window{3409cbf u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+    "browser_top_bar_title": "TikTok",
+    "short_form_route_tested": "https://www.tiktok.com/foryou",
+    "shield_overlay_title": "Distraction Route Blocked",
+    "shield_overlay_description": "TikTok Feed feed was intercepted. Anti-Brainrot shields you from infinite short-form loops while preserving normal posts, search, and long videos.",
+    "shield_return_button": "Return to Platform Feed",
+    "screenshot": "screen_native_block_filtered_web_redirect.png"
+  },
+  "step_6_restart_and_inactive_detection": {
+    "status": "Pass",
+    "post_restart_blocking_verified": true,
+    "post_restart_focus_window": "mCurrentFocus=Window{45e7ab8 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+    "post_restart_title": "TikTok Blocked",
+    "post_restart_reason": "Focus Mode is active",
+    "a11y_off_setting_detected": true,
+    "a11y_off_displayed_text": "Not enabled (Optional)",
+    "a11y_off_app_not_blocked": true,
+    "a11y_off_tiktok_focus": "mCurrentFocus=Window{6815623 u0 com.zhiliaoapp.musically/android.app.Activity}",
+    "screenshot": "screen_a11y_inactive_detected.png"
+  }
+}

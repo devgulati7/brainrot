@@ -1,0 +1,121 @@
+{
+  "test_execution_date": "2026-11-03T00:54:00+05:30",
+  "device": {
+    "model": "sdk_gphone_x86_64",
+    "android_version": "13",
+    "api_level": 33,
+    "packages": {
+      "anti_brainrot": {
+        "package_name": "com.antibrainrot.app",
+        "version_name": "1.0.0",
+        "version_code": 33
+      },
+      "tiktok": {
+        "package_name": "com.zhiliaoapp.musically",
+        "version_name": "33.0.0",
+        "version_code": 33
+      },
+      "youtube": {
+        "package_name": "com.google.android.youtube",
+        "version_name": "17.17.37",
+        "version_code": 31
+      },
+      "youtube_music": {
+        "package_name": "com.google.android.apps.youtube.music",
+        "version_name": "5.04.51",
+        "version_code": 31
+      }
+    },
+    "accessibility_service": {
+      "service": "com.antibrainrot.app/com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService",
+      "enabled": true
+    },
+    "usage_access": {
+      "permission": "GET_USAGE_STATS",
+      "status": "allow"
+    },
+    "focus_mode": {
+      "status": "OFF"
+    }
+  },
+  "continuous_enforcement_tests": {
+    "tiktok": {
+      "pre_fix_test": {
+        "configured_limit_seconds": 60,
+        "initial_usage_seconds": 59,
+        "continuous_foreground_duration_seconds": 98.3,
+        "limit_crossed_at_seconds": 1.0,
+        "blocking_screen_appeared": false,
+        "foreground_package_retained": "com.zhiliaoapp.musically",
+        "result": "FAIL - App remained usable indefinitely while continuously in foreground"
+      },
+      "post_fix_test": {
+        "configured_limit_seconds": 60,
+        "baseline_usage_seconds": 196,
+        "launch_timestamp": "2026-11-03 00:51:20.194",
+        "monitoring_started_timestamp": "2026-11-03 00:51:29.193",
+        "limit_reached_timestamp": "2026-11-03 00:51:29.416",
+        "blocking_triggered_timestamp": "2026-11-03 00:51:29.416",
+        "blocking_window_detected": "Window{ab50bba u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+        "displayed_title": "TikTok Blocked",
+        "displayed_reason": "Daily usage limit reached",
+        "enforcement_delay_seconds": 0.22,
+        "screenshot": "screen_continuous_block_tiktok.png",
+        "logcat_evidence": "continuous_tiktok_logcat.log",
+        "result": "PASS - Blocked in foreground"
+      }
+    },
+    "youtube": {
+      "pre_fix_test": {
+        "configured_limit_seconds": 480,
+        "initial_usage_seconds": 455,
+        "continuous_foreground_duration_seconds": 100.4,
+        "limit_crossed_at_seconds": 25.0,
+        "blocking_screen_appeared": false,
+        "foreground_package_retained": "com.google.android.youtube",
+        "result": "FAIL - App remained usable indefinitely while continuously in foreground"
+      },
+      "post_fix_test": {
+        "configured_limit_seconds": 1080,
+        "configured_limit_minutes": 18,
+        "baseline_usage_seconds": 1031,
+        "launch_timestamp": "2026-11-03 00:52:12.624",
+        "monitoring_started_timestamp": "2026-11-03 00:52:18.502",
+        "state_before_limit": {
+          "timestamp": "2026-11-03 00:53:07.398",
+          "elapsed_seconds": 48.77,
+          "effective_usage_seconds": 1079,
+          "limit_seconds": 1080,
+          "should_block": false,
+          "foreground_window": "Window{c24cf0f u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}"
+        },
+        "state_at_limit": {
+          "timestamp": "2026-11-03 00:53:08.405",
+          "elapsed_seconds": 49.77,
+          "effective_usage_seconds": 1080,
+          "limit_seconds": 1080,
+          "should_block": true,
+          "blocking_triggered_timestamp": "2026-11-03 00:53:08.406"
+        },
+        "blocking_window_detected": "Window{ab50bba u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+        "displayed_title": "YouTube Blocked",
+        "displayed_reason": "Daily usage limit reached",
+        "enforcement_delay_seconds": 1.01,
+        "screenshot": "screen_continuous_block_youtube.png",
+        "logcat_evidence": "continuous_youtube_logcat.log",
+        "result": "PASS - Blocked in foreground"
+      }
+    }
+  },
+  "unit_tests": {
+    "total_tests": 85,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites_count": 18,
+    "production_code_suites": 13,
+    "production_code_tests": 70,
+    "simulation_suites": 5,
+    "simulation_tests": 15
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "test_type": "Instagram Reels DOM Filtering Fixture Verification",
+  "page_url": "https://www.instagram.com/",
+  "target_component": {
+    "id": "fixture-reels-card",
+    "role": "listitem",
+    "target_link": "a[href='/reels/C8jKlMnOpQr/']",
+    "target_svg": "svg[aria-label='Reels']",
+    "target_badge": "[data-page-type='reels']"
+  },
+  "before_filter": {
+    "page_url": "https://www.instagram.com/",
+    "reels_card_exists": true,
+    "reels_card_display": "block",
+    "reels_card_visibility": "visible",
+    "reels_card_hidden_attr": null,
+    "reels_link_exists": true,
+    "reels_link_display": "block",
+    "reels_link_visibility": "visible",
+    "normal_post1_display": "block",
+    "normal_post2_display": "block",
+    "matched_hidden_count": 0
+  },
+  "after_filter": {
+    "page_url": "https://www.instagram.com/",
+    "reels_card_exists": true,
+    "reels_card_display": "none",
+    "reels_card_visibility": "visible",
+    "reels_card_hidden_attr": "true",
+    "reels_link_exists": true,
+    "reels_link_display": "none",
+    "reels_link_visibility": "hidden",
+    "normal_post1_display": "block",
+    "normal_post2_display": "block",
+    "matched_hidden_count": 4
+  }
+}

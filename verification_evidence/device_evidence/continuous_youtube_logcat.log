@@ -1,0 +1,59 @@
+--------- beginning of main
+11-03 00:52:18.500 17350 17350 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=4194304)
+11-03 00:52:18.501 17350 17350 D AntiBrainrotA11y: Switching foreground monitoring from null to com.google.android.youtube
+11-03 00:52:18.502 17350 17405 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.google.android.youtube (YOUTUBE)
+11-03 00:52:18.624 17350 17350 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-03 00:52:18.950 17350 17350 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=4194304)
+11-03 00:52:19.091 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1031s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:19.647 17350 17350 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-03 00:52:20.095 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1032s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:21.104 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1033s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:22.109 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1034s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:23.119 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1035s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:24.126 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1036s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:25.136 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1037s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:26.142 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1038s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:27.151 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1039s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:28.158 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1040s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:29.170 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1041s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:30.175 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1042s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:31.179 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1043s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:32.185 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1044s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:33.189 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1045s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:34.193 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1046s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:35.199 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1047s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:36.216 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1048s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:37.223 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1049s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:38.230 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1050s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:39.234 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1051s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:40.240 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1052s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:41.245 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1053s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:42.251 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1054s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:43.256 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1055s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:44.263 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1056s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:45.268 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1057s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:46.273 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1058s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:47.277 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1059s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:48.282 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1060s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:49.287 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1061s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:50.290 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1062s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:51.296 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1063s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:52.300 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1064s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:53.311 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1065s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:54.323 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1066s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:55.326 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1067s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:56.334 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1068s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:57.340 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1069s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:58.350 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1070s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:52:59.354 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1071s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:00.360 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1072s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:01.364 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1073s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:02.370 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1074s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:03.373 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1075s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:04.379 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1076s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:05.383 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1077s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:06.390 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1078s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:07.398 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1079s, limit=1080s, isLimitExceeded=false, focusActive=false -> shouldBlock=false
+11-03 00:53:08.405 17350 17405 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=1080s, limit=1080s, isLimitExceeded=true, focusActive=false -> shouldBlock=true
+11-03 00:53:08.406 17350 17405 D AntiBrainrotA11y: Continuous blocking triggered for com.google.android.youtube (Daily usage limit reached): effectiveUsage=1080s >= limit=1080s
+11-03 00:53:09.690 17350 17350 D AntiBrainrotA11y: Recorded 51 s of continuous foreground usage for com.google.android.youtube (accumulated=51s)

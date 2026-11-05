@@ -1,0 +1,94 @@
+﻿{
+    "device_info":  {
+                        "device_serial":  "192.168.137.207:39765",
+                        "manufacturer":  "Nothing",
+                        "model":  "A063",
+                        "android_version":  "15",
+                        "api_level":  "35",
+                        "antibrainrot_version":  "1.0.0 (code 1)",
+                        "apk_sha256":  "107786736E9EAD8021CC75FF9122C59E11FD7890E2A2B2B58089858EE8159AC4",
+                        "accessibility_active":  false,
+                        "usage_access_granted":  [
+
+                                                 ],
+                        "overlay_status":  [
+                                               "No operations.",
+                                               "Default mode: default"
+                                           ],
+                        "apps":  {
+                                     "com.google.android.youtube":  {
+                                                                        "Name":  "YouTube",
+                                                                        "VersionName":  "21.43.523",
+                                                                        "Installed":  true,
+                                                                        "VersionCode":  "1561307650"
+                                                                    },
+                                     "com.facebook.katana":  {
+                                                                 "Name":  "Facebook",
+                                                                 "VersionName":  "UNAVAILABLE",
+                                                                 "Installed":  false,
+                                                                 "VersionCode":  "UNAVAILABLE"
+                                                             },
+                                     "com.snapchat.android":  {
+                                                                  "Name":  "Snapchat",
+                                                                  "VersionName":  "14.30.0.54",
+                                                                  "Installed":  true,
+                                                                  "VersionCode":  "323972"
+                                                              },
+                                     "com.instagram.android":  {
+                                                                   "Name":  "Instagram",
+                                                                   "VersionName":  "452.1.0.53.64",
+                                                                   "Installed":  true,
+                                                                   "VersionCode":  "385914456"
+                                                               }
+                                 },
+                        "test_timestamp":  "2026-11-03T20:20:53+05:30"
+                    },
+    "category_2_core":  {
+                            "com.google.android.youtube":  {
+                                                               "FocusWindow":  "mCurrentFocus=Window{d8de183 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                               "Status":  "PASS",
+                                                               "Screenshot":  "screen_device_youtube_core_block.png",
+                                                               "TargetBlocked":  true
+                                                           },
+                            "com.facebook.katana":  {
+                                                        "Status":  "UNAVAILABLE",
+                                                        "Outcome":  "Not installed on phone"
+                                                    },
+                            "com.snapchat.android":  {
+                                                         "FocusWindow":  "mCurrentFocus=Window{ab05c81 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                         "Status":  "PASS",
+                                                         "Screenshot":  "screen_device_snapchat_core_block.png",
+                                                         "TargetBlocked":  true
+                                                     },
+                            "com.instagram.android":  {
+                                                          "FocusWindow":  "mCurrentFocus=Window{d8de183 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                          "Status":  "PASS",
+                                                          "Screenshot":  "screen_device_instagram_core_block.png",
+                                                          "TargetBlocked":  true
+                                                      }
+                        },
+    "category_3_bypass":  {
+                              "com.google.android.youtube":  {
+                                                                 "Failures":  [
+
+                                                                              ],
+                                                                 "Status":  "PASS"
+                                                             },
+                              "com.facebook.katana":  {
+                                                          "Status":  "UNAVAILABLE"
+                                                      },
+                              "com.snapchat.android":  {
+                                                           "Failures":  [
+
+                                                                        ],
+                                                           "Status":  "PASS"
+                                                       },
+                              "com.instagram.android":  {
+                                                            "Failures":  [
+
+                                                                         ],
+                                                            "Status":  "PASS"
+                                                        }
+                          },
+    "test_run_finished":  "2026-11-03T20:22:16+05:30"
+}

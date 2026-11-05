@@ -1,0 +1,79 @@
+{
+  "environment": {
+    "device_model": "sdk_gphone_x86_64",
+    "android_version": "Android 13 (API 33)",
+    "anti_brainrot_version": "1.0.0 (versionCode 33)",
+    "tiktok_version": "33.0.0 (versionCode 33)",
+    "youtube_version": "17.17.37 (versionCode 31)",
+    "youtube_music_version": "5.04.51 (versionCode 31)",
+    "accessibility_service": "com.antibrainrot.app/com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService",
+    "accessibility_enabled": true,
+    "usage_access_allowed": true,
+    "focus_mode_active": false
+  },
+  "tiktok": {
+    "daily_limit_minutes": 1,
+    "below_limit": {
+      "recorded_usage_seconds": 48,
+      "launch_time": "Tue Nov  3 00:16:09 IST 2026",
+      "foreground_package": "mCurrentFocus=Window{6815623 u0 com.zhiliaoapp.musically/android.app.Activity}",
+      "blocking_screen_shown": false,
+      "screenshot": "screen_native_tiktok_below_limit.png",
+      "status": "Pass"
+    },
+    "at_limit": {
+      "recorded_usage_seconds": 113,
+      "launch_time": "Tue Nov  3 00:16:22 IST 2026",
+      "foreground_package": "mCurrentFocus=Window{42d5b2 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+      "title_matched": true,
+      "displayed_title": "TikTok Blocked",
+      "reason_matched": true,
+      "displayed_reason": "Daily usage limit reached",
+      "screenshot": "screen_native_block_tiktok_daily_limit.png",
+      "status": "Pass"
+    }
+  },
+  "youtube": {
+    "daily_limit_minutes": 8,
+    "below_limit": {
+      "recorded_usage_seconds": 442,
+      "launch_time": "Tue Nov  3 00:21:48 IST 2026",
+      "foreground_package": "mCurrentFocus=Window{c24cf0f u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}",
+      "blocking_screen_shown": false,
+      "screenshot": "screen_native_youtube_below_limit.png",
+      "status": "Pass"
+    },
+    "at_limit": {
+      "recorded_usage_seconds": 502,
+      "launch_time": "Tue Nov  3 00:22:04 IST 2026",
+      "foreground_package": "mCurrentFocus=Window{4420632 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+      "title_matched": true,
+      "displayed_title": "YouTube Blocked",
+      "reason_matched": true,
+      "displayed_reason": "Daily usage limit reached",
+      "screenshot": "screen_native_block_youtube_daily_limit.png",
+      "status": "Pass"
+    }
+  },
+  "step_6_restart_persistence": {
+    "status": "Pass",
+    "tiktok_blocked_post_restart": true,
+    "tiktok_displayed_title": "TikTok Blocked",
+    "tiktok_displayed_reason": "Daily usage limit reached",
+    "tiktok_screenshot": "screen_native_block_post_restart_tiktok.png",
+    "youtube_blocked_post_restart": true,
+    "youtube_displayed_title": "YouTube Blocked",
+    "youtube_displayed_reason": "Daily usage limit reached",
+    "youtube_screenshot": "screen_native_block_post_restart_youtube.png"
+  },
+  "step_7_youtube_music": {
+    "package_name": "com.google.android.apps.youtube.music",
+    "treated_as_blocking_target": false,
+    "allowed_in_foreground": true,
+    "foreground_window": "mCurrentFocus=Window{47b1e54 u0 com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity}",
+    "is_intentional": true,
+    "explanation": "YouTube Music is intentionally not in PlatformCatalog because it is a dedicated audio streaming application without infinite short-form algorithmic video feeds (Shorts/Reels). PlatformCatalog specifically targets com.google.android.youtube and its video variants.",
+    "screenshot": "screen_native_youtube_music_allowed.png",
+    "status": "Pass"
+  }
+}
