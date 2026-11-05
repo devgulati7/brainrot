@@ -42,16 +42,16 @@ import com.antibrainrot.app.MainActivity
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
 import com.antibrainrot.app.ui.theme.AntiBrainrotTheme
+import com.antibrainrot.app.ui.theme.CanvasWarm
 import com.antibrainrot.app.ui.theme.EvergreenPrimary
-import com.antibrainrot.app.ui.theme.GraySecondary
-import com.antibrainrot.app.ui.theme.GrayTertiary
 import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.IvoryBackground
-import com.antibrainrot.app.ui.theme.IvoryBorder
-import com.antibrainrot.app.ui.theme.IvorySurface
+import com.antibrainrot.app.ui.theme.InkSecondary
+import com.antibrainrot.app.ui.theme.InkTertiary
+import com.antibrainrot.app.ui.theme.LineDivider
 import com.antibrainrot.app.ui.theme.OnEvergreen
-import com.antibrainrot.app.ui.theme.SageBackground
-import com.antibrainrot.app.ui.theme.SageBorder
+import com.antibrainrot.app.ui.theme.SageLine
+import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.SurfaceClean
 
 class BlockingActivity : ComponentActivity() {
 
@@ -83,7 +83,7 @@ class BlockingActivity : ComponentActivity() {
             AntiBrainrotTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = IvoryBackground
+                    color = CanvasWarm
                 ) {
                     val platformId by currentPlatformId
                     val reason by currentReason
@@ -130,58 +130,58 @@ fun BlockingShieldContent(
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = IvorySurface),
-            shape = RoundedCornerShape(16.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder)
+            colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+            shape = RoundedCornerShape(14.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Calm Mindful Status Indicator
                 Box(
                     modifier = Modifier
-                        .size(54.dp)
-                        .background(SageBackground, CircleShape)
-                        .border(1.dp, SageBorder, CircleShape),
+                        .size(50.dp)
+                        .background(SageTint, CircleShape)
+                        .border(1.dp, SageLine, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Shield,
                         contentDescription = null,
                         tint = EvergreenPrimary,
-                        modifier = Modifier.size(26.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Intentional Boundary Tag
                 Box(
                     modifier = Modifier
-                        .background(SageBackground, RoundedCornerShape(6.dp))
-                        .border(1.dp, SageBorder, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 10.dp, vertical = 3.dp)
+                        .background(SageTint, RoundedCornerShape(6.dp))
+                        .border(1.dp, SageLine, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 9.dp, vertical = 2.5.dp)
                 ) {
                     Text(
                         text = "Intentional Boundary Active",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                         color = EvergreenPrimary
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
                     text = "A Mindful Pause",
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.Normal,
-                        fontSize = 24.sp
+                        fontSize = 22.sp
                     ),
                     color = InkPrimary
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
                     text = "You set a boundary to redirect ${meta.displayName}.",
@@ -195,21 +195,21 @@ fun BlockingShieldContent(
                 Text(
                     text = "Short-form distraction feeds are filtered out so you can browse intentionally without endless scrolling.",
                     style = MaterialTheme.typography.bodySmall.copy(
-                        fontSize = 13.sp,
+                        fontSize = 12.5.sp,
                         lineHeight = 18.sp
                     ),
                     textAlign = TextAlign.Center,
-                    color = GraySecondary
+                    color = InkSecondary
                 )
 
-                Spacer(modifier = Modifier.height(22.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                // Primary Button: Continue in Filtered Browser
+                // Primary Action Button: Continue in Filtered Browser
                 Button(
                     onClick = onOpenFilteredWeb,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp),
+                        .height(44.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = EvergreenPrimary,
                         contentColor = OnEvergreen
@@ -220,27 +220,27 @@ fun BlockingShieldContent(
                         imageVector = Icons.Default.OpenInBrowser,
                         contentDescription = null,
                         tint = OnEvergreen,
-                        modifier = Modifier.size(17.dp)
+                        modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(7.dp))
                     Text(
                         text = "Continue in Filtered Browser",
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 14.sp,
+                        fontSize = 13.5.sp,
                         color = OnEvergreen
                     )
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // Secondary Button: Go Back / Exit
+                // Secondary Action Button: Go Back / Exit
                 OutlinedButton(
                     onClick = onClose,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .height(42.dp),
                     shape = RoundedCornerShape(10.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = InkPrimary
                     )
@@ -248,17 +248,17 @@ fun BlockingShieldContent(
                     Text(
                         text = "Go Back",
                         fontWeight = FontWeight.Medium,
-                        fontSize = 13.5.sp,
+                        fontSize = 13.sp,
                         color = InkPrimary
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
                     text = "Protected locally on device \u2022 No data leaves your phone",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                    color = GrayTertiary,
+                    color = InkTertiary,
                     textAlign = TextAlign.Center
                 )
             }

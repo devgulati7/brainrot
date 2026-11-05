@@ -2,59 +2,72 @@ package com.antibrainrot.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Refined Editorial Attention & Learning Palette
+// Refined, Learning-First Editorial Palette (Inspired by Clarity & Structure)
 
-// Primary Surfaces & Backgrounds
-val IvoryBackground = Color(0xFFF6F4EF)   // Warm pale ivory screen background
-val IvorySurface = Color(0xFFFFFFFF)      // Crisp elevated surface
-val IvorySurfaceMuted = Color(0xFFEFECE5) // Slightly recessed panel surface
-val IvoryBorder = Color(0xFFE2DDD5)       // Thin warm hairline border
-val IvoryDivider = Color(0xFFEAE6DF)      // Subtle horizontal divider
+// Canvas & Surfaces
+val CanvasWarm = Color(0xFFF7F5F0)        // Warm paper/ivory canvas
+val SurfaceClean = Color(0xFFFFFFFF)      // Pure white surface for key groups
+val SurfaceSubtle = Color(0xFFEFECE5)     // Recessed subtle fill
+val LineDivider = Color(0xFFE5E1D8)       // Thin, calm hairline divider
+val LineBorder = Color(0xFFDFD9CD)        // Subtle structural border
 
-// Text Hierarchy (Ink & Warm Grays)
-val InkPrimary = Color(0xFF19231F)        // Deep editorial ink for main text
-val GraySecondary = Color(0xFF747A73)     // Muted warm gray for secondary body
-val GrayTertiary = Color(0xFF9CA29B)      // Light warm gray for subtle captions & timestamps
+// Typography Hierarchy (Ink & Warm Graphite)
+val InkPrimary = Color(0xFF1C2522)        // Deep editorial ink
+val InkSecondary = Color(0xFF6C756E)      // Muted warm graphite
+val InkTertiary = Color(0xFF8F9790)       // Small metadata & quiet captions
 
-// Signature Accent: Restrained Deep Evergreen & Pale Sage
-val EvergreenDark = Color(0xFF1E4638)     // Pressed / deeper evergreen
-val EvergreenPrimary = Color(0xFF285B4A)  // Signature deep evergreen accent
-val EvergreenLight = Color(0xFF3B7360)    // Active interactive tint
-val SageBackground = Color(0xFFEAEFEA)    // Pale sage container for active protection
-val SageBorder = Color(0xFFCAD7CC)        // Soft sage boundary border
-val OnEvergreen = Color(0xFFFFFFFF)       // High-contrast clean text on evergreen
+// Signature Accent: Restrained Evergreen & Pale Sage
+val EvergreenPrimary = Color(0xFF265242)  // Deep forest evergreen (signature)
+val EvergreenDark = Color(0xFF1B3D31)     // Pressed state
+val SageTint = Color(0xFFEDF2EE)          // Pale sage container for active state
+val SageLine = Color(0xFFD4DFD6)          // Soft sage boundary line
+val OnEvergreen = Color(0xFFFFFFFF)       // Crisp white on evergreen
 
-// Supporting Muted Tones (Non-neon, subdued, dignified)
-val WarmOchre = Color(0xFF8F6B27)         // Subtle reminder / action needed
-val MutedRust = Color(0xFF8B3A3A)         // Muted destructive text (non-neon)
-val MutedRustContainer = Color(0xFFF5EBEB)// Muted container for destructive confirmation
-val MutedRustBorder = Color(0xFFE0CACA)
+// Subdued Alert & Destructive (Non-neon, grounded)
+val OchreAlert = Color(0xFF8A6729)        // Setup required indicator
+val OchreTint = Color(0xFFF9F5EC)
+val RustMuted = Color(0xFF8A3E3E)         // Subdued destructive action
+val RustTint = Color(0xFFF7EEEE)
 
-// Backward-compatible aliases for legacy imports
+// Backward-compatible aliases
+val IvoryBackground = CanvasWarm
+val IvorySurface = SurfaceClean
+val IvorySurfaceMuted = SurfaceSubtle
+val IvoryBorder = LineDivider
+val IvoryDivider = LineDivider
+val GraySecondary = InkSecondary
+val GrayTertiary = InkTertiary
+val SageBackground = SageTint
+val SageBorder = SageLine
+val WarmOchre = OchreAlert
+val MutedRust = RustMuted
+val MutedRustContainer = RustTint
+val MutedRustBorder = LineDivider
+
 val Slate950 = InkPrimary
-val Slate900 = IvoryBackground
-val Slate850 = IvorySurface
-val Slate800 = IvorySurfaceMuted
-val Slate700 = IvoryBorder
-val Slate600 = GraySecondary
-val Slate400 = GraySecondary
-val Slate300 = GraySecondary
-val Slate200 = GrayTertiary
+val Slate900 = CanvasWarm
+val Slate850 = SurfaceClean
+val Slate800 = SurfaceSubtle
+val Slate700 = LineDivider
+val Slate600 = InkSecondary
+val Slate400 = InkSecondary
+val Slate300 = InkSecondary
+val Slate200 = InkTertiary
 val Slate50  = InkPrimary
 
 val Mint500 = EvergreenDark
 val Mint400 = EvergreenPrimary
 val Mint300 = EvergreenPrimary
-val MintContainer = SageBackground
-val MintBorder = SageBorder
+val MintContainer = SageTint
+val MintBorder = SageLine
 val OnMint = OnEvergreen
 
 val Sky400 = EvergreenPrimary
-val Amber400 = WarmOchre
+val Amber400 = OchreAlert
 val Emerald400 = EvergreenPrimary
-val Rose400 = MutedRust
-val RoseContainer = MutedRustContainer
-val RoseBorder = MutedRustBorder
+val Rose400 = RustMuted
+val RoseContainer = RustTint
+val RoseBorder = LineDivider
 
 val Cyan500 = EvergreenDark
 val Cyan400 = EvergreenPrimary

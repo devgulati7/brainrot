@@ -51,18 +51,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
+import com.antibrainrot.app.ui.theme.CanvasWarm
 import com.antibrainrot.app.ui.theme.EvergreenPrimary
-import com.antibrainrot.app.ui.theme.GraySecondary
-import com.antibrainrot.app.ui.theme.GrayTertiary
 import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.IvoryBackground
-import com.antibrainrot.app.ui.theme.IvoryBorder
-import com.antibrainrot.app.ui.theme.IvorySurface
-import com.antibrainrot.app.ui.theme.IvorySurfaceMuted
-import com.antibrainrot.app.ui.theme.MutedRust
-import com.antibrainrot.app.ui.theme.MutedRustContainer
-import com.antibrainrot.app.ui.theme.SageBackground
-import com.antibrainrot.app.ui.theme.SageBorder
+import com.antibrainrot.app.ui.theme.InkSecondary
+import com.antibrainrot.app.ui.theme.InkTertiary
+import com.antibrainrot.app.ui.theme.LineDivider
+import com.antibrainrot.app.ui.theme.RustMuted
+import com.antibrainrot.app.ui.theme.RustTint
+import com.antibrainrot.app.ui.theme.SageLine
+import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.SurfaceClean
+import com.antibrainrot.app.ui.theme.SurfaceSubtle
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -114,42 +114,42 @@ fun StatisticsScreen(
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Clear Statistics",
-                            tint = GraySecondary,
+                            tint = InkSecondary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = IvoryBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasWarm)
             )
         },
-        containerColor = IvoryBackground
+        containerColor = CanvasWarm
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Summary Card
+            // Summary Card (Restrained, grounded, no fake charts)
             item {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, IvoryBorder, RoundedCornerShape(12.dp)),
-                    colors = CardDefaults.cardColors(containerColor = IvorySurface),
+                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceClean),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                         Text(
                             text = "Today's Summary",
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.SemiBold,
-                                fontSize = 15.sp
+                                fontSize = 14.5.sp
                             ),
                             color = InkPrimary
                         )
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
@@ -158,9 +158,9 @@ fun StatisticsScreen(
                                 Text(
                                     text = "Filtered Web Usage",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = GraySecondary
+                                    color = InkSecondary
                                 )
-                                Spacer(modifier = Modifier.height(3.dp))
+                                Spacer(modifier = Modifier.height(2.dp))
                                 val totalMin = filteredDailyUsages.sumOf { it.usageMinutes }
                                 Text(
                                     text = "$totalMin min",
@@ -173,9 +173,9 @@ fun StatisticsScreen(
                                 Text(
                                     text = "Distractions Shielded",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = GraySecondary
+                                    color = InkSecondary
                                 )
-                                Spacer(modifier = Modifier.height(3.dp))
+                                Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = "${state.totalBlockedAttempts}",
                                     fontSize = 22.sp,
@@ -205,14 +205,14 @@ fun StatisticsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, IvoryBorder, RoundedCornerShape(10.dp)),
-                    colors = CardDefaults.cardColors(containerColor = IvorySurface),
+                        .border(1.dp, LineDivider, RoundedCornerShape(10.dp)),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceClean),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 11.dp),
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -222,15 +222,15 @@ fun StatisticsScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(26.dp)
-                                    .background(IvorySurfaceMuted, CircleShape),
+                                    .size(24.dp)
+                                    .background(SurfaceSubtle, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = meta.displayName.take(1),
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 12.sp
+                                        fontSize = 11.sp
                                     ),
                                     color = InkPrimary
                                 )
@@ -244,21 +244,21 @@ fun StatisticsScreen(
                                 )
                                 Text(
                                     text = "${usage.usageMinutes} of ${usage.dailyLimitMinutes} min used",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = GraySecondary
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                                    color = InkSecondary
                                 )
                             }
                         }
                         if (usage.blockedCount > 0) {
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = SageBackground,
-                                border = androidx.compose.foundation.BorderStroke(1.dp, SageBorder)
+                                color = SageTint,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, SageLine)
                             ) {
                                 Text(
                                     text = "${usage.blockedCount} shielded",
                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
                                     color = EvergreenPrimary
                                 )
                             }
@@ -288,20 +288,20 @@ fun StatisticsScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, IvoryBorder, RoundedCornerShape(10.dp)),
-                        colors = CardDefaults.cardColors(containerColor = IvorySurface),
+                            .border(1.dp, LineDivider, RoundedCornerShape(10.dp)),
+                        colors = CardDefaults.cardColors(containerColor = SurfaceClean),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                                .padding(horizontal = 12.dp, vertical = 9.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier
                                     .size(24.dp)
-                                    .background(SageBackground, CircleShape),
+                                    .background(SageTint, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -316,12 +316,12 @@ fun StatisticsScreen(
                                 Text(
                                     text = "${meta.displayName}: ${attempt.reason}",
                                     color = InkPrimary,
-                                    fontSize = 13.sp,
+                                    fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Medium
                                 )
                                 Text(
                                     text = formattedTime,
-                                    color = GraySecondary,
+                                    color = InkTertiary,
                                     fontSize = 11.sp
                                 )
                             }
@@ -335,8 +335,8 @@ fun StatisticsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, IvoryBorder, RoundedCornerShape(10.dp)),
-                    colors = CardDefaults.cardColors(containerColor = IvorySurfaceMuted),
+                        .border(1.dp, LineDivider, RoundedCornerShape(10.dp)),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceSubtle),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Row(
@@ -346,7 +346,7 @@ fun StatisticsScreen(
                         Icon(
                             imageVector = Icons.Default.Info,
                             contentDescription = null,
-                            tint = GraySecondary,
+                            tint = InkSecondary,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -356,7 +356,7 @@ fun StatisticsScreen(
                                 fontSize = 11.5.sp,
                                 lineHeight = 16.5.sp
                             ),
-                            color = GraySecondary
+                            color = InkSecondary
                         )
                     }
                 }
@@ -377,7 +377,7 @@ fun StatisticsScreen(
                     Text(
                         text = "This clears your local usage logs and interception history. Your website logins and cookies will NOT be deleted.",
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
-                        color = GraySecondary
+                        color = InkSecondary
                     )
                 },
                 confirmButton = {
@@ -386,22 +386,22 @@ fun StatisticsScreen(
                             viewModel.clearStatistics()
                             showClearDialog = false
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = MutedRustContainer),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
+                        colors = ButtonDefaults.buttonColors(containerColor = RustTint),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
                         shape = RoundedCornerShape(8.dp)
                     ) {
-                        Text("Clear Logs", color = MutedRust, fontWeight = FontWeight.SemiBold)
+                        Text("Clear Logs", color = RustMuted, fontWeight = FontWeight.SemiBold)
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showClearDialog = false }) {
-                        Text("Cancel", color = GraySecondary)
+                        Text("Cancel", color = InkSecondary)
                     }
                 },
-                shape = RoundedCornerShape(14.dp),
-                containerColor = IvorySurface,
+                shape = RoundedCornerShape(12.dp),
+                containerColor = SurfaceClean,
                 titleContentColor = InkPrimary,
-                textContentColor = GraySecondary
+                textContentColor = InkSecondary
             )
         }
     }

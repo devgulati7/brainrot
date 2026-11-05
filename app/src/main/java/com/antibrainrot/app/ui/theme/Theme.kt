@@ -8,24 +8,24 @@ import androidx.compose.ui.graphics.Color
 
 val Typography = Typography()
 
-private val EditorialColorScheme = lightColorScheme(
+private val RefinedColorScheme = lightColorScheme(
     primary = EvergreenPrimary,
     onPrimary = OnEvergreen,
-    primaryContainer = SageBackground,
+    primaryContainer = SageTint,
     onPrimaryContainer = EvergreenPrimary,
-    secondary = GraySecondary,
-    onSecondary = IvorySurface,
-    secondaryContainer = IvorySurfaceMuted,
+    secondary = InkSecondary,
+    onSecondary = SurfaceClean,
+    secondaryContainer = SurfaceSubtle,
     onSecondaryContainer = InkPrimary,
-    background = IvoryBackground,
+    background = CanvasWarm,
     onBackground = InkPrimary,
-    surface = IvorySurface,
+    surface = SurfaceClean,
     onSurface = InkPrimary,
-    surfaceVariant = IvorySurfaceMuted,
-    onSurfaceVariant = GraySecondary,
-    outline = IvoryBorder,
-    outlineVariant = IvoryDivider,
-    error = MutedRust,
+    surfaceVariant = SurfaceSubtle,
+    onSurfaceVariant = InkSecondary,
+    outline = LineDivider,
+    outlineVariant = LineDivider,
+    error = RustMuted,
     onError = Color.White
 )
 
@@ -35,7 +35,7 @@ fun AntiBrainrotTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = EditorialColorScheme,
+        colorScheme = RefinedColorScheme,
         typography = Typography,
         content = content
     )

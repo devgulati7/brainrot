@@ -73,17 +73,17 @@ import com.antibrainrot.app.browser.SafeWebViewClient
 import com.antibrainrot.app.domain.model.PlatformOrigins
 import com.antibrainrot.app.filtering.FilterEngine
 import com.antibrainrot.app.security.WebViewSecurityConfig
+import com.antibrainrot.app.ui.theme.CanvasWarm
 import com.antibrainrot.app.ui.theme.EvergreenPrimary
-import com.antibrainrot.app.ui.theme.GraySecondary
-import com.antibrainrot.app.ui.theme.GrayTertiary
 import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.IvoryBackground
-import com.antibrainrot.app.ui.theme.IvoryBorder
-import com.antibrainrot.app.ui.theme.IvorySurface
-import com.antibrainrot.app.ui.theme.IvorySurfaceMuted
+import com.antibrainrot.app.ui.theme.InkSecondary
+import com.antibrainrot.app.ui.theme.InkTertiary
+import com.antibrainrot.app.ui.theme.LineDivider
 import com.antibrainrot.app.ui.theme.OnEvergreen
-import com.antibrainrot.app.ui.theme.SageBackground
-import com.antibrainrot.app.ui.theme.SageBorder
+import com.antibrainrot.app.ui.theme.SageLine
+import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.SurfaceClean
+import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -143,7 +143,7 @@ fun BrowserScreen(
                                     modifier = Modifier
                                         .size(6.dp)
                                         .background(
-                                            color = if (state.isFilteringEnabled) EvergreenPrimary else GrayTertiary,
+                                            color = if (state.isFilteringEnabled) EvergreenPrimary else InkTertiary,
                                             shape = CircleShape
                                         )
                                 )
@@ -154,7 +154,7 @@ fun BrowserScreen(
                                     } else "Filtering off",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 11.sp,
-                                    color = if (state.isFilteringEnabled) EvergreenPrimary else GraySecondary
+                                    color = if (state.isFilteringEnabled) EvergreenPrimary else InkSecondary
                                 )
                             }
                         }
@@ -179,7 +179,7 @@ fun BrowserScreen(
                             Icon(
                                 Icons.Default.ArrowBack,
                                 contentDescription = "Back",
-                                tint = if (state.canGoBack) InkPrimary else GrayTertiary
+                                tint = if (state.canGoBack) InkPrimary else InkTertiary
                             )
                         }
                         IconButton(
@@ -189,7 +189,7 @@ fun BrowserScreen(
                             Icon(
                                 Icons.Default.ArrowForward,
                                 contentDescription = "Forward",
-                                tint = if (state.canGoForward) InkPrimary else GrayTertiary
+                                tint = if (state.canGoForward) InkPrimary else InkTertiary
                             )
                         }
                         IconButton(onClick = { webViewRef?.reload() }) {
@@ -201,11 +201,11 @@ fun BrowserScreen(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = IvoryBackground
+                        containerColor = CanvasWarm
                     )
                 )
 
-                // Loading progress bar in signature evergreen
+                // Loading progress bar in forest evergreen
                 if (state.isLoading) {
                     LinearProgressIndicator(
                         progress = state.progress / 100f,
@@ -213,12 +213,12 @@ fun BrowserScreen(
                             .fillMaxWidth()
                             .height(2.5.dp),
                         color = EvergreenPrimary,
-                        trackColor = IvorySurfaceMuted
+                        trackColor = SurfaceSubtle
                     )
                 }
             }
         },
-        containerColor = IvoryBackground
+        containerColor = CanvasWarm
     ) { paddingValues ->
         Box(
             modifier = Modifier
@@ -366,16 +366,16 @@ fun BrowserScreen(
                     onDismissRequest = { viewModel.dismissUnapprovedDomain() },
                     title = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Warning, contentDescription = null, tint = GraySecondary, modifier = Modifier.size(20.dp))
+                            Icon(Icons.Default.Warning, contentDescription = null, tint = InkSecondary, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("External Link", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = InkPrimary)
+                            Text("External Link", fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = InkPrimary)
                         }
                     },
                     text = {
                         Text(
                             text = "This link leads to an external website outside of ${state.meta.displayName}:\n\n$unapprovedUrl\n\nWould you like to open it in your default system browser?",
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp, lineHeight = 18.sp),
-                            color = GraySecondary
+                            color = InkSecondary
                         )
                     },
                     confirmButton = {
@@ -395,18 +395,18 @@ fun BrowserScreen(
                             ),
                             shape = RoundedCornerShape(8.dp)
                         ) {
-                            Text("Open in Browser", fontWeight = FontWeight.SemiBold, color = OnEvergreen)
+                            Text("Open in Browser", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = OnEvergreen)
                         }
                     },
                     dismissButton = {
                         TextButton(onClick = { viewModel.dismissUnapprovedDomain() }) {
-                            Text("Cancel", color = GraySecondary)
+                            Text("Cancel", color = InkSecondary)
                         }
                     },
-                    shape = RoundedCornerShape(14.dp),
-                    containerColor = IvorySurface,
+                    shape = RoundedCornerShape(12.dp),
+                    containerColor = SurfaceClean,
                     titleContentColor = InkPrimary,
-                    textContentColor = GraySecondary
+                    textContentColor = InkSecondary
                 )
             }
         }
@@ -428,51 +428,51 @@ fun BlockedRouteShield(
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = IvorySurface),
-            shape = RoundedCornerShape(16.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder)
+            colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+            shape = RoundedCornerShape(14.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
-                        .size(54.dp)
-                        .background(SageBackground, CircleShape)
-                        .border(1.dp, SageBorder, CircleShape),
+                        .size(50.dp)
+                        .background(SageTint, CircleShape)
+                        .border(1.dp, SageLine, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Shield,
                         contentDescription = null,
                         tint = EvergreenPrimary,
-                        modifier = Modifier.size(26.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                Box(
-                    modifier = Modifier
-                        .background(SageBackground, RoundedCornerShape(6.dp))
-                        .border(1.dp, SageBorder, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 10.dp, vertical = 3.dp)
-                ) {
-                    Text(
-                        text = "Distraction Feed Shielded",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-                        color = EvergreenPrimary
+                        modifier = Modifier.size(24.dp)
                     )
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                Box(
+                    modifier = Modifier
+                        .background(SageTint, RoundedCornerShape(6.dp))
+                        .border(1.dp, SageLine, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 9.dp, vertical = 2.5.dp)
+                ) {
+                    Text(
+                        text = "Distraction Feed Shielded",
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                        color = EvergreenPrimary
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
                 Text(
                     text = "Feed Intercepted",
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.Normal,
-                        fontSize = 22.sp
+                        fontSize = 20.sp
                     ),
                     color = InkPrimary
                 )
@@ -486,23 +486,23 @@ fun BlockedRouteShield(
                         lineHeight = 18.sp
                     ),
                     textAlign = TextAlign.Center,
-                    color = GraySecondary
+                    color = InkSecondary
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Button(
                     onClick = onReturnToFeed,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .height(42.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = EvergreenPrimary,
                         contentColor = OnEvergreen
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Return to Platform Feed", fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, color = OnEvergreen)
+                    Text("Return to Platform Feed", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = OnEvergreen)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -511,12 +511,12 @@ fun BlockedRouteShield(
                     onClick = onReturnToDashboard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(42.dp),
+                        .height(40.dp),
                     shape = RoundedCornerShape(10.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
                 ) {
-                    Text("Back to Dashboard", color = InkPrimary, fontSize = 13.sp)
+                    Text("Back to Dashboard", color = InkPrimary, fontSize = 12.5.sp)
                 }
             }
         }
@@ -532,73 +532,73 @@ fun ErrorStateView(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(IvoryBackground)
+            .background(CanvasWarm)
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = IvorySurface),
-            shape = RoundedCornerShape(16.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder)
+            colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+            shape = RoundedCornerShape(14.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(22.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .background(IvorySurfaceMuted, CircleShape),
+                        .size(44.dp)
+                        .background(SurfaceSubtle, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Warning,
                         contentDescription = null,
-                        tint = GraySecondary,
-                        modifier = Modifier.size(24.dp)
+                        tint = InkSecondary,
+                        modifier = Modifier.size(22.dp)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
                     text = "Connection Error",
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 18.sp
+                        fontSize = 17.sp
                     ),
                     color = InkPrimary
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(5.dp))
 
                 Text(
                     text = message,
                     style = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = 13.sp,
-                        lineHeight = 18.sp
+                        fontSize = 12.5.sp,
+                        lineHeight = 17.sp
                     ),
                     textAlign = TextAlign.Center,
-                    color = GraySecondary
+                    color = InkSecondary
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Button(
                     onClick = onRetry,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .height(42.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = EvergreenPrimary,
                         contentColor = OnEvergreen
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Retry", fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, color = OnEvergreen)
+                    Text("Retry", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = OnEvergreen)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -607,12 +607,12 @@ fun ErrorStateView(
                     onClick = onGoHome,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(42.dp),
+                        .height(40.dp),
                     shape = RoundedCornerShape(10.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
                 ) {
-                    Text("Load Home", color = InkPrimary, fontSize = 13.sp)
+                    Text("Load Home", color = InkPrimary, fontSize = 12.5.sp)
                 }
             }
         }

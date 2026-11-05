@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
@@ -55,19 +56,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
+import com.antibrainrot.app.ui.theme.CanvasWarm
 import com.antibrainrot.app.ui.theme.EvergreenPrimary
-import com.antibrainrot.app.ui.theme.GraySecondary
-import com.antibrainrot.app.ui.theme.GrayTertiary
 import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.IvoryBackground
-import com.antibrainrot.app.ui.theme.IvoryBorder
-import com.antibrainrot.app.ui.theme.IvoryDivider
-import com.antibrainrot.app.ui.theme.IvorySurface
-import com.antibrainrot.app.ui.theme.IvorySurfaceMuted
+import com.antibrainrot.app.ui.theme.InkSecondary
+import com.antibrainrot.app.ui.theme.InkTertiary
+import com.antibrainrot.app.ui.theme.LineBorder
+import com.antibrainrot.app.ui.theme.LineDivider
+import com.antibrainrot.app.ui.theme.OchreAlert
 import com.antibrainrot.app.ui.theme.OnEvergreen
-import com.antibrainrot.app.ui.theme.SageBackground
-import com.antibrainrot.app.ui.theme.SageBorder
-import com.antibrainrot.app.ui.theme.WarmOchre
+import com.antibrainrot.app.ui.theme.SageLine
+import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.SurfaceClean
+import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -123,7 +124,7 @@ fun DashboardScreen(
                             Icon(
                                 imageVector = Icons.Default.Security,
                                 contentDescription = "Setup Permissions",
-                                tint = WarmOchre,
+                                tint = OchreAlert,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -132,7 +133,7 @@ fun DashboardScreen(
                         Icon(
                             imageVector = Icons.Default.BarChart,
                             contentDescription = "Usage Statistics",
-                            tint = GraySecondary,
+                            tint = InkSecondary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -140,60 +141,60 @@ fun DashboardScreen(
                         Icon(
                             imageVector = Icons.Default.Settings,
                             contentDescription = "Settings",
-                            tint = GraySecondary,
+                            tint = InkSecondary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = IvoryBackground
+                    containerColor = CanvasWarm
                 )
             )
         },
-        containerColor = IvoryBackground
+        containerColor = CanvasWarm
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            // 1. Welcome statement: editorial heading + supporting line (no boxed card)
+            // 1. Editorial Welcome Statement (open layout, no boxed card)
             item {
-                Column(modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)) {
+                Column(modifier = Modifier.padding(top = 2.dp, bottom = 2.dp)) {
                     Text(
                         text = "Make room for what matters.",
                         style = MaterialTheme.typography.headlineMedium.copy(
                             fontWeight = FontWeight.Normal,
-                            fontSize = 25.sp,
-                            lineHeight = 31.sp
+                            fontSize = 24.sp,
+                            lineHeight = 30.sp
                         ),
                         color = InkPrimary
                     )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Short-form feeds are redirected into a cleaner, calmer browsing experience.",
+                        text = "Anti-Brainrot redirects short-form feeds so you can browse intentionally.",
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontSize = 13.5.sp,
                             lineHeight = 19.sp
                         ),
-                        color = GraySecondary
+                        color = InkSecondary
                     )
                 }
             }
 
-            // 2. Protection control: one calm, compact protection panel
+            // 2. Compact Protection Status and Control
             item {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, IvoryBorder, RoundedCornerShape(14.dp)),
-                    colors = CardDefaults.cardColors(containerColor = IvorySurface),
-                    shape = RoundedCornerShape(14.dp)
+                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -204,15 +205,27 @@ fun DashboardScreen(
                                     text = "Redirect Distraction Apps",
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.SemiBold,
-                                        fontSize = 15.sp
+                                        fontSize = 14.5.sp
                                     ),
                                     color = InkPrimary
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
+                                // Real current status clearly stated
                                 Text(
-                                    text = if (state.isProtectionActive) "Automatic redirection enabled" else "Redirection paused",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                                    color = if (state.isProtectionActive) EvergreenPrimary else GraySecondary
+                                    text = when {
+                                        state.isProtectionActive -> "Protection is on"
+                                        !state.userPreferences.isAppBlockingEnabled -> "Protection is off"
+                                        else -> "Setup needed"
+                                    },
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium
+                                    ),
+                                    color = when {
+                                        state.isProtectionActive -> EvergreenPrimary
+                                        !state.userPreferences.isAppBlockingEnabled -> InkSecondary
+                                        else -> OchreAlert
+                                    }
                                 )
                             }
                             Switch(
@@ -223,117 +236,234 @@ fun DashboardScreen(
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
                                     checkedTrackColor = EvergreenPrimary,
-                                    uncheckedThumbColor = GrayTertiary,
-                                    uncheckedTrackColor = IvorySurfaceMuted
+                                    uncheckedThumbColor = InkTertiary,
+                                    uncheckedTrackColor = SurfaceSubtle
                                 )
                             )
                         }
 
-                        Divider(
-                            modifier = Modifier.padding(vertical = 12.dp),
-                            color = IvoryDivider
-                        )
-
-                        // Actual current state feedback
+                        // Detailed status banner when active or action needed
                         if (state.isProtectionActive) {
+                            Spacer(modifier = Modifier.height(10.dp))
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(SageBackground, RoundedCornerShape(8.dp))
-                                    .border(1.dp, SageBorder, RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                                    .background(SageTint, RoundedCornerShape(8.dp))
+                                    .border(1.dp, SageLine, RoundedCornerShape(8.dp))
+                                    .padding(horizontal = 10.dp, vertical = 7.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(7.dp)
+                                        .size(6.dp)
                                         .background(EvergreenPrimary, CircleShape)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Protection is on — YouTube, Instagram, Facebook, and Snapchat are redirected.",
+                                    text = "Active: covered apps are redirected to clean web.",
                                     style = MaterialTheme.typography.bodySmall.copy(
-                                        fontSize = 12.sp,
-                                        lineHeight = 17.sp
+                                        fontSize = 11.5.sp,
+                                        lineHeight = 16.sp
                                     ),
                                     color = EvergreenPrimary
                                 )
                             }
                         } else if (!state.isAccessibilityActive) {
+                            Spacer(modifier = Modifier.height(10.dp))
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(IvorySurfaceMuted, RoundedCornerShape(8.dp))
-                                    .border(1.dp, IvoryBorder, RoundedCornerShape(8.dp))
+                                    .background(SurfaceSubtle, RoundedCornerShape(8.dp))
+                                    .border(1.dp, LineDivider, RoundedCornerShape(8.dp))
                                     .clickable(onClick = onNavigateToPermissions)
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                    .padding(horizontal = 10.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Setup needed",
+                                        text = "Accessibility service required for redirection",
                                         style = MaterialTheme.typography.bodySmall.copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontSize = 12.sp
+                                            fontWeight = FontWeight.Medium,
+                                            fontSize = 11.5.sp
                                         ),
                                         color = InkPrimary
                                     )
                                     Text(
-                                        text = "Accessibility service required for redirection. Tap to set up.",
+                                        text = "Tap to open setup",
                                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                                        color = GraySecondary
+                                        color = EvergreenPrimary
                                     )
                                 }
                                 Icon(
                                     imageVector = Icons.Default.ArrowForward,
                                     contentDescription = "Setup",
                                     tint = EvergreenPrimary,
-                                    modifier = Modifier.size(15.dp)
+                                    modifier = Modifier.size(14.dp)
                                 )
                             }
                         } else {
+                            Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Protection is off — Turn on Redirect Distraction Apps to resume automatic redirection.",
+                                text = "Turn on switch to resume native-app redirection.",
                                 style = MaterialTheme.typography.bodySmall.copy(
-                                    fontSize = 12.sp,
-                                    lineHeight = 17.sp
+                                    fontSize = 11.5.sp,
+                                    lineHeight = 16.sp
                                 ),
-                                color = GraySecondary
+                                color = InkSecondary
                             )
                         }
                     }
                 }
             }
 
-            // 3. Covered apps: clean, compact list
+            // 3. Today Section (Real available values only, calm intentional empty state)
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "Today",
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.5.sp
+                        ),
+                        color = InkPrimary
+                    )
+
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                        colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        if (state.totalBlockedCountToday > 0) {
+                            // Active day with real redirection data
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "${state.totalBlockedCountToday}",
+                                        style = MaterialTheme.typography.headlineMedium.copy(
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontSize = 26.sp
+                                        ),
+                                        color = EvergreenPrimary
+                                    )
+                                    Text(
+                                        text = "Distractions redirected today",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                        color = InkSecondary
+                                    )
+                                }
+                                if (state.totalUsageMinutesToday > 0) {
+                                    Column(horizontalAlignment = Alignment.End) {
+                                        Text(
+                                            text = "${state.totalUsageMinutesToday}m",
+                                            style = MaterialTheme.typography.titleLarge.copy(
+                                                fontWeight = FontWeight.SemiBold,
+                                                fontSize = 20.sp
+                                            ),
+                                            color = InkPrimary
+                                        )
+                                        Text(
+                                            text = "Filtered web usage",
+                                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                            color = InkSecondary
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            // Calm, intentional empty state (no fake progress, no estimated time saved)
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(28.dp)
+                                            .background(SageTint, CircleShape),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Shield,
+                                            contentDescription = null,
+                                            tint = EvergreenPrimary,
+                                            modifier = Modifier.size(15.dp)
+                                        )
+                                    }
+                                    Column {
+                                        Text(
+                                            text = "Nothing redirected today",
+                                            style = MaterialTheme.typography.bodyMedium.copy(
+                                                fontWeight = FontWeight.SemiBold,
+                                                fontSize = 13.5.sp
+                                            ),
+                                            color = InkPrimary
+                                        )
+                                        Text(
+                                            text = "Your boundary is ready when you need it.",
+                                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                            color = InkSecondary
+                                        )
+                                    }
+                                }
+                                if (state.totalUsageMinutesToday > 0) {
+                                    Divider(
+                                        modifier = Modifier.padding(vertical = 10.dp),
+                                        color = LineDivider
+                                    )
+                                    Text(
+                                        text = "Filtered browser usage today: ${state.totalUsageMinutesToday} min",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                        color = InkSecondary
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 4. Protected Apps (Compact restrained list with clear global scope)
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Covered Apps",
+                            text = "Protected Apps",
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 13.5.sp
                             ),
                             color = InkPrimary
                         )
+                        // Make global scope clear: native redirection is a global switch
                         Text(
-                            text = if (state.isProtectionActive) "All 4 Redirected" else "Direct Launch",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                            color = if (state.isProtectionActive) EvergreenPrimary else GraySecondary
+                            text = "Global scope",
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                            color = InkSecondary
                         )
                     }
 
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, IvoryBorder, RoundedCornerShape(12.dp)),
-                        colors = CardDefaults.cardColors(containerColor = IvorySurface),
+                            .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                        colors = CardDefaults.cardColors(containerColor = SurfaceClean),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Column {
@@ -350,22 +480,22 @@ fun DashboardScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clickable { onNavigateToBrowser(platformId) }
-                                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Box(
                                             modifier = Modifier
-                                                .size(26.dp)
-                                                .background(IvorySurfaceMuted, CircleShape),
+                                                .size(24.dp)
+                                                .background(SurfaceSubtle, CircleShape),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
                                                 text = meta.displayName.take(1),
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     fontWeight = FontWeight.Bold,
-                                                    fontSize = 12.sp
+                                                    fontSize = 11.5.sp
                                                 ),
                                                 color = InkPrimary
                                             )
@@ -382,24 +512,25 @@ fun DashboardScreen(
                                     }
 
                                     Row(verticalAlignment = Alignment.CenterVertically) {
+                                        // Accurately show global status: covered under global policy
                                         Text(
-                                            text = if (state.isProtectionActive) "Redirected" else "Unfiltered",
+                                            text = if (state.isProtectionActive) "Covered" else "Paused",
                                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                            color = if (state.isProtectionActive) EvergreenPrimary else GraySecondary
+                                            color = if (state.isProtectionActive) EvergreenPrimary else InkSecondary
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Icon(
                                             imageVector = Icons.Default.OpenInBrowser,
-                                            contentDescription = "Open",
-                                            tint = GrayTertiary,
-                                            modifier = Modifier.size(15.dp)
+                                            contentDescription = "Open clean web",
+                                            tint = InkTertiary,
+                                            modifier = Modifier.size(14.dp)
                                         )
                                     }
                                 }
 
                                 if (index < coveredList.lastIndex) {
                                     Divider(
-                                        color = IvoryDivider,
+                                        color = LineDivider,
                                         modifier = Modifier.padding(horizontal = 14.dp)
                                     )
                                 }
@@ -409,7 +540,7 @@ fun DashboardScreen(
                 }
             }
 
-            // 4. Filtered browser action: single clear primary action
+            // 5. Filtered Browser Action (Single clear primary action)
             item {
                 Button(
                     onClick = { onNavigateToBrowser(PlatformId.YOUTUBE) },
@@ -426,7 +557,7 @@ fun DashboardScreen(
                         imageVector = Icons.Default.OpenInBrowser,
                         contentDescription = null,
                         tint = OnEvergreen,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(17.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
@@ -438,9 +569,9 @@ fun DashboardScreen(
                 }
             }
 
-            // 5. Wellbeing: small, quiet secondary section near bottom (separate from redirection)
+            // 6. Secondary Wellbeing (Lower on screen, labeled as separate from app redirection)
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -457,7 +588,7 @@ fun DashboardScreen(
                         Text(
                             text = "Separate from redirection",
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                            color = GraySecondary
+                            color = InkSecondary
                         )
                     }
 
@@ -465,47 +596,20 @@ fun DashboardScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        // Time Tracked
-                        Card(
-                            modifier = Modifier
-                                .weight(1f)
-                                .border(1.dp, IvoryBorder, RoundedCornerShape(10.dp))
-                                .clickable(onClick = onNavigateToStatistics),
-                            colors = CardDefaults.cardColors(containerColor = IvorySurface),
-                            shape = RoundedCornerShape(10.dp)
-                        ) {
-                            Column(modifier = Modifier.padding(12.dp)) {
-                                Text(
-                                    text = "Time Tracked",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                                    color = GraySecondary
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = "${state.totalUsageMinutesToday} min",
-                                    style = MaterialTheme.typography.titleSmall.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 14.sp
-                                    ),
-                                    color = InkPrimary
-                                )
-                            }
-                        }
-
                         // Focus Mode
                         Card(
                             modifier = Modifier
                                 .weight(1f)
-                                .border(1.dp, IvoryBorder, RoundedCornerShape(10.dp))
+                                .border(1.dp, LineDivider, RoundedCornerShape(10.dp))
                                 .clickable(onClick = onNavigateToFocus),
-                            colors = CardDefaults.cardColors(containerColor = IvorySurface),
+                            colors = CardDefaults.cardColors(containerColor = SurfaceClean),
                             shape = RoundedCornerShape(10.dp)
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(
                                     text = "Focus Mode",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                                    color = GraySecondary
+                                    color = InkSecondary
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
@@ -515,6 +619,33 @@ fun DashboardScreen(
                                         fontSize = 14.sp
                                     ),
                                     color = if (state.isFocusActive) EvergreenPrimary else InkPrimary
+                                )
+                            }
+                        }
+
+                        // Usage Statistics
+                        Card(
+                            modifier = Modifier
+                                .weight(1f)
+                                .border(1.dp, LineDivider, RoundedCornerShape(10.dp))
+                                .clickable(onClick = onNavigateToStatistics),
+                            colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+                            shape = RoundedCornerShape(10.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = "Usage History",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                                    color = InkSecondary
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "${state.totalUsageMinutesToday}m tracked",
+                                    style = MaterialTheme.typography.titleSmall.copy(
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 14.sp
+                                    ),
+                                    color = InkPrimary
                                 )
                             }
                         }
