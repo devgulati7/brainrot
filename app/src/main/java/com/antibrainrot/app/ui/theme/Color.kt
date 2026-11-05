@@ -2,38 +2,60 @@ package com.antibrainrot.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Calm, Focused, and Trustworthy Color System
+// Refined Editorial Attention & Learning Palette
 
-// Deep, restful background slate
-val Slate950 = Color(0xFF0B0F17) // Deep soothing obsidian
-val Slate900 = Color(0xFF0F172A) // Rich restful dark background
-val Slate850 = Color(0xFF131C2E) // Elevated card surface
-val Slate800 = Color(0xFF1E293B) // Secondary card surface
-val Slate700 = Color(0xFF334155) // Subtle borders and dividers
-val Slate600 = Color(0xFF475569) // Muted outlines
-val Slate400 = Color(0xFF94A3B8) // Secondary explanatory text
-val Slate300 = Color(0xFFCBD5E1) // Medium emphasis text
-val Slate200 = Color(0xFFE2E8F0) // Subtle icons & borders
-val Slate50  = Color(0xFFF8FAFC) // Primary high-contrast text
+// Primary Surfaces & Backgrounds
+val IvoryBackground = Color(0xFFF6F4EF)   // Warm pale ivory screen background
+val IvorySurface = Color(0xFFFFFFFF)      // Crisp elevated surface
+val IvorySurfaceMuted = Color(0xFFEFECE5) // Slightly recessed panel surface
+val IvoryBorder = Color(0xFFE2DDD5)       // Thin warm hairline border
+val IvoryDivider = Color(0xFFEAE6DF)      // Subtle horizontal divider
 
-// Signature Color: Soft Mint / Calm Sage
-// Reserved for active states, positive boundaries, and primary actions
-val Mint500 = Color(0xFF14B8A6) // Pressed / deeper mint
-val Mint400 = Color(0xFF2DD4BF) // Primary signature mint
-val Mint300 = Color(0xFF5EEAD4) // Glowing accent
-val MintContainer = Color(0xFF0D2D2A) // Gentle background container for active states
-val MintBorder = Color(0x332DD4BF) // Soft boundary border
-val OnMint = Color(0xFF042F2E) // High contrast text on mint buttons
+// Text Hierarchy (Ink & Warm Grays)
+val InkPrimary = Color(0xFF19231F)        // Deep editorial ink for main text
+val GraySecondary = Color(0xFF747A73)     // Muted warm gray for secondary body
+val GrayTertiary = Color(0xFF9CA29B)      // Light warm gray for subtle captions & timestamps
 
-// Supporting Muted Accents (Used sparingly & non-punitively)
-val Sky400 = Color(0xFF38BDF8) // Information & links
-val Amber400 = Color(0xFFFBBF24) // Gentle reminder / setup needed
-val Emerald400 = Color(0xFF34D399) // Success state
-val Rose400 = Color(0xFFFB7185) // Destructive action confirmation only
-val RoseContainer = Color(0xFF2D1217) // Quiet container for destructive dialogs
-val RoseBorder = Color(0x33FB7185)
+// Signature Accent: Restrained Deep Evergreen & Pale Sage
+val EvergreenDark = Color(0xFF1E4638)     // Pressed / deeper evergreen
+val EvergreenPrimary = Color(0xFF285B4A)  // Signature deep evergreen accent
+val EvergreenLight = Color(0xFF3B7360)    // Active interactive tint
+val SageBackground = Color(0xFFEAEFEA)    // Pale sage container for active protection
+val SageBorder = Color(0xFFCAD7CC)        // Soft sage boundary border
+val OnEvergreen = Color(0xFFFFFFFF)       // High-contrast clean text on evergreen
+
+// Supporting Muted Tones (Non-neon, subdued, dignified)
+val WarmOchre = Color(0xFF8F6B27)         // Subtle reminder / action needed
+val MutedRust = Color(0xFF8B3A3A)         // Muted destructive text (non-neon)
+val MutedRustContainer = Color(0xFFF5EBEB)// Muted container for destructive confirmation
+val MutedRustBorder = Color(0xFFE0CACA)
 
 // Backward-compatible aliases for legacy imports
-val Cyan500 = Mint500
-val Cyan400 = Mint400
-val Indigo400 = Color(0xFF818CF8)
+val Slate950 = InkPrimary
+val Slate900 = IvoryBackground
+val Slate850 = IvorySurface
+val Slate800 = IvorySurfaceMuted
+val Slate700 = IvoryBorder
+val Slate600 = GraySecondary
+val Slate400 = GraySecondary
+val Slate300 = GraySecondary
+val Slate200 = GrayTertiary
+val Slate50  = InkPrimary
+
+val Mint500 = EvergreenDark
+val Mint400 = EvergreenPrimary
+val Mint300 = EvergreenPrimary
+val MintContainer = SageBackground
+val MintBorder = SageBorder
+val OnMint = OnEvergreen
+
+val Sky400 = EvergreenPrimary
+val Amber400 = WarmOchre
+val Emerald400 = EvergreenPrimary
+val Rose400 = MutedRust
+val RoseContainer = MutedRustContainer
+val RoseBorder = MutedRustBorder
+
+val Cyan500 = EvergreenDark
+val Cyan400 = EvergreenPrimary
+val Indigo400 = EvergreenPrimary

@@ -53,19 +53,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService
 import com.antibrainrot.app.blocking.PermissionManager
-import com.antibrainrot.app.ui.theme.Mint300
-import com.antibrainrot.app.ui.theme.Mint400
-import com.antibrainrot.app.ui.theme.MintBorder
-import com.antibrainrot.app.ui.theme.MintContainer
-import com.antibrainrot.app.ui.theme.OnMint
-import com.antibrainrot.app.ui.theme.Slate200
-import com.antibrainrot.app.ui.theme.Slate300
-import com.antibrainrot.app.ui.theme.Slate400
-import com.antibrainrot.app.ui.theme.Slate50
-import com.antibrainrot.app.ui.theme.Slate700
-import com.antibrainrot.app.ui.theme.Slate800
-import com.antibrainrot.app.ui.theme.Slate850
-import com.antibrainrot.app.ui.theme.Slate900
+import com.antibrainrot.app.ui.theme.EvergreenPrimary
+import com.antibrainrot.app.ui.theme.GraySecondary
+import com.antibrainrot.app.ui.theme.InkPrimary
+import com.antibrainrot.app.ui.theme.IvoryBackground
+import com.antibrainrot.app.ui.theme.IvoryBorder
+import com.antibrainrot.app.ui.theme.IvorySurface
+import com.antibrainrot.app.ui.theme.IvorySurfaceMuted
+import com.antibrainrot.app.ui.theme.OnEvergreen
+import com.antibrainrot.app.ui.theme.SageBackground
+import com.antibrainrot.app.ui.theme.SageBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -102,11 +99,11 @@ fun PermissionsScreen(
                 title = {
                     Text(
                         text = "Protection Setup",
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 17.sp
                         ),
-                        color = Slate50
+                        color = InkPrimary
                     )
                 },
                 navigationIcon = {
@@ -114,40 +111,44 @@ fun PermissionsScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Back",
-                            tint = Slate200
+                            tint = InkPrimary
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Slate900
+                    containerColor = IvoryBackground
                 )
             )
         },
-        containerColor = Slate900
+        containerColor = IvoryBackground
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Intro message
             item {
-                Column(modifier = Modifier.padding(bottom = 4.dp)) {
+                Column(modifier = Modifier.padding(bottom = 2.dp)) {
                     Text(
                         text = "Set your boundary",
-                        style = MaterialTheme.typography.headlineSmall.copy(
-                            fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 24.sp,
+                            lineHeight = 30.sp
                         ),
-                        color = Slate50
+                        color = InkPrimary
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Anti-Brainrot redirects selected apps to their clean, short-form-free web versions so you stay in control of your attention.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Slate400,
-                        lineHeight = 22.sp
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontSize = 13.5.sp,
+                            lineHeight = 19.sp
+                        ),
+                        color = GraySecondary
                     )
                 }
             }
@@ -196,58 +197,61 @@ fun PermissionsScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, MintBorder, RoundedCornerShape(18.dp)),
-                        colors = CardDefaults.cardColors(containerColor = Slate850),
-                        shape = RoundedCornerShape(18.dp)
+                            .border(1.dp, SageBorder, RoundedCornerShape(12.dp)),
+                        colors = CardDefaults.cardColors(containerColor = SageBackground),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
                         Column(
-                            modifier = Modifier.padding(22.dp),
+                            modifier = Modifier.padding(18.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(46.dp)
-                                    .background(MintContainer, CircleShape)
-                                    .border(1.dp, MintBorder, CircleShape),
+                                    .size(38.dp)
+                                    .background(EvergreenPrimary.copy(alpha = 0.12f), CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CheckCircle,
                                     contentDescription = null,
-                                    tint = Mint400,
-                                    modifier = Modifier.size(24.dp)
+                                    tint = EvergreenPrimary,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
-                            Spacer(modifier = Modifier.height(14.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
                             Text(
                                 text = "Protection is Ready",
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 16.sp
                                 ),
-                                color = Slate50
+                                color = InkPrimary
                             )
-                            Spacer(modifier = Modifier.height(6.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = "Your boundaries are active. YouTube, Instagram, Facebook, and Snapchat will now open through your filtered experience.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Slate300,
-                                lineHeight = 20.sp,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontSize = 12.5.sp,
+                                    lineHeight = 18.sp
+                                ),
+                                color = GraySecondary,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
-                            Spacer(modifier = Modifier.height(18.dp))
+                            Spacer(modifier = Modifier.height(14.dp))
                             Button(
                                 onClick = onNavigateBack,
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().height(44.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = Mint400,
-                                    contentColor = OnMint
+                                    containerColor = EvergreenPrimary,
+                                    contentColor = OnEvergreen
                                 ),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = RoundedCornerShape(10.dp)
                             ) {
                                 Text(
                                     text = "Return to Home",
-                                    fontWeight = FontWeight.Bold,
-                                    color = OnMint
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 14.sp,
+                                    color = OnEvergreen
                                 )
                             }
                         }
@@ -277,16 +281,16 @@ private fun PermissionStepCard(
             .fillMaxWidth()
             .border(
                 width = 1.dp,
-                color = if (isCompleted) MintBorder else Slate700,
-                shape = RoundedCornerShape(18.dp)
+                color = if (isCompleted) SageBorder else IvoryBorder,
+                shape = RoundedCornerShape(12.dp)
             ),
         colors = CardDefaults.cardColors(
-            containerColor = Slate850
+            containerColor = IvorySurface
         ),
-        shape = RoundedCornerShape(18.dp)
+        shape = RoundedCornerShape(12.dp)
     ) {
         Column(
-            modifier = Modifier.padding(20.dp)
+            modifier = Modifier.padding(16.dp)
         ) {
             // Header Row
             Row(
@@ -296,13 +300,13 @@ private fun PermissionStepCard(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(28.dp)
+                            .size(24.dp)
                             .background(
-                                color = if (isCompleted) Mint400 else Slate700,
+                                color = if (isCompleted) EvergreenPrimary else IvorySurfaceMuted,
                                 shape = CircleShape
                             ),
                         contentAlignment = Alignment.Center
@@ -311,58 +315,61 @@ private fun PermissionStepCard(
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = OnMint,
-                                modifier = Modifier.size(16.dp)
+                                tint = OnEvergreen,
+                                modifier = Modifier.size(14.dp)
                             )
                         } else {
                             Text(
                                 text = stepNumber,
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                color = Slate50
+                                color = InkPrimary
                             )
                         }
                     }
                     Column {
                         Text(
                             text = title,
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Slate50
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 15.sp
+                            ),
+                            color = InkPrimary
                         )
                         Text(
                             text = subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Slate400
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                            color = GraySecondary
                         )
                     }
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = if (isCompleted) MintContainer else Slate800,
+                    shape = RoundedCornerShape(6.dp),
+                    color = if (isCompleted) SageBackground else IvorySurfaceMuted,
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        if (isCompleted) MintBorder else Slate700
+                        if (isCompleted) SageBorder else IvoryBorder
                     )
                 ) {
                     Text(
                         text = badgeText,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (isCompleted) Mint300 else Slate300
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                        color = if (isCompleted) EvergreenPrimary else GraySecondary
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Explanation Section
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Slate900, RoundedCornerShape(12.dp))
-                    .border(1.dp, Slate800, RoundedCornerShape(12.dp))
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .background(IvorySurfaceMuted, RoundedCornerShape(8.dp))
+                    .border(1.dp, IvoryBorder, RoundedCornerShape(8.dp))
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 ExplanationBullet(
                     label = "Why it's needed",
@@ -379,57 +386,59 @@ private fun PermissionStepCard(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             if (!isCompleted) {
                 Text(
                     text = instructionsText,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = Slate400,
-                    modifier = Modifier.padding(bottom = 12.dp)
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                    color = GraySecondary,
+                    modifier = Modifier.padding(bottom = 10.dp)
                 )
 
                 Button(
                     onClick = onActionClick,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().height(44.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Mint400,
-                        contentColor = OnMint
+                        containerColor = EvergreenPrimary,
+                        contentColor = OnEvergreen
                     ),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.OpenInNew,
                         contentDescription = null,
-                        tint = OnMint,
-                        modifier = Modifier.size(16.dp)
+                        tint = OnEvergreen,
+                        modifier = Modifier.size(15.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = actionButtonText,
-                        fontWeight = FontWeight.Bold,
-                        color = OnMint
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.5.sp,
+                        color = OnEvergreen
                     )
                 }
             } else {
                 OutlinedButton(
                     onClick = onActionClick,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Slate300),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Slate700)
+                    modifier = Modifier.fillMaxWidth().height(42.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder)
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
-                        tint = Mint400,
-                        modifier = Modifier.size(16.dp)
+                        tint = EvergreenPrimary,
+                        modifier = Modifier.size(15.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = actionButtonText,
-                        color = Slate300,
-                        style = MaterialTheme.typography.bodySmall
+                        color = InkPrimary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium
                     )
                 }
             }
@@ -445,22 +454,21 @@ private fun ExplanationBullet(
 ) {
     Column {
         Text(
-            text = label.uppercase(),
+            text = label,
             style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.5.sp
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold
             ),
-            color = if (isHighlight) Mint400 else Slate400
+            color = if (isHighlight) EvergreenPrimary else InkPrimary
         )
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(1.dp))
         Text(
             text = description,
             style = MaterialTheme.typography.bodySmall.copy(
                 fontSize = 12.sp,
                 lineHeight = 17.sp
             ),
-            color = if (isHighlight) Slate200 else Slate300
+            color = GraySecondary
         )
     }
 }

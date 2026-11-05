@@ -73,20 +73,17 @@ import com.antibrainrot.app.browser.SafeWebViewClient
 import com.antibrainrot.app.domain.model.PlatformOrigins
 import com.antibrainrot.app.filtering.FilterEngine
 import com.antibrainrot.app.security.WebViewSecurityConfig
-import com.antibrainrot.app.ui.theme.Mint300
-import com.antibrainrot.app.ui.theme.Mint400
-import com.antibrainrot.app.ui.theme.MintBorder
-import com.antibrainrot.app.ui.theme.MintContainer
-import com.antibrainrot.app.ui.theme.OnMint
-import com.antibrainrot.app.ui.theme.Slate200
-import com.antibrainrot.app.ui.theme.Slate300
-import com.antibrainrot.app.ui.theme.Slate400
-import com.antibrainrot.app.ui.theme.Slate50
-import com.antibrainrot.app.ui.theme.Slate700
-import com.antibrainrot.app.ui.theme.Slate800
-import com.antibrainrot.app.ui.theme.Slate850
-import com.antibrainrot.app.ui.theme.Slate900
-import com.antibrainrot.app.ui.theme.Slate950
+import com.antibrainrot.app.ui.theme.EvergreenPrimary
+import com.antibrainrot.app.ui.theme.GraySecondary
+import com.antibrainrot.app.ui.theme.GrayTertiary
+import com.antibrainrot.app.ui.theme.InkPrimary
+import com.antibrainrot.app.ui.theme.IvoryBackground
+import com.antibrainrot.app.ui.theme.IvoryBorder
+import com.antibrainrot.app.ui.theme.IvorySurface
+import com.antibrainrot.app.ui.theme.IvorySurfaceMuted
+import com.antibrainrot.app.ui.theme.OnEvergreen
+import com.antibrainrot.app.ui.theme.SageBackground
+import com.antibrainrot.app.ui.theme.SageBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -134,19 +131,19 @@ fun BrowserScreen(
                             Text(
                                 text = state.meta.displayName,
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 17.sp
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 16.sp
                                 ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                color = Slate50
+                                color = InkPrimary
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Box(
                                     modifier = Modifier
                                         .size(6.dp)
                                         .background(
-                                            color = if (state.isFilteringEnabled) Mint400 else Slate400,
+                                            color = if (state.isFilteringEnabled) EvergreenPrimary else GrayTertiary,
                                             shape = CircleShape
                                         )
                                 )
@@ -157,7 +154,7 @@ fun BrowserScreen(
                                     } else "Filtering off",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontSize = 11.sp,
-                                    color = if (state.isFilteringEnabled) Mint300 else Slate400
+                                    color = if (state.isFilteringEnabled) EvergreenPrimary else GraySecondary
                                 )
                             }
                         }
@@ -170,7 +167,7 @@ fun BrowserScreen(
                             Icon(
                                 Icons.Default.ArrowBack,
                                 contentDescription = "Dashboard",
-                                tint = Slate200
+                                tint = InkPrimary
                             )
                         }
                     },
@@ -182,7 +179,7 @@ fun BrowserScreen(
                             Icon(
                                 Icons.Default.ArrowBack,
                                 contentDescription = "Back",
-                                tint = if (state.canGoBack) Slate200 else Slate700
+                                tint = if (state.canGoBack) InkPrimary else GrayTertiary
                             )
                         }
                         IconButton(
@@ -192,36 +189,36 @@ fun BrowserScreen(
                             Icon(
                                 Icons.Default.ArrowForward,
                                 contentDescription = "Forward",
-                                tint = if (state.canGoForward) Slate200 else Slate700
+                                tint = if (state.canGoForward) InkPrimary else GrayTertiary
                             )
                         }
                         IconButton(onClick = { webViewRef?.reload() }) {
                             Icon(
                                 Icons.Default.Refresh,
                                 contentDescription = "Reload",
-                                tint = Slate200
+                                tint = InkPrimary
                             )
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Slate900
+                        containerColor = IvoryBackground
                     )
                 )
 
-                // Loading progress bar in soft signature mint
+                // Loading progress bar in signature evergreen
                 if (state.isLoading) {
                     LinearProgressIndicator(
                         progress = state.progress / 100f,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(2.5.dp),
-                        color = Mint400,
-                        trackColor = Slate800
+                        color = EvergreenPrimary,
+                        trackColor = IvorySurfaceMuted
                     )
                 }
             }
         },
-        containerColor = Slate900
+        containerColor = IvoryBackground
     ) { paddingValues ->
         Box(
             modifier = Modifier
@@ -369,16 +366,16 @@ fun BrowserScreen(
                     onDismissRequest = { viewModel.dismissUnapprovedDomain() },
                     title = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Warning, contentDescription = null, tint = Slate400)
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text("External Link", fontWeight = FontWeight.Bold, color = Slate50)
+                            Icon(Icons.Default.Warning, contentDescription = null, tint = GraySecondary, modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("External Link", fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = InkPrimary)
                         }
                     },
                     text = {
                         Text(
                             text = "This link leads to an external website outside of ${state.meta.displayName}:\n\n$unapprovedUrl\n\nWould you like to open it in your default system browser?",
-                            style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
-                            color = Slate300
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp, lineHeight = 18.sp),
+                            color = GraySecondary
                         )
                     },
                     confirmButton = {
@@ -393,23 +390,23 @@ fun BrowserScreen(
                                 }
                             },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Mint400,
-                                contentColor = OnMint
+                                containerColor = EvergreenPrimary,
+                                contentColor = OnEvergreen
                             ),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(8.dp)
                         ) {
-                            Text("Open in Browser", fontWeight = FontWeight.Bold, color = OnMint)
+                            Text("Open in Browser", fontWeight = FontWeight.SemiBold, color = OnEvergreen)
                         }
                     },
                     dismissButton = {
                         TextButton(onClick = { viewModel.dismissUnapprovedDomain() }) {
-                            Text("Cancel", color = Slate400)
+                            Text("Cancel", color = GraySecondary)
                         }
                     },
-                    shape = RoundedCornerShape(18.dp),
-                    containerColor = Slate850,
-                    titleContentColor = Slate50,
-                    textContentColor = Slate300
+                    shape = RoundedCornerShape(14.dp),
+                    containerColor = IvorySurface,
+                    titleContentColor = InkPrimary,
+                    textContentColor = GraySecondary
                 )
             }
         }
@@ -425,47 +422,47 @@ fun BlockedRouteShield(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Slate950.copy(alpha = 0.94f))
+            .background(InkPrimary.copy(alpha = 0.45f))
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = Slate850),
-            shape = RoundedCornerShape(20.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Slate700)
+            colors = CardDefaults.cardColors(containerColor = IvorySurface),
+            shape = RoundedCornerShape(16.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder)
         ) {
             Column(
-                modifier = Modifier.padding(26.dp),
+                modifier = Modifier.padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
-                        .size(64.dp)
-                        .background(MintContainer, CircleShape)
-                        .border(1.dp, MintBorder, CircleShape),
+                        .size(54.dp)
+                        .background(SageBackground, CircleShape)
+                        .border(1.dp, SageBorder, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Shield,
                         contentDescription = null,
-                        tint = Mint400,
-                        modifier = Modifier.size(32.dp)
+                        tint = EvergreenPrimary,
+                        modifier = Modifier.size(26.dp)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Box(
                     modifier = Modifier
-                        .background(MintContainer, RoundedCornerShape(8.dp))
-                        .border(1.dp, MintBorder, RoundedCornerShape(8.dp))
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                        .background(SageBackground, RoundedCornerShape(6.dp))
+                        .border(1.dp, SageBorder, RoundedCornerShape(6.dp))
+                        .padding(horizontal = 10.dp, vertical = 3.dp)
                 ) {
                     Text(
                         text = "Distraction Feed Shielded",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = Mint300
+                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                        color = EvergreenPrimary
                     )
                 }
 
@@ -473,47 +470,53 @@ fun BlockedRouteShield(
 
                 Text(
                     text = "Feed Intercepted",
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Slate50
+                    style = MaterialTheme.typography.headlineMedium.copy(
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 22.sp
+                    ),
+                    color = InkPrimary
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
                     text = "$feedName feed was filtered out to protect your attention. You can return to the platform home to browse normal posts, search, and videos intentionally.",
-                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp
+                    ),
                     textAlign = TextAlign.Center,
-                    color = Slate300
+                    color = GraySecondary
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 Button(
                     onClick = onReturnToFeed,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
+                        .height(44.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Mint400,
-                        contentColor = OnMint
+                        containerColor = EvergreenPrimary,
+                        contentColor = OnEvergreen
                     ),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Return to Platform Feed", fontWeight = FontWeight.Bold, color = OnMint)
+                    Text("Return to Platform Feed", fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, color = OnEvergreen)
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedButton(
                     onClick = onReturnToDashboard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Slate700),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Slate300)
+                        .height(42.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
                 ) {
-                    Text("Back to Dashboard", color = Slate300)
+                    Text("Back to Dashboard", color = InkPrimary, fontSize = 13.sp)
                 }
             }
         }
@@ -529,82 +532,87 @@ fun ErrorStateView(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Slate900)
+            .background(IvoryBackground)
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = Slate850),
-            shape = RoundedCornerShape(20.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Slate700)
+            colors = CardDefaults.cardColors(containerColor = IvorySurface),
+            shape = RoundedCornerShape(16.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(26.dp)
+                    .padding(24.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(54.dp)
-                        .background(Slate800, CircleShape)
-                        .border(1.dp, Slate700, CircleShape),
+                        .size(48.dp)
+                        .background(IvorySurfaceMuted, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Warning,
                         contentDescription = null,
-                        tint = Slate400,
-                        modifier = Modifier.size(28.dp)
+                        tint = GraySecondary,
+                        modifier = Modifier.size(24.dp)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
                     text = "Connection Error",
-                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                    color = Slate50
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 18.sp
+                    ),
+                    color = InkPrimary
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
                     text = message,
-                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp
+                    ),
                     textAlign = TextAlign.Center,
-                    color = Slate400
+                    color = GraySecondary
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 Button(
                     onClick = onRetry,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
+                        .height(44.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Mint400,
-                        contentColor = OnMint
+                        containerColor = EvergreenPrimary,
+                        contentColor = OnEvergreen
                     ),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Retry", fontWeight = FontWeight.Bold, color = OnMint)
+                    Text("Retry", fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, color = OnEvergreen)
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedButton(
                     onClick = onGoHome,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Slate700),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Slate300)
+                        .height(42.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
                 ) {
-                    Text("Load Home", color = Slate300)
+                    Text("Load Home", color = InkPrimary, fontSize = 13.sp)
                 }
             }
         }

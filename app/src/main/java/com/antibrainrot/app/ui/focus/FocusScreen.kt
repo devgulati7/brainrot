@@ -45,20 +45,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.antibrainrot.app.ui.theme.Mint300
-import com.antibrainrot.app.ui.theme.Mint400
-import com.antibrainrot.app.ui.theme.MintBorder
-import com.antibrainrot.app.ui.theme.MintContainer
-import com.antibrainrot.app.ui.theme.OnMint
-import com.antibrainrot.app.ui.theme.Rose400
-import com.antibrainrot.app.ui.theme.Slate200
-import com.antibrainrot.app.ui.theme.Slate300
-import com.antibrainrot.app.ui.theme.Slate400
-import com.antibrainrot.app.ui.theme.Slate50
-import com.antibrainrot.app.ui.theme.Slate700
-import com.antibrainrot.app.ui.theme.Slate800
-import com.antibrainrot.app.ui.theme.Slate850
-import com.antibrainrot.app.ui.theme.Slate900
+import com.antibrainrot.app.ui.theme.EvergreenPrimary
+import com.antibrainrot.app.ui.theme.GraySecondary
+import com.antibrainrot.app.ui.theme.InkPrimary
+import com.antibrainrot.app.ui.theme.IvoryBackground
+import com.antibrainrot.app.ui.theme.IvoryBorder
+import com.antibrainrot.app.ui.theme.IvorySurface
+import com.antibrainrot.app.ui.theme.MutedRust
+import com.antibrainrot.app.ui.theme.OnEvergreen
+import com.antibrainrot.app.ui.theme.SageBackground
+import com.antibrainrot.app.ui.theme.SageBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,11 +70,11 @@ fun FocusScreen(
                 title = {
                     Text(
                         text = "Focus Session",
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 17.sp
                         ),
-                        color = Slate50
+                        color = InkPrimary
                     )
                 },
                 navigationIcon = {
@@ -86,20 +82,20 @@ fun FocusScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Back",
-                            tint = Slate200
+                            tint = InkPrimary
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Slate900)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = IvoryBackground)
             )
         },
-        containerColor = Slate900
+        containerColor = IvoryBackground
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 24.dp, vertical = 20.dp),
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -107,19 +103,19 @@ fun FocusScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Focus Circle Display
                 Box(
                     modifier = Modifier
-                        .size(230.dp)
+                        .size(210.dp)
                         .background(
-                            color = if (state.isFocusActive) MintContainer else Slate850,
+                            color = if (state.isFocusActive) SageBackground else IvorySurface,
                             shape = CircleShape
                         )
                         .border(
                             width = 1.dp,
-                            color = if (state.isFocusActive) MintBorder else Slate700,
+                            color = if (state.isFocusActive) SageBorder else IvoryBorder,
                             shape = CircleShape
                         ),
                     contentAlignment = Alignment.Center
@@ -128,10 +124,10 @@ fun FocusScreen(
                         Icon(
                             imageVector = if (state.isFocusActive) Icons.Default.Shield else Icons.Default.HourglassBottom,
                             contentDescription = null,
-                            tint = if (state.isFocusActive) Mint400 else Slate400,
-                            modifier = Modifier.size(34.dp)
+                            tint = if (state.isFocusActive) EvergreenPrimary else GraySecondary,
+                            modifier = Modifier.size(28.dp)
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = if (state.isFocusActive) {
                                 val totalSeconds = state.remainingMillis / 1000
@@ -142,33 +138,33 @@ fun FocusScreen(
                                 "${state.selectedDurationMinutes}:00"
                             },
                             style = MaterialTheme.typography.displayMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 40.sp
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 38.sp
                             ),
-                            color = Slate50
+                            color = InkPrimary
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(3.dp))
                         Text(
                             text = if (state.isFocusActive) "Focus session active" else "Ready to focus",
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                            color = if (state.isFocusActive) Mint300 else Slate400
+                            color = if (state.isFocusActive) EvergreenPrimary else GraySecondary
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(36.dp))
+                Spacer(modifier = Modifier.height(32.dp))
 
                 // Duration selector buttons (disabled during active session)
                 if (!state.isFocusActive) {
                     Text(
                         text = "Select Session Duration",
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.5.sp
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.5.sp
                         ),
-                        color = Slate400
+                        color = InkPrimary
                     )
-                    Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -178,22 +174,22 @@ fun FocusScreen(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) MintContainer else Slate850)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (isSelected) SageBackground else IvorySurface)
                                     .border(
                                         width = 1.dp,
-                                        color = if (isSelected) Mint400 else Slate700,
-                                        shape = RoundedCornerShape(12.dp)
+                                        color = if (isSelected) EvergreenPrimary else IvoryBorder,
+                                        shape = RoundedCornerShape(10.dp)
                                     )
                                     .clickable { viewModel.setDuration(mins) }
-                                    .padding(vertical = 12.dp),
+                                    .padding(vertical = 11.dp),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = "${mins}m",
-                                    color = if (isSelected) Mint300 else Slate300,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 14.sp
+                                    color = if (isSelected) EvergreenPrimary else GraySecondary,
+                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                    fontSize = 13.5.sp
                                 )
                             }
                         }
@@ -202,25 +198,25 @@ fun FocusScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, MintBorder, RoundedCornerShape(16.dp)),
-                        colors = CardDefaults.cardColors(containerColor = Slate850),
-                        shape = RoundedCornerShape(16.dp)
+                            .border(1.dp, SageBorder, RoundedCornerShape(12.dp)),
+                        colors = CardDefaults.cardColors(containerColor = IvorySurface),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
                         Column(
-                            modifier = Modifier.padding(18.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
                                     imageVector = Icons.Default.Check,
                                     contentDescription = null,
-                                    tint = Mint400,
-                                    modifier = Modifier.size(16.dp)
+                                    tint = EvergreenPrimary,
+                                    modifier = Modifier.size(15.dp)
                                 )
-                                Spacer(modifier = Modifier.width(10.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = "Covered distraction apps redirected",
-                                    color = Slate300,
+                                    color = InkPrimary,
                                     fontSize = 13.sp
                                 )
                             }
@@ -228,13 +224,13 @@ fun FocusScreen(
                                 Icon(
                                     imageVector = Icons.Default.Check,
                                     contentDescription = null,
-                                    tint = Mint400,
-                                    modifier = Modifier.size(16.dp)
+                                    tint = EvergreenPrimary,
+                                    modifier = Modifier.size(15.dp)
                                 )
-                                Spacer(modifier = Modifier.width(10.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = "Shorts, Reels, and algorithmic feeds filtered",
-                                    color = Slate300,
+                                    color = InkPrimary,
                                     fontSize = 13.sp
                                 )
                             }
@@ -249,26 +245,26 @@ fun FocusScreen(
                     onClick = { viewModel.stopSession() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Slate700),
+                        .height(44.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, IvoryBorder),
                     colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = Slate850,
-                        contentColor = Slate300
+                        containerColor = IvorySurface,
+                        contentColor = InkPrimary
                     )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Stop,
                         contentDescription = null,
-                        tint = Rose400,
-                        modifier = Modifier.size(18.dp)
+                        tint = MutedRust,
+                        modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "End Focus Session",
-                        color = Slate300,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp
+                        color = InkPrimary,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 13.5.sp
                     )
                 }
             } else {
@@ -276,25 +272,25 @@ fun FocusScreen(
                     onClick = { viewModel.startSession() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp),
+                        .height(46.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Mint400,
-                        contentColor = OnMint
+                        containerColor = EvergreenPrimary,
+                        contentColor = OnEvergreen
                     ),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
                         contentDescription = null,
-                        tint = OnMint,
-                        modifier = Modifier.size(18.dp)
+                        tint = OnEvergreen,
+                        modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Start Focus Session",
-                        color = OnMint,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp
+                        color = OnEvergreen,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp
                     )
                 }
             }
