@@ -9,10 +9,10 @@ import androidx.compose.ui.graphics.Color
 val Typography = Typography()
 
 private val RefinedColorScheme = lightColorScheme(
-    primary = EvergreenPrimary,
-    onPrimary = OnEvergreen,
-    primaryContainer = SageTint,
-    onPrimaryContainer = EvergreenPrimary,
+    primary = PrimaryBlue,
+    onPrimary = OnPrimaryBlue,
+    primaryContainer = BlueContainer,
+    onPrimaryContainer = PrimaryBlue,
     secondary = InkSecondary,
     onSecondary = SurfaceClean,
     secondaryContainer = SurfaceSubtle,

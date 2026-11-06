@@ -22,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.OpenInBrowser
-import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
@@ -55,15 +54,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
+import com.antibrainrot.app.ui.theme.BlueContainer
 import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.EvergreenPrimary
 import com.antibrainrot.app.ui.theme.InkPrimary
 import com.antibrainrot.app.ui.theme.InkSecondary
 import com.antibrainrot.app.ui.theme.InkTertiary
 import com.antibrainrot.app.ui.theme.LineDivider
 import com.antibrainrot.app.ui.theme.OchreAlert
-import com.antibrainrot.app.ui.theme.OnEvergreen
-import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.OnPrimaryBlue
+import com.antibrainrot.app.ui.theme.PrimaryBlue
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
@@ -101,7 +100,7 @@ fun DashboardScreen(
                         Icon(
                             imageVector = Icons.Default.Shield,
                             contentDescription = null,
-                            tint = EvergreenPrimary,
+                            tint = PrimaryBlue,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -116,16 +115,6 @@ fun DashboardScreen(
                     }
                 },
                 actions = {
-                    if (!state.isAccessibilityActive) {
-                        IconButton(onClick = onNavigateToPermissions) {
-                            Icon(
-                                imageVector = Icons.Default.Security,
-                                contentDescription = "Setup Permissions",
-                                tint = OchreAlert,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
                     IconButton(onClick = onNavigateToStatistics) {
                         Icon(
                             imageVector = Icons.Default.BarChart,
@@ -223,11 +212,16 @@ fun DashboardScreen(
                                         fontWeight = FontWeight.Medium
                                     ),
                                     color = when {
-                                        state.isProtectionActive -> EvergreenPrimary
+                                        state.isProtectionActive -> PrimaryBlue
                                         !state.userPreferences.isAppBlockingEnabled -> InkSecondary
                                         else -> OchreAlert
                                     }
                                 )
+                            }
+                            val switchCheckedTrackColor = when {
+                                state.isProtectionActive -> PrimaryBlue
+                                state.userPreferences.isAppBlockingEnabled -> OchreAlert
+                                else -> SurfaceSubtle
                             }
                             Switch(
                                 checked = state.userPreferences.isAppBlockingEnabled,
@@ -236,7 +230,7 @@ fun DashboardScreen(
                                 },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = EvergreenPrimary,
+                                    checkedTrackColor = switchCheckedTrackColor,
                                     uncheckedThumbColor = InkTertiary,
                                     uncheckedTrackColor = SurfaceSubtle
                                 )
@@ -254,7 +248,7 @@ fun DashboardScreen(
                                     Box(
                                         modifier = Modifier
                                             .size(6.dp)
-                                            .background(EvergreenPrimary, CircleShape)
+                                            .background(PrimaryBlue, CircleShape)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
@@ -335,7 +329,7 @@ fun DashboardScreen(
                                             fontSize = 24.sp,
                                             lineHeight = 28.sp
                                         ),
-                                        color = EvergreenPrimary
+                                        color = PrimaryBlue
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
@@ -376,13 +370,13 @@ fun DashboardScreen(
                                     Box(
                                         modifier = Modifier
                                             .size(24.dp)
-                                            .background(SageTint, CircleShape),
+                                            .background(BlueContainer, CircleShape),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Shield,
                                             contentDescription = null,
-                                            tint = EvergreenPrimary,
+                                            tint = PrimaryBlue,
                                             modifier = Modifier.size(13.dp)
                                         )
                                     }
@@ -426,7 +420,7 @@ fun DashboardScreen(
                 }
             }
 
-            // 4. Protected Apps (Compact horizontal row of four evenly spaced apps)
+            // 4. Protected Apps (Compact horizontal row of four evenly spaced apps, no repeated status captions)
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(
@@ -472,13 +466,13 @@ fun DashboardScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable { onNavigateToBrowser(platformId) }
-                                    .padding(vertical = 2.dp)
+                                    .padding(vertical = 4.dp)
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(24.dp)
+                                        .size(26.dp)
                                         .background(
-                                            if (state.isProtectionActive) SageTint else SurfaceSubtle,
+                                            if (state.isProtectionActive) BlueContainer else SurfaceSubtle,
                                             CircleShape
                                         ),
                                     contentAlignment = Alignment.Center
@@ -489,7 +483,7 @@ fun DashboardScreen(
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 11.sp
                                         ),
-                                        color = if (state.isProtectionActive) EvergreenPrimary else InkPrimary
+                                        color = if (state.isProtectionActive) PrimaryBlue else InkPrimary
                                     )
                                 }
                                 Spacer(modifier = Modifier.height(4.dp))
@@ -501,15 +495,6 @@ fun DashboardScreen(
                                     ),
                                     color = InkPrimary,
                                     maxLines = 1
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = if (state.isProtectionActive) "Covered" else "Paused",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 10.5.sp,
-                                        fontWeight = FontWeight.Normal
-                                    ),
-                                    color = if (state.isProtectionActive) EvergreenPrimary else InkSecondary
                                 )
                             }
                         }
@@ -525,15 +510,15 @@ fun DashboardScreen(
                         .fillMaxWidth()
                         .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = EvergreenPrimary,
-                        contentColor = OnEvergreen
+                        containerColor = PrimaryBlue,
+                        contentColor = OnPrimaryBlue
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.OpenInBrowser,
                         contentDescription = null,
-                        tint = OnEvergreen,
+                        tint = OnPrimaryBlue,
                         modifier = Modifier.size(17.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -541,7 +526,7 @@ fun DashboardScreen(
                         text = "Open Filtered Browser",
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
-                        color = OnEvergreen
+                        color = OnPrimaryBlue
                     )
                 }
             }
@@ -595,7 +580,7 @@ fun DashboardScreen(
                                         fontWeight = FontWeight.SemiBold,
                                         fontSize = 13.5.sp
                                     ),
-                                    color = if (state.isFocusActive) EvergreenPrimary else InkPrimary
+                                    color = if (state.isFocusActive) PrimaryBlue else InkPrimary
                                 )
                             }
                         }
