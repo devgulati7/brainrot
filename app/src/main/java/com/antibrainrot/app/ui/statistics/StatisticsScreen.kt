@@ -51,16 +51,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
+import com.antibrainrot.app.ui.theme.BlueBorder
+import com.antibrainrot.app.ui.theme.BlueContainer
 import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.EvergreenPrimary
 import com.antibrainrot.app.ui.theme.InkPrimary
 import com.antibrainrot.app.ui.theme.InkSecondary
 import com.antibrainrot.app.ui.theme.InkTertiary
 import com.antibrainrot.app.ui.theme.LineDivider
+import com.antibrainrot.app.ui.theme.PrimaryBlue
 import com.antibrainrot.app.ui.theme.RustMuted
 import com.antibrainrot.app.ui.theme.RustTint
-import com.antibrainrot.app.ui.theme.SageLine
-import com.antibrainrot.app.ui.theme.SageTint
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 import java.text.SimpleDateFormat
@@ -152,15 +152,21 @@ fun StatisticsScreen(
                         Spacer(modifier = Modifier.height(12.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            Column {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
                                 Text(
-                                    text = "Filtered Web Usage",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = InkSecondary
+                                    text = "Filtered web usage",
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontSize = 12.sp,
+                                        lineHeight = 16.sp
+                                    ),
+                                    color = InkSecondary,
+                                    maxLines = 2
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                Spacer(modifier = Modifier.height(4.dp))
                                 val totalMin = filteredDailyUsages.sumOf { it.usageMinutes }
                                 Text(
                                     text = "$totalMin min",
@@ -169,18 +175,24 @@ fun StatisticsScreen(
                                     color = InkPrimary
                                 )
                             }
-                            Column {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
                                 Text(
-                                    text = "Distractions Shielded",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = InkSecondary
+                                    text = "Distractions shielded",
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontSize = 12.sp,
+                                        lineHeight = 16.sp
+                                    ),
+                                    color = InkSecondary,
+                                    maxLines = 2
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = "${state.totalBlockedAttempts}",
                                     fontSize = 22.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = EvergreenPrimary
+                                    color = PrimaryBlue
                                 )
                             }
                         }
@@ -252,14 +264,14 @@ fun StatisticsScreen(
                         if (usage.blockedCount > 0) {
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
-                                color = SageTint,
-                                border = androidx.compose.foundation.BorderStroke(1.dp, SageLine)
+                                color = BlueContainer,
+                                border = androidx.compose.foundation.BorderStroke(1.dp, BlueBorder)
                             ) {
                                 Text(
                                     text = "${usage.blockedCount} shielded",
                                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                                    color = EvergreenPrimary
+                                    color = PrimaryBlue
                                 )
                             }
                         }
@@ -301,13 +313,13 @@ fun StatisticsScreen(
                             Box(
                                 modifier = Modifier
                                     .size(24.dp)
-                                    .background(SageTint, CircleShape),
+                                    .background(BlueContainer, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Shield,
                                     contentDescription = null,
-                                    tint = EvergreenPrimary,
+                                    tint = PrimaryBlue,
                                     modifier = Modifier.size(13.dp)
                                 )
                             }

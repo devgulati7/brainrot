@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,8 +15,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
@@ -45,15 +48,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.antibrainrot.app.ui.theme.BlueBorder
+import com.antibrainrot.app.ui.theme.BlueContainer
 import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.EvergreenPrimary
 import com.antibrainrot.app.ui.theme.InkPrimary
 import com.antibrainrot.app.ui.theme.InkSecondary
 import com.antibrainrot.app.ui.theme.LineDivider
-import com.antibrainrot.app.ui.theme.OnEvergreen
+import com.antibrainrot.app.ui.theme.OnPrimaryBlue
+import com.antibrainrot.app.ui.theme.PrimaryBlue
 import com.antibrainrot.app.ui.theme.RustMuted
-import com.antibrainrot.app.ui.theme.SageLine
-import com.antibrainrot.app.ui.theme.SageTint
 import com.antibrainrot.app.ui.theme.SurfaceClean
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,157 +98,172 @@ fun FocusScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(horizontal = 24.dp, vertical = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Focus Circle Display
+            Box(
+                modifier = Modifier
+                    .size(180.dp)
+                    .background(
+                        color = if (state.isFocusActive) BlueContainer else SurfaceClean,
+                        shape = CircleShape
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = if (state.isFocusActive) BlueBorder else LineDivider,
+                        shape = CircleShape
+                    ),
+                contentAlignment = Alignment.Center
             ) {
-                Spacer(modifier = Modifier.height(10.dp))
-
-                // Focus Circle Display
-                Box(
-                    modifier = Modifier
-                        .size(200.dp)
-                        .background(
-                            color = if (state.isFocusActive) SageTint else SurfaceClean,
-                            shape = CircleShape
-                        )
-                        .border(
-                            width = 1.dp,
-                            color = if (state.isFocusActive) SageLine else LineDivider,
-                            shape = CircleShape
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(
-                            imageVector = if (state.isFocusActive) Icons.Default.Shield else Icons.Default.HourglassBottom,
-                            contentDescription = null,
-                            tint = if (state.isFocusActive) EvergreenPrimary else InkSecondary,
-                            modifier = Modifier.size(26.dp)
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = if (state.isFocusActive) {
-                                val totalSeconds = state.remainingMillis / 1000
-                                val minutes = totalSeconds / 60
-                                val seconds = totalSeconds % 60
-                                String.format("%02d:%02d", minutes, seconds)
-                            } else {
-                                "${state.selectedDurationMinutes}:00"
-                            },
-                            style = MaterialTheme.typography.displayMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 36.sp
-                            ),
-                            color = InkPrimary
-                        )
-                        Spacer(modifier = Modifier.height(3.dp))
-                        Text(
-                            text = if (state.isFocusActive) "Focus session active" else "Ready to focus",
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                            color = if (state.isFocusActive) EvergreenPrimary else InkSecondary
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(28.dp))
-
-                // Duration selector buttons (disabled during active session)
-                if (!state.isFocusActive) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        imageVector = if (state.isFocusActive) Icons.Default.Shield else Icons.Default.HourglassBottom,
+                        contentDescription = null,
+                        tint = if (state.isFocusActive) PrimaryBlue else InkSecondary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Select Session Duration",
-                        style = MaterialTheme.typography.titleSmall.copy(
+                        text = if (state.isFocusActive) {
+                            val totalSeconds = state.remainingMillis / 1000
+                            val minutes = totalSeconds / 60
+                            val seconds = totalSeconds % 60
+                            String.format("%02d:%02d", minutes, seconds)
+                        } else {
+                            "${state.selectedDurationMinutes}:00"
+                        },
+                        style = MaterialTheme.typography.displayMedium.copy(
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.sp
+                            fontSize = 34.sp
                         ),
                         color = InkPrimary
                     )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        listOf(15, 25, 45, 60).forEach { mins ->
-                            val isSelected = state.selectedDurationMinutes == mins
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isSelected) SageTint else SurfaceClean)
-                                    .border(
-                                        width = 1.dp,
-                                        color = if (isSelected) EvergreenPrimary else LineDivider,
-                                        shape = RoundedCornerShape(10.dp)
-                                    )
-                                    .clickable { viewModel.setDuration(mins) }
-                                    .padding(vertical = 10.dp),
-                                contentAlignment = Alignment.Center
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = if (state.isFocusActive) "Focus session active" else "Ready to focus",
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                        color = if (state.isFocusActive) PrimaryBlue else InkSecondary
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // Duration selector buttons or Active session card
+            if (!state.isFocusActive) {
+                Text(
+                    text = "Select Session Duration",
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp
+                    ),
+                    color = InkPrimary
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                    val durations = listOf(15, 25, 45, 60)
+                    if (maxWidth < 340.dp) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Text(
-                                    text = "${mins}m",
-                                    color = if (isSelected) EvergreenPrimary else InkSecondary,
-                                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                                    fontSize = 13.sp
+                                durations.take(2).forEach { mins ->
+                                    DurationChoiceChip(
+                                        mins = mins,
+                                        isSelected = state.selectedDurationMinutes == mins,
+                                        onSelect = { viewModel.setDuration(mins) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                durations.drop(2).forEach { mins ->
+                                    DurationChoiceChip(
+                                        mins = mins,
+                                        isSelected = state.selectedDurationMinutes == mins,
+                                        onSelect = { viewModel.setDuration(mins) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            durations.forEach { mins ->
+                                DurationChoiceChip(
+                                    mins = mins,
+                                    isSelected = state.selectedDurationMinutes == mins,
+                                    onSelect = { viewModel.setDuration(mins) },
+                                    modifier = Modifier.weight(1f)
                                 )
                             }
                         }
                     }
-                } else {
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .border(1.dp, SageLine, RoundedCornerShape(12.dp)),
-                        colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                        shape = RoundedCornerShape(12.dp)
+                }
+            } else {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(1.dp, BlueBorder, RoundedCornerShape(12.dp)),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    tint = EvergreenPrimary,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "Covered distraction apps redirected",
-                                    color = InkPrimary,
-                                    fontSize = 12.5.sp
-                                )
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = Icons.Default.Check,
-                                    contentDescription = null,
-                                    tint = EvergreenPrimary,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(
-                                    text = "Shorts, Reels, and algorithmic feeds filtered",
-                                    color = InkPrimary,
-                                    fontSize = 12.5.sp
-                                )
-                            }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                tint = PrimaryBlue,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Covered distraction apps redirected",
+                                color = InkPrimary,
+                                fontSize = 12.5.sp
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = null,
+                                tint = PrimaryBlue,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Shorts, Reels, and algorithmic feeds filtered",
+                                color = InkPrimary,
+                                fontSize = 12.5.sp
+                            )
                         }
                     }
                 }
             }
 
-            // Action Button
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // Action Button (Touch height >= 48.dp)
             if (state.isFocusActive) {
                 OutlinedButton(
                     onClick = { viewModel.stopSession() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .height(48.dp),
                     shape = RoundedCornerShape(10.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
                     colors = ButtonDefaults.outlinedButtonColors(
@@ -272,28 +290,57 @@ fun FocusScreen(
                     onClick = { viewModel.startSession() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = EvergreenPrimary,
-                        contentColor = OnEvergreen
+                        containerColor = PrimaryBlue,
+                        contentColor = OnPrimaryBlue
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
                         contentDescription = null,
-                        tint = OnEvergreen,
+                        tint = OnPrimaryBlue,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "Start Focus Session",
-                        color = OnEvergreen,
+                        color = OnPrimaryBlue,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.5.sp
                     )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DurationChoiceChip(
+    mins: Int,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isSelected) BlueContainer else SurfaceClean)
+            .border(
+                width = 1.dp,
+                color = if (isSelected) PrimaryBlue else LineDivider,
+                shape = RoundedCornerShape(10.dp)
+            )
+            .clickable(onClick = onSelect)
+            .padding(vertical = 11.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "${mins}m",
+            color = if (isSelected) PrimaryBlue else InkSecondary,
+            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+            fontSize = 13.sp
+        )
     }
 }

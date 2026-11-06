@@ -53,14 +53,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService
 import com.antibrainrot.app.blocking.PermissionManager
+import com.antibrainrot.app.ui.theme.BlueBorder
+import com.antibrainrot.app.ui.theme.BlueContainer
 import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.EvergreenPrimary
 import com.antibrainrot.app.ui.theme.InkPrimary
 import com.antibrainrot.app.ui.theme.InkSecondary
 import com.antibrainrot.app.ui.theme.LineDivider
-import com.antibrainrot.app.ui.theme.OnEvergreen
-import com.antibrainrot.app.ui.theme.SageLine
-import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.OnPrimaryBlue
+import com.antibrainrot.app.ui.theme.PrimaryBlue
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
@@ -197,8 +197,8 @@ fun PermissionsScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, SageLine, RoundedCornerShape(12.dp)),
-                        colors = CardDefaults.cardColors(containerColor = SageTint),
+                            .border(1.dp, BlueBorder, RoundedCornerShape(12.dp)),
+                        colors = CardDefaults.cardColors(containerColor = BlueContainer),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Column(
@@ -208,13 +208,13 @@ fun PermissionsScreen(
                             Box(
                                 modifier = Modifier
                                     .size(36.dp)
-                                    .background(EvergreenPrimary.copy(alpha = 0.12f), CircleShape),
+                                    .background(PrimaryBlue.copy(alpha = 0.12f), CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CheckCircle,
                                     contentDescription = null,
-                                    tint = EvergreenPrimary,
+                                    tint = PrimaryBlue,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -240,10 +240,10 @@ fun PermissionsScreen(
                             Spacer(modifier = Modifier.height(12.dp))
                             Button(
                                 onClick = onNavigateBack,
-                                modifier = Modifier.fillMaxWidth().height(42.dp),
+                                modifier = Modifier.fillMaxWidth().height(48.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = EvergreenPrimary,
-                                    contentColor = OnEvergreen
+                                    containerColor = PrimaryBlue,
+                                    contentColor = OnPrimaryBlue
                                 ),
                                 shape = RoundedCornerShape(10.dp)
                             ) {
@@ -251,7 +251,7 @@ fun PermissionsScreen(
                                     text = "Return to Home",
                                     fontWeight = FontWeight.SemiBold,
                                     fontSize = 13.5.sp,
-                                    color = OnEvergreen
+                                    color = OnPrimaryBlue
                                 )
                             }
                         }
@@ -281,7 +281,7 @@ private fun PermissionStepCard(
             .fillMaxWidth()
             .border(
                 width = 1.dp,
-                color = if (isCompleted) SageLine else LineDivider,
+                color = if (isCompleted) BlueBorder else LineDivider,
                 shape = RoundedCornerShape(12.dp)
             ),
         colors = CardDefaults.cardColors(
@@ -306,7 +306,7 @@ private fun PermissionStepCard(
                         modifier = Modifier
                             .size(24.dp)
                             .background(
-                                color = if (isCompleted) EvergreenPrimary else SurfaceSubtle,
+                                color = if (isCompleted) PrimaryBlue else SurfaceSubtle,
                                 shape = CircleShape
                             ),
                         contentAlignment = Alignment.Center
@@ -315,7 +315,7 @@ private fun PermissionStepCard(
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = OnEvergreen,
+                                tint = OnPrimaryBlue,
                                 modifier = Modifier.size(13.dp)
                             )
                         } else {
@@ -345,17 +345,17 @@ private fun PermissionStepCard(
 
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = if (isCompleted) SageTint else SurfaceSubtle,
+                    color = if (isCompleted) BlueContainer else SurfaceSubtle,
                     border = androidx.compose.foundation.BorderStroke(
                         1.dp,
-                        if (isCompleted) SageLine else LineDivider
+                        if (isCompleted) BlueBorder else LineDivider
                     )
                 ) {
                     Text(
                         text = badgeText,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.5.dp),
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                        color = if (isCompleted) EvergreenPrimary else InkSecondary
+                        color = if (isCompleted) PrimaryBlue else InkSecondary
                     )
                 }
             }
@@ -398,17 +398,17 @@ private fun PermissionStepCard(
 
                 Button(
                     onClick = onActionClick,
-                    modifier = Modifier.fillMaxWidth().height(42.dp),
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = EvergreenPrimary,
-                        contentColor = OnEvergreen
+                        containerColor = PrimaryBlue,
+                        contentColor = OnPrimaryBlue
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.OpenInNew,
                         contentDescription = null,
-                        tint = OnEvergreen,
+                        tint = OnPrimaryBlue,
                         modifier = Modifier.size(15.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -416,13 +416,13 @@ private fun PermissionStepCard(
                         text = actionButtonText,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
-                        color = OnEvergreen
+                        color = OnPrimaryBlue
                     )
                 }
             } else {
                 OutlinedButton(
                     onClick = onActionClick,
-                    modifier = Modifier.fillMaxWidth().height(40.dp),
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary),
                     border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider)
@@ -430,7 +430,7 @@ private fun PermissionStepCard(
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
-                        tint = EvergreenPrimary,
+                        tint = PrimaryBlue,
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
@@ -459,7 +459,7 @@ private fun ExplanationBullet(
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold
             ),
-            color = if (isHighlight) EvergreenPrimary else InkPrimary
+            color = if (isHighlight) PrimaryBlue else InkPrimary
         )
         Spacer(modifier = Modifier.height(1.dp))
         Text(
