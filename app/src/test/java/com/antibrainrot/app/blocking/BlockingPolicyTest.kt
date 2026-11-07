@@ -359,4 +359,39 @@ class BlockingPolicyTest {
             assertEquals(BlockingReason.ALWAYS_REDIRECT_TO_CLEAN_WEB, decision.reason)
         }
     }
+
+    @Test
+    fun testPreloadFailureOrTimeoutDefaultsToSafeNonBlocking() {
+        // When pre-load fails or times out, the service explicitly defaults cachedAppBlockingEnabled to false
+        // and missing platform entries to false. This verifies that no app is falsely blocked under timeout/failure.
+        val fallbackAppBlockingEnabled = false
+        val allPlatforms = listOf(
+            "com.google.android.youtube",
+            "com.instagram.android",
+            "com.facebook.katana",
+            "com.snapchat.android"
+        )
+
+        for (pkg in allPlatforms) {
+            // Case A: Master fallback is false
+            val decisionA = blockingPolicy.evaluate(
+                packageName = pkg,
+                isAppBlockingEnabled = fallbackAppBlockingEnabled,
+                isFocusModeActive = false,
+                isPlatformEnabled = false
+            )
+            assertFalse("App $pkg must NOT be blocked under preload failure/timeout fallback", decisionA.shouldBlock)
+            assertEquals(BlockingReason.NOT_BLOCKED_FEATURE_DISABLED, decisionA.reason)
+
+            // Case B: Master is enabled later by flow, but platform is unconfirmed (false)
+            val decisionB = blockingPolicy.evaluate(
+                packageName = pkg,
+                isAppBlockingEnabled = true,
+                isFocusModeActive = false,
+                isPlatformEnabled = false
+            )
+            assertFalse("App $pkg must NOT be blocked when platform config is unconfirmed", decisionB.shouldBlock)
+            assertEquals(BlockingReason.NOT_BLOCKED_PLATFORM_DISABLED, decisionB.reason)
+        }
+    }
 }

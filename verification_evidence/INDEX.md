@@ -392,15 +392,22 @@ Clearly labeled test fixtures containing **both target distraction elements and 
   - Structured Evidence: [`reproduction_evidence/launcher_settling/launcher_outcomes_investigation.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/launcher_outcomes_investigation.json).
   - Screenshots: [`settled_youtube_vector_b_att2.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/settled_youtube_vector_b_att2.png), [`settled_youtube_vector_d_att5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/settled_youtube_vector_d_att5.png), [`settled_facebook_vector_d_att3.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/settled_facebook_vector_d_att3.png).
 
-* **Repeatable Task-Stack Regression Script**: [`verify_task_stack_regression.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_task_stack_regression.ps1)
-  - Automatically exercises Vector B (Back from `BlockingActivity` -> Home -> Relaunch), Vector C (Home -> Reopen), and Vector D (Recents Switcher) across all 4 priority platforms.
-  - Structured Results: [`device_evidence/task_stack_regression_results.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/task_stack_regression_results.json).
+* **Task-Stack Regression & Launcher Settling Follow-Up Suite**:
+  - Repeatable Runner: [`verify_task_stack_regression.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_task_stack_regression.ps1) and [`run_task_stack_regression.py`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/run_task_stack_regression.py)
+  - Enforces 5,000ms initial blocker confirmation before vector navigation, direct Recents UI selection (`input tap 540 800`), per-attempt MP4 screen recordings, ffmpeg frame extraction at 5 fps, and image audit.
+  - Separate Measurements: Distinguishes Target Window Exposure (`mCurrentFocus`) from Visual Frame Exposure (0 frames detected across all recordings).
+  - Structured Results: [`device_evidence/task_stack_regression_results.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/task_stack_regression_results.json) (36 attempts, 25 passed, 11 target-window focus cases kept as failures pending physical evidence, 0 visual exposure frames, 36 blocker presentations).
+  - Reconciled Earlier Run: 29 passed, 7 target-focus results, BlockerPresented in 27 attempts (9 YouTube attempts cleanly settled on Launcher).
+  - Video Recordings: [`device_evidence/videos/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/videos/) (36 validated MP4 files).
 
-* **Cache Lifecycle & Startup Race Fix**:
-  - Implementation: [`AntiBrainrotAccessibilityService.kt`](file:///d:/Documents/GitHub/whatever/brainrot/app/src/main/java/com/antibrainrot/app/blocking/AntiBrainrotAccessibilityService.kt).
-  - Eliminates duplicate collectors between `onCreate()` and `onServiceConnected()` via atomic boolean guarding.
-  - Synchronously pre-loads preferences and platform configurations in `onCreate()` on IO thread before first event dispatch, preventing startup races when Master Switch or platforms are disabled.
-  - Unit Tests: [`BlockingPolicyTest.kt`](file:///d:/Documents/GitHub/whatever/brainrot/app/src/test/java/com/antibrainrot/app/blocking/BlockingPolicyTest.kt) (`testStartupWithMasterSwitchOffHonoredImmediately`, `testStartupWithIndividualPlatformDisabledHonoredImmediately`). 86/86 unit tests passing.
+* **Cache Startup & Service Lifecycle Verification Suite**:
+  - Verification Script: [`verify_service_restart_lifecycle.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_service_restart_lifecycle.ps1).
+  - Real service restart testing on disk DataStore and SQLite Room DB across 3 live scenarios:
+    * Scenario A (Master Switch OFF): Preloaded in 124ms (`isAppBlockingEnabled=false`), 0 false blocks, YouTube opened unblocked immediately.
+    * Scenario B (Platform Disabled - Instagram=0, Facebook=1): Preloaded in 95ms (`INSTAGRAM=false`, `FACEBOOK=true`), Instagram opened unblocked, Facebook blocked by `BlockingActivity`.
+    * Scenario C (Latency & Safety Audit): Synchronous preload completed in 95–124ms (well under 500ms timeout); explicit fallback to safe non-blocking defaults (`false`) prevents false blocking on timeout or error.
+  - Structured Results: [`device_evidence/service_restart_lifecycle_results.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/service_restart_lifecycle_results.json).
+  - Unit Tests: [`BlockingPolicyTest.kt`](file:///d:/Documents/GitHub/whatever/brainrot/app/src/test/java/com/antibrainrot/app/blocking/BlockingPolicyTest.kt) (`testPreloadFailureOrTimeoutDefaultsToSafeNonBlocking`, `testStartupWithMasterSwitchOffHonoredImmediately`, `testStartupWithIndividualPlatformDisabledHonoredImmediately`). 87/87 unit tests passing.
 
 * **Latency Terminology & Reporting Standards**:
   - Replaces "zero latency" phrasing with explicit two-tier latency reporting:

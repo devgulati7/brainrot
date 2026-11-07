@@ -39,8 +39,12 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
     private val serviceScope = CoroutineScope(Dispatchers.Default + serviceJob)
 
     @Volatile
-    private var cachedAppBlockingEnabled: Boolean = true
+    private var cachedAppBlockingEnabled: Boolean = false
     private val cachedPlatformEnabled = ConcurrentHashMap<PlatformId, Boolean>()
+    @Volatile
+    private var isPreloadSuccessful: Boolean = false
+    @Volatile
+    private var preloadDurationMillis: Long = -1L
     @Volatile
     private var lastBlockLaunchMillis = 0L
 
@@ -78,25 +82,41 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
         }
 
         val app = applicationContext as? AntiBrainrotApp ?: return
+        val startTime = System.currentTimeMillis()
+        var preloadCompleted = false
 
-        // 1. Synchronously pre-load initial values on IO thread to prevent startup races
-        // where an allowed app (e.g. master switch OFF or platform disabled) is briefly blocked.
+        // 1. Synchronously pre-load initial values on IO thread to prevent startup races.
+        // Explicitly handle timeout and failure: if pre-load times out or errors, fail open to false
+        // so an allowed app (e.g. Master Switch OFF or platform disabled) is NEVER falsely blocked.
         try {
-            runBlocking(Dispatchers.IO) {
-                withTimeoutOrNull(1000) {
+            val preloadSuccess = runBlocking(Dispatchers.IO) {
+                withTimeoutOrNull(500) {
                     val initialPrefs = app.preferencesRepository.userPreferencesFlow.first()
                     cachedAppBlockingEnabled = initialPrefs.isAppBlockingEnabled
-                    Log.d("AntiBrainrotA11y", "Pre-loaded isAppBlockingEnabled: $cachedAppBlockingEnabled")
 
                     val initialConfigs = app.platformRepository.getAllConfigs().first()
                     initialConfigs.forEach { cfg ->
                         cachedPlatformEnabled[cfg.platformId] = cfg.enabled
                     }
-                    Log.d("AntiBrainrotA11y", "Pre-loaded platform configs: $cachedPlatformEnabled")
+                    true
                 }
             }
+            preloadCompleted = (preloadSuccess == true)
         } catch (e: Exception) {
-            Log.e("AntiBrainrotA11y", "Failed to synchronously pre-load initial cache", e)
+            Log.e("AntiBrainrotA11y", "Pre-load failed with exception: ${e.message}", e)
+            preloadCompleted = false
+        }
+
+        preloadDurationMillis = System.currentTimeMillis() - startTime
+        isPreloadSuccessful = preloadCompleted
+
+        if (preloadCompleted) {
+            Log.d("AntiBrainrotA11y", "Pre-load completed in ${preloadDurationMillis}ms: isAppBlockingEnabled=$cachedAppBlockingEnabled, platformConfigs=$cachedPlatformEnabled")
+        } else {
+            // Explicit timeout or error fallback:
+            cachedAppBlockingEnabled = false
+            cachedPlatformEnabled.clear()
+            Log.w("AntiBrainrotA11y", "Pre-load timed out or failed (${preloadDurationMillis}ms). Explicitly defaulted to non-blocking to prevent false blocks until live Flow updates.")
         }
 
         // 2. Launch persistent continuous observers for live runtime preference updates
@@ -166,7 +186,7 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
         // Synchronous In-Memory Policy Evaluation Fast Path:
         // Evaluates blocking policy synchronously in memory (<1ms evaluation latency) without yielding to coroutine hops or Room DB queries.
         val isBlockingEnabled = cachedAppBlockingEnabled
-        val isPlatformEnabled = cachedPlatformEnabled[platformId] ?: true
+        val isPlatformEnabled = cachedPlatformEnabled[platformId] ?: false
 
         val shouldBlock = blockingPolicy.shouldBlock(
             packageName = packageName,
@@ -215,7 +235,8 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
             putExtra(BlockingActivity.EXTRA_PLATFORM_ID, platformId.id)
             putExtra(BlockingActivity.EXTRA_REASON, "Native app restricted")
         }
-        startActivity(intent)
+        val options = android.app.ActivityOptions.makeCustomAnimation(applicationContext, 0, 0)
+        startActivity(intent, options.toBundle())
     }
 
     private fun handleSupportedPackageInForeground(packageName: String, platformId: PlatformId) {
