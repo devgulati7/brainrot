@@ -1,0 +1,269 @@
+import os
+import subprocess
+import zipfile
+import shutil
+
+SDK = r"C:\Users\Hp\AppData\Local\Android\Sdk"
+BUILD_TOOLS = os.path.join(SDK, "build-tools", "30.0.3")
+AAPT2 = os.path.join(BUILD_TOOLS, "aapt2.exe")
+D8_JAR = os.path.join(BUILD_TOOLS, "lib", "d8.jar")
+APKSIGNER_JAR = os.path.join(BUILD_TOOLS, "lib", "apksigner.jar")
+ANDROID_JAR = os.path.join(SDK, "platforms", "android-33", "android.jar")
+JAVA_HOME = r"C:\Program Files\Android\Android Studio\jbr"
+JAVA = os.path.join(JAVA_HOME, "bin", "java.exe")
+JAVAC = os.path.join(JAVA_HOME, "bin", "javac.exe")
+KEYSTORE = os.path.expanduser(r"~\.android\debug.keystore")
+
+DPC_DIR = r"d:\Documents\GitHub\whatever\brainrot\test_fixtures\dpc_prototype"
+
+def create_files():
+    os.makedirs(os.path.join(DPC_DIR, "res", "xml"), exist_ok=True)
+    os.makedirs(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype"), exist_ok=True)
+
+    # 1. Manifest
+    manifest = """<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.antibrainrot.dpcprototype">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
+    <application android:label="DPC Prototype">
+        <receiver
+            android:name=".DpcReceiver"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".DpcCommandActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+"""
+    with open(os.path.join(DPC_DIR, "AndroidManifest.xml"), "w", encoding="utf-8") as f:
+        f.write(manifest)
+
+    # 2. device_admin.xml
+    device_admin = """<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+    </uses-policies>
+</device-admin>
+"""
+    with open(os.path.join(DPC_DIR, "res", "xml", "device_admin.xml"), "w", encoding="utf-8") as f:
+        f.write(device_admin)
+
+    # 3. DpcReceiver.java
+    dpc_receiver = """package com.antibrainrot.dpcprototype;
+
+import android.app.admin.DeviceAdminReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.util.Log;
+
+public class DpcReceiver extends DeviceAdminReceiver {
+    private static final String TAG = "DpcPrototype";
+
+    @Override
+    public void onEnabled(Context context, Intent intent) {
+        super.onEnabled(context, intent);
+        Log.i(TAG, "DpcReceiver onEnabled");
+    }
+}
+"""
+    with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "DpcReceiver.java"), "w", encoding="utf-8") as f:
+        f.write(dpc_receiver)
+
+    # 4. DpcCommandActivity.java
+    dpc_activity = """package com.antibrainrot.dpcprototype;
+
+import android.app.Activity;
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Arrays;
+
+public class DpcCommandActivity extends Activity {
+    private static final String TAG = "DpcPrototype";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        Intent intent = getIntent();
+        String action = intent != null ? intent.getStringExtra("action") : null;
+        String targetPackage = intent != null ? intent.getStringExtra("package") : null;
+
+        DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
+        ComponentName admin = new ComponentName(this, DpcReceiver.class);
+        boolean isDO = dpm.isDeviceOwnerApp(getPackageName());
+        boolean isPO = dpm.isProfileOwnerApp(getPackageName());
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("TIMESTAMP: ").append(System.currentTimeMillis()).append("\\n");
+        sb.append("IS_DEVICE_OWNER: ").append(isDO).append("\\n");
+        sb.append("IS_PROFILE_OWNER: ").append(isPO).append("\\n");
+        sb.append("REQUESTED_ACTION: ").append(action).append("\\n");
+        sb.append("TARGET_PACKAGE: ").append(targetPackage).append("\\n");
+
+        if (targetPackage != null && (action != null)) {
+            String[] packages = new String[] { targetPackage };
+            try {
+                if ("suspend".equalsIgnoreCase(action)) {
+                    String[] failed = dpm.setPackagesSuspended(admin, packages, true);
+                    boolean suspended = dpm.isPackageSuspended(admin, targetPackage);
+                    sb.append("OPERATION: suspend\\n");
+                    sb.append("IS_SUSPENDED: ").append(suspended).append("\\n");
+                    sb.append("FAILED_COUNT: ").append(failed != null ? failed.length : 0).append("\\n");
+                    sb.append("FAILED_LIST: ").append(failed != null ? Arrays.toString(failed) : "[]").append("\\n");
+                } else if ("unsuspend".equalsIgnoreCase(action)) {
+                    String[] failed = dpm.setPackagesSuspended(admin, packages, false);
+                    boolean suspended = dpm.isPackageSuspended(admin, targetPackage);
+                    sb.append("OPERATION: unsuspend\\n");
+                    sb.append("IS_SUSPENDED: ").append(suspended).append("\\n");
+                    sb.append("FAILED_COUNT: ").append(failed != null ? failed.length : 0).append("\\n");
+                    sb.append("FAILED_LIST: ").append(failed != null ? Arrays.toString(failed) : "[]").append("\\n");
+                } else if ("query".equalsIgnoreCase(action)) {
+                    boolean suspended = dpm.isPackageSuspended(admin, targetPackage);
+                    sb.append("OPERATION: query\\n");
+                    sb.append("IS_SUSPENDED: ").append(suspended).append("\\n");
+                }
+            } catch (Exception e) {
+                sb.append("EXCEPTION: ").append(e.getClass().getName()).append(": ").append(e.getMessage()).append("\\n");
+                Log.e(TAG, "Error in action", e);
+            }
+        }
+
+        String resultStr = sb.toString();
+        Log.i(TAG, resultStr);
+
+        // Also write to app cache and /data/local/tmp/dpc_result.txt
+        try {
+            File outFile = new File("/data/local/tmp/dpc_result.txt");
+            FileWriter fw = new FileWriter(outFile);
+            fw.write(resultStr);
+            fw.close();
+            sb.append("OUTPUT_WRITTEN: true\\n");
+        } catch (IOException e) {
+            Log.e(TAG, "Failed writing to /data/local/tmp/dpc_result.txt", e);
+            sb.append("OUTPUT_WRITTEN: false (").append(e.getMessage()).append(")\\n");
+        }
+
+        finish();
+    }
+}
+"""
+    with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "DpcCommandActivity.java"), "w", encoding="utf-8") as f:
+        f.write(dpc_activity)
+
+def build():
+    create_files()
+    out_dir = DPC_DIR
+    res_dir = os.path.join(out_dir, "res")
+    manifest_path = os.path.join(out_dir, "AndroidManifest.xml")
+
+    # 1. Compile resources
+    compiled_res_zip = os.path.join(out_dir, "compiled_res.zip")
+    cmd_compile_res = [
+        AAPT2, "compile",
+        "--dir", res_dir,
+        "-o", compiled_res_zip
+    ]
+    print("Compiling resources...")
+    subprocess.run(cmd_compile_res, check=True)
+
+    # 2. Link resources
+    base_apk = os.path.join(out_dir, "base.apk")
+    cmd_link = [
+        AAPT2, "link",
+        "-I", ANDROID_JAR,
+        "--manifest", manifest_path,
+        "-o", base_apk,
+        compiled_res_zip
+    ]
+    print("Linking...")
+    subprocess.run(cmd_link, check=True)
+
+    # 3. Compile Java classes
+    classes_dir = os.path.join(out_dir, "classes")
+    if os.path.exists(classes_dir):
+        shutil.rmtree(classes_dir)
+    os.makedirs(classes_dir, exist_ok=True)
+
+    java_files = [
+        os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "DpcReceiver.java"),
+        os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "DpcCommandActivity.java")
+    ]
+    cmd_javac = [
+        JAVAC,
+        "-source", "1.8",
+        "-target", "1.8",
+        "-cp", ANDROID_JAR,
+        "-d", classes_dir
+    ] + java_files
+    print("Compiling Java...")
+    subprocess.run(cmd_javac, check=True)
+
+    # 4. Dex with d8
+    dex_dir = os.path.join(out_dir, "dex")
+    if os.path.exists(dex_dir):
+        shutil.rmtree(dex_dir)
+    os.makedirs(dex_dir, exist_ok=True)
+
+    class_files = []
+    for root, _, files in os.walk(classes_dir):
+        for file in files:
+            if file.endswith(".class"):
+                class_files.append(os.path.join(root, file))
+
+    cmd_d8 = [
+        JAVA,
+        "-cp", D8_JAR,
+        "com.android.tools.r8.D8",
+        "--output", dex_dir,
+        "--lib", ANDROID_JAR
+    ] + class_files
+    print("Dexing...")
+    subprocess.run(cmd_d8, check=True)
+
+    # 5. Add classes.dex to base.apk
+    dex_file = os.path.join(dex_dir, "classes.dex")
+    unaligned_apk = os.path.join(out_dir, "unaligned.apk")
+    shutil.copyfile(base_apk, unaligned_apk)
+    with zipfile.ZipFile(unaligned_apk, "a") as zip_ref:
+        zip_ref.write(dex_file, "classes.dex")
+
+    # 6. Sign APK
+    final_apk = os.path.join(out_dir, "dpc_prototype.apk")
+    cmd_sign = [
+        JAVA,
+        "-jar", APKSIGNER_JAR,
+        "sign",
+        "--ks", KEYSTORE,
+        "--ks-pass", "pass:android",
+        "--ks-key-alias", "androiddebugkey",
+        "--key-pass", "pass:android",
+        "--out", final_apk,
+        unaligned_apk
+    ]
+    print("Signing APK...")
+    subprocess.run(cmd_sign, check=True)
+    print(f"Successfully generated {final_apk}")
+
+if __name__ == "__main__":
+    build()

@@ -9,9 +9,14 @@ This folder contains all primary logs, unit test XML outputs, device database ex
 ```
 verification_evidence/
 ├── INDEX.md                                  # This file: maps claims and test scenarios to evidence files
+├── technical_feasibility_pre_launch_app_blocking.md # Technical feasibility report on Android pre-launch app blocking
 ├── PHYSICAL_DEVICE_TEST_HANDOFF.md           # Handoff guide for physical device testing of Instagram, Facebook, Snapchat
 ├── PHYSICAL_DEVICE_ACCEPTANCE_CHECKLIST.md      # Actionable physical-device acceptance checklist (covers 7 test points & failure protocol)
 ├── app-debug.apk                             # Current debug APK (v1.0.0, versionCode 1, SHA-256: 107786736E9EAD8021CC75FF9122C59E11FD7890E2A2B2B58089858EE8159AC4) for device installation
+├── dpc_prototype/                            # Device Owner DPC prototype validation evidence (API 33 emulator-5556)
+│   ├── dpc_prototype_validation_results.json # Structured validation report: package suspension, launch rejection, unsuspension
+│   ├── screen_dpc_suspended_launch_attempt.png # OS ActionDisabledByAdminDialog presented upon launch of suspended package
+│   └── screen_dpc_unsuspended_launch.png     # Target activity launched and focused after unsuspension
 ├── recordings/                               # MP4 screen recordings of target launches for frame-by-frame exposure analysis
 │   ├── launch_instagram.mp4                  # Launch recording: Instagram fixture (Bright Magenta marker)
 │   ├── launch_facebook.mp4                   # Launch recording: Facebook fixture (Bright Cyan marker)
@@ -404,7 +409,7 @@ Clearly labeled test fixtures containing **both target distraction elements and 
     * Facebook [Test Fixture]: 0 / 9 Passed (5 fixture UI frames, 7 window focus, 2 short video)
     * Snapchat [Test Fixture]: 0 / 9 Passed (8 fixture UI frames, 7 window focus, 0 short video)
     * Recents Card Selection: 11 / 12 attempts confirmed via UI Automator XML
-  - Root Cause: WindowManager handoff latency on emulator software rasterizer (`swiftshader_indirect`) exposes target package window in `mCurrentFocus` (24 attempts) and transient 1-6 frame fixture drawing (18 attempts) before `BlockingActivity` acquires focus. These 18 events represent **test-fixture UI exposure, NOT real Instagram, Facebook, or Snapchat distraction feed exposure**. Official YouTube system app demonstrated 0 visual distraction feed frames across all 9 attempts.
+  - Root Cause: WindowManager handoff latency on emulator software rasterizer (`swiftshader_indirect`) exposes target package window in `mCurrentFocus` (24 attempts) and transient 1-6 frame fixture drawing (18 attempts) before `BlockingActivity` acquires focus. These 18 events represent **test-fixture UI exposure, NOT real Instagram, Facebook, or Snapchat distraction feed exposure**. Official YouTube system app demonstrated 0 detected feed frames in the 6 valid recordings; 3 attempts were unverified (1 initial-launch timeout and 2 recordings <3.0s).
   - Video Recordings: [`device_evidence/videos/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/videos/) (36 per-attempt MP4 recordings).
 
 * **Recheck of 100-Attempt Suite (RUN-EMU-20261107-143000) & Method Audit**:
@@ -414,9 +419,9 @@ Clearly labeled test fixtures containing **both target distraction elements and 
   - Consequently, visual exposure protection for that suite is classified as **UNVERIFIED / METHOD DISCREPANCY**.
 
 * **Technical Feasibility Report: Pre-Launch App Blocking**:
-  - Full Report: [`technical_feasibility_pre_launch_app_blocking.md`](file:///C:/Users/Hp/.gemini/antigravity/brain/c1d3e792-edc0-459b-8018-c6c4b7daaeca/technical_feasibility_pre_launch_app_blocking.md)
+  - Full Report: [`technical_feasibility_pre_launch_app_blocking.md`](technical_feasibility_pre_launch_app_blocking.md)
   - Evaluates official Android APIs (`DevicePolicyManager.setPackagesSuspended`, `AccessibilityService`, `UsageStatsManager`, `Intent.CATEGORY_HOME` Launchers, `VpnService`, and Shizuku).
-  - Core Conclusion: **No standard, non-rooted Android application running on an ordinary consumer device can guarantee pre-launch zero-frame blocking.** The only OS mechanism that prevents an app from opening before its first screen appears is `DevicePolicyManager.setPackagesSuspended()`, which requires Device Owner provisioning (prototypable on emulator via ADB).
+  - Core Conclusion: **No standard, non-rooted Android application running on an ordinary consumer device can guarantee pre-launch zero-frame blocking.** The only OS mechanism that prevents an app from opening before its first screen appears is `DevicePolicyManager.setPackagesSuspended()`, which requires Device Owner provisioning (validated in isolated prototype on disposable API 33 emulator `emulator-5556`; returns failed package list for critical system packages and cannot be used as ordinary consumer onboarding). Evidence: [`dpc_prototype/`](dpc_prototype/).
 
 * **Cache Startup & Service Lifecycle Verification Suite**:
   - Verification Script: [`verify_service_restart_lifecycle.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_service_restart_lifecycle.ps1).

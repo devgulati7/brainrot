@@ -161,7 +161,7 @@ Structured results from [`task_stack_regression_results.json`](file:///d:/Docume
 #### Reconciliation Notes & Labeling:
 1. **Target Window Focus (24 attempts)**: During the 100–300ms WindowManager handoff, `mCurrentFocus` reported the target package before `BlockingActivity` rendered.
 2. **Test-Fixture UI Exposure (18 attempts)**: Test fixtures consist of lightweight single activities that draw solid colors (`#FF00FF`, `#00FFFF`, `#FFFF00`) in ~15ms. Between 1 and 6 frames of solid background were caught during emulator software draw. **These 18 events represent test-fixture UI exposure, NOT real Instagram, Facebook, or Snapchat distraction feed exposure.**
-3. **Official YouTube App Feed Protection**: Official YouTube takes >1,500ms to initialize splash animations; `BlockingActivity` rendered before video/feed elements appeared. **0 distraction feed frames were exposed across all 9 YouTube attempts.**
+3. **Official YouTube App Feed Protection**: Official YouTube takes >1,500ms to initialize splash animations; `BlockingActivity` rendered before video/feed elements appeared. **0 detected feed frames in the 6 valid recordings; 3 attempts were unverified** (1 initial-launch timeout with `mCurrentFocus=null` and 2 invalid/short recordings <3.0s).
 4. **Recents Card Verification**: UI Automator XML confirmed the target task card at `[182,103][898,1552]` was tapped at `(540, 827)` in 11 of 12 attempts.
 
 ---
@@ -176,18 +176,18 @@ Structured results from [`task_stack_regression_results.json`](file:///d:/Docume
 
 | Approach | Official Mechanism | Pre-Launch Blocking Guarantee? | Setup Burden for Consumer | Google Play Policy Viability | Prototypable on Emulator? |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. DevicePolicyManager.setPackagesSuspended()** | `DevicePolicyManager.setPackagesSuspended()` | **YES (100% Guaranteed)** | **Very High** (Requires USB ADB or Factory Reset QR setup) | **Viable** (As DPC / Parental Control app) | **YES** (`emulator-5554` via `dpm set-device-owner`) |
-| **2. AccessibilityService Overlay (Current)** | `TYPE_WINDOW_STATE_CHANGED` | **NO** (Inherently reactive: 100–300ms handoff latency) | **Medium-High** (Settings -> Accessibility -> Enable) | **High Risk** (Play Store strictly restricts API to disability tools) | **YES** (Current architecture; 18/36 fixture exposures) |
+| **1. DevicePolicyManager.setPackagesSuspended()** | `DevicePolicyManager.setPackagesSuspended()` | **High (Package-Level OS Interception)**; subject to un-suspendable system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Viable under DPC / Enterprise / Parental Control** with prominent disclosure; not a consumer flow | **Validated** (Isolated prototype verified on `disposable_dpc_avd` API 33) |
+| **2. AccessibilityService Overlay (Current)** | `TYPE_WINDOW_STATE_CHANGED` | **NO** (Inherently reactive: 100–300ms handoff latency) | **Medium-High** (Settings -> Accessibility -> Enable) | **Strict Declaration & Disclosure Required** (Google Play scrutinizes non-disability use; requires prominent disclosure and explicit consent) | **YES** (Current architecture; 18/36 fixture exposures) |
 | **3. UsageStatsManager & App Standby** | Usage polling & App Standby | **NO** (Batched polling; control APIs are `signature` only) | **Medium** (Special App Access -> Usage Access) | **Viable** (Standard consumer API) | **YES** (Read-only observation only) |
 | **4. Custom Home Launcher** | `Intent.CATEGORY_HOME` | **PARTIAL** (Only for taps on Home screen; bypassed by notifications & recents) | **High** (User must replace default system launcher) | **Viable** (Standard launcher category) | **YES** |
 | **5. Local VpnService Sinkhole** | `android.net.VpnService` | **NO** (Blocks network data, but app UI opens completely) | **Low-Medium** (System VPN confirmation dialog) | **Viable** (Standard VPN category) | **YES** |
-| **6. Shizuku / Wireless Debugging** | Elevated ADB shell | **YES** (Executes `pm suspend`) | **Extreme** (Developer Options & Wi-Fi pairing every reboot) | **Prohibited** (Direct Play Store violation) | **YES** |
+| **6. Shizuku / Wireless Debugging** | Elevated ADB shell | **High** (Executes `pm suspend`) | **Extreme** (Developer Options & Wi-Fi pairing every reboot) | **Prohibited** (Direct Play Store violation) | **YES** |
 
 ### Strategic Recommendation:
-- If the product strictly requires **guaranteed zero-frame pre-launch blocking**: The only viable Android OS API is **`DevicePolicyManager.setPackagesSuspended()`**, requiring Device Owner provisioning. This can be prototyped immediately on `emulator-5554`.
+- If the product strictly requires **pre-launch app suspension**: The only viable Android OS API is **`DevicePolicyManager.setPackagesSuspended()`**, requiring Device Owner provisioning (validated in isolated prototype on disposable API 33 emulator; returns failed package list for critical system packages and cannot be used as ordinary consumer onboarding).
 - If the product must target **ordinary consumers without ADB setup**: The product promise must be honestly reframed as **rapid reactive redirection** ($\sim 150-250$ms), paired with **VpnService** network sinkholing to prevent feed downloads, accepting that WindowManager focus transitions and lightweight fixture frames are an inherent physical reality of Android's accessibility sandbox.
 
-Full Technical Feasibility Report available at: [`technical_feasibility_pre_launch_app_blocking.md`](file:///C:/Users/Hp/.gemini/antigravity/brain/c1d3e792-edc0-459b-8018-c6c4b7daaeca/technical_feasibility_pre_launch_app_blocking.md)
+Full Technical Feasibility Report available at: [`technical_feasibility_pre_launch_app_blocking.md`](technical_feasibility_pre_launch_app_blocking.md)
 
 ---
 
@@ -256,7 +256,7 @@ Category 5 (Task-Stack Regression Suite V2):  FAIL / INCOMPLETE (4 / 36 Passed, 
   - Snapchat [Test Fixture]:                   0 / 9 Passed (8 fixture frames, 7 window focus, 0 short video)
   * Target-Window Focus (24 attempts):        Exposed during WindowManager handoff latency
   * Test-Fixture UI Exposure (18 attempts):   1-6 frames caught during emulator software draw (NOT real feeds)
-  * Official YouTube Distraction Exposure:     0 frames in all 9 attempts (100% feed protection)
+  * Official YouTube Distraction Exposure:     0 detected feed frames in the 6 valid recordings; 3 attempts were unverified
   * Recordings Shorter than 3.0s:              5 / 36 (strictly failed/unverified)
   * Initial-Launch Failures:                   1 / 36 (timeout after 5598ms with mCurrentFocus=null)
   * Recents Card Selection Verified:           11 / 12 attempts confirmed via UI Automator XML

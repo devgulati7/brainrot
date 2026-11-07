@@ -1,0 +1,44 @@
+{
+  "test_environment": {
+    "device_serial": "emulator-5556",
+    "android_version": "13",
+    "api_level": 33,
+    "avd_name": "disposable_dpc_avd",
+    "primary_emulator_untouched": "emulator-5554"
+  },
+  "dpc_prototype": {
+    "package_name": "com.antibrainrot.dpcprototype",
+    "admin_receiver": "com.antibrainrot.dpcprototype.DpcReceiver",
+    "command_activity": "com.antibrainrot.dpcprototype.DpcCommandActivity",
+    "apk_path": "test_fixtures/dpc_prototype/dpc_prototype.apk"
+  },
+  "provisioning": {
+    "method": "adb shell dpm set-device-owner com.antibrainrot.dpcprototype/.DpcReceiver",
+    "status": "Success: Device owner set to package com.antibrainrot.dpcprototype/.DpcReceiver",
+    "is_device_owner": true,
+    "is_profile_owner": false
+  },
+  "suspension_test": {
+    "target_package": "com.instagram.android",
+    "action": "suspend",
+    "dpm_setPackagesSuspended_return_failed_list": [],
+    "is_package_suspended": true,
+    "launch_attempt_method": "adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1",
+    "target_app_window_focus": false,
+    "observed_foreground_window": "Window{16bbd8c u0 com.android.settings/com.android.settings.enterprise.ActionDisabledByAdminDialog}",
+    "dialog_type": "OS System Dialog (ActionDisabledByAdminDialog)",
+    "target_frames_rendered": 0,
+    "screenshot_path": "verification_evidence/dpc_prototype/screen_dpc_suspended_launch_attempt.png"
+  },
+  "unsuspension_test": {
+    "target_package": "com.instagram.android",
+    "action": "unsuspend",
+    "dpm_setPackagesSuspended_return_failed_list": [],
+    "is_package_suspended": false,
+    "launch_attempt_method": "adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1",
+    "target_app_window_focus": true,
+    "observed_foreground_window": "Window{a56c661 u0 com.instagram.android/com.instagram.android.MainActivity}",
+    "screenshot_path": "verification_evidence/dpc_prototype/screen_dpc_unsuspended_launch.png"
+  },
+  "verification_status": "SUCCESS_DEVICE_OWNER_PROTOTYPE_VALIDATED"
+}
