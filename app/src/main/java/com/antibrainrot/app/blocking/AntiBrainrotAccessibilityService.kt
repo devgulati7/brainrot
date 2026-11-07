@@ -18,7 +18,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 
 class AntiBrainrotAccessibilityService : AccessibilityService() {
 
@@ -40,6 +43,10 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
     private val cachedPlatformEnabled = ConcurrentHashMap<PlatformId, Boolean>()
     @Volatile
     private var lastBlockLaunchMillis = 0L
+
+    private val isCacheInitialized = AtomicBoolean(false)
+    private var preferencesCollectorJob: Job? = null
+    private var platformCollectorJob: Job? = null
 
     @Volatile
     private var currentForegroundPackage: String? = null
@@ -65,8 +72,35 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
     }
 
     private fun initCachedState() {
+        if (!isCacheInitialized.compareAndSet(false, true)) {
+            Log.d("AntiBrainrotA11y", "initCachedState: Already initialized, skipping duplicate collector setup.")
+            return
+        }
+
         val app = applicationContext as? AntiBrainrotApp ?: return
-        serviceScope.launch {
+
+        // 1. Synchronously pre-load initial values on IO thread to prevent startup races
+        // where an allowed app (e.g. master switch OFF or platform disabled) is briefly blocked.
+        try {
+            runBlocking(Dispatchers.IO) {
+                withTimeoutOrNull(1000) {
+                    val initialPrefs = app.preferencesRepository.userPreferencesFlow.first()
+                    cachedAppBlockingEnabled = initialPrefs.isAppBlockingEnabled
+                    Log.d("AntiBrainrotA11y", "Pre-loaded isAppBlockingEnabled: $cachedAppBlockingEnabled")
+
+                    val initialConfigs = app.platformRepository.getAllConfigs().first()
+                    initialConfigs.forEach { cfg ->
+                        cachedPlatformEnabled[cfg.platformId] = cfg.enabled
+                    }
+                    Log.d("AntiBrainrotA11y", "Pre-loaded platform configs: $cachedPlatformEnabled")
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("AntiBrainrotA11y", "Failed to synchronously pre-load initial cache", e)
+        }
+
+        // 2. Launch persistent continuous observers for live runtime preference updates
+        preferencesCollectorJob = serviceScope.launch {
             try {
                 app.preferencesRepository.userPreferencesFlow.collect { prefs ->
                     cachedAppBlockingEnabled = prefs.isAppBlockingEnabled
@@ -78,7 +112,7 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
                 }
             }
         }
-        serviceScope.launch {
+        platformCollectorJob = serviceScope.launch {
             try {
                 app.platformRepository.getAllConfigs().collect { configs ->
                     configs.forEach { cfg ->
@@ -129,8 +163,8 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
 
         Log.d("AntiBrainrotA11y", "Event from supported package: $packageName -> $platformId (type=$eventType)")
 
-        // Synchronous Zero-Latency Fast Path:
-        // Evaluates blocking synchronously in memory without yielding to coroutine hops or Room DB queries.
+        // Synchronous In-Memory Policy Evaluation Fast Path:
+        // Evaluates blocking policy synchronously in memory (<1ms evaluation latency) without yielding to coroutine hops or Room DB queries.
         val isBlockingEnabled = cachedAppBlockingEnabled
         val isPlatformEnabled = cachedPlatformEnabled[platformId] ?: true
 
@@ -287,7 +321,13 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         super.onDestroy()
         isServiceRunning = false
+        _isServiceRunningFlow.value = false
         stopForegroundMonitoring()
+        preferencesCollectorJob?.cancel()
+        preferencesCollectorJob = null
+        platformCollectorJob?.cancel()
+        platformCollectorJob = null
+        isCacheInitialized.set(false)
         serviceJob.cancel()
     }
 

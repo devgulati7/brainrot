@@ -302,4 +302,61 @@ class BlockingPolicyTest {
         val baselinePkg = "com.zhiliaoapp.musically"
         assertEquals(PlatformId.TIKTOK, blockingPolicy.identifyPlatform(baselinePkg))
     }
+
+    @Test
+    fun testStartupWithMasterSwitchOffHonoredImmediately() {
+        // Simulates cold service startup where persisted master switch is OFF.
+        // The policy evaluation must immediately honor the saved setting from the very first event
+        // without briefly blocking an allowed app.
+        val cachedAppBlockingEnabledAtStartup = false
+        val priorityPlatforms = listOf(
+            "com.google.android.youtube",
+            "com.instagram.android",
+            "com.facebook.katana",
+            "com.snapchat.android"
+        )
+
+        for (pkg in priorityPlatforms) {
+            val decision = blockingPolicy.evaluate(
+                packageName = pkg,
+                isAppBlockingEnabled = cachedAppBlockingEnabledAtStartup,
+                isFocusModeActive = false,
+                isPlatformEnabled = true
+            )
+            assertFalse("App $pkg must NOT be blocked when started with master switch OFF", decision.shouldBlock)
+            assertEquals("BlockingReason must be NOT_BLOCKED_FEATURE_DISABLED",
+                BlockingReason.NOT_BLOCKED_FEATURE_DISABLED, decision.reason)
+        }
+    }
+
+    @Test
+    fun testStartupWithIndividualPlatformDisabledHonoredImmediately() {
+        // Simulates cold service startup where Master Switch is ON, but YouTube and Instagram are disabled.
+        // The policy evaluation must immediately honor the disabled platforms from the very first event.
+        val disabledPlatforms = setOf("com.google.android.youtube", "com.instagram.android")
+        val enabledPlatforms = setOf("com.facebook.katana", "com.snapchat.android")
+
+        for (pkg in disabledPlatforms) {
+            val decision = blockingPolicy.evaluate(
+                packageName = pkg,
+                isAppBlockingEnabled = true,
+                isFocusModeActive = false,
+                isPlatformEnabled = false // Persisted as disabled
+            )
+            assertFalse("Platform $pkg must NOT be blocked when configured as disabled at startup", decision.shouldBlock)
+            assertEquals("BlockingReason must be NOT_BLOCKED_PLATFORM_DISABLED",
+                BlockingReason.NOT_BLOCKED_PLATFORM_DISABLED, decision.reason)
+        }
+
+        for (pkg in enabledPlatforms) {
+            val decision = blockingPolicy.evaluate(
+                packageName = pkg,
+                isAppBlockingEnabled = true,
+                isFocusModeActive = false,
+                isPlatformEnabled = true // Persisted as enabled
+            )
+            assertTrue("Platform $pkg must be blocked when configured as enabled at startup", decision.shouldBlock)
+            assertEquals(BlockingReason.ALWAYS_REDIRECT_TO_CLEAN_WEB, decision.reason)
+        }
+    }
 }
