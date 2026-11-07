@@ -1,0 +1,7 @@
+--------- beginning of system
+11-07 00:44:04.812   574  2021 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+11-07 00:44:05.400   574  2021 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+11-07 00:44:06.118   574  1720 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+11-07 00:44:06.532   574  1720 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+11-07 00:44:06.888   574  1720 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+

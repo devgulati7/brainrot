@@ -1,0 +1,25 @@
+--------- beginning of system
+11-07 00:41:05.915   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{fb22f1b u0 com.antibrainrot.app/.MainActivity} t284}
+11-07 00:41:07.468   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:41:08.453   574  2536 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:41:08.460   574  2029 W ActivityTaskManager: takeTaskSnapshot: taskId=287 not found or not visible
+--------- beginning of main
+11-07 00:41:09.088  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:41:09.089  4676  4676 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:41:09.091  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:41:09.488  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+11-07 00:41:10.123   574   592 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+11-07 00:41:11.733   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{adc3c72 u0 com.instagram.android/.MainActivity} t287}
+11-07 00:41:11.751   574  1023 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:41:12.116  4676  4676 D AntiBrainrotA11y: Recorded 3 s of continuous foreground usage for com.instagram.android (accumulated=21s)
+11-07 00:41:12.790   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:41:14.080   574  1020 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:41:16.201   574  2028 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{adc3c72 u0 com.instagram.android/.MainActivity} t287} RESUMED
+11-07 00:41:16.605  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:41:16.605  4676  4676 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:41:16.606  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:41:16.607  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:41:18.432  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:41:18.618  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:41:19.093  4676  4711 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+

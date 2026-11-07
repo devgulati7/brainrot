@@ -1,0 +1,11 @@
+--------- beginning of system
+11-07 00:59:34.698   574  2028 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 0
+--------- beginning of main
+11-07 00:59:35.797  9613  9613 D AntiBrainrotA11y: Event from supported package: com.facebook.katana -> FACEBOOK (type=32)
+11-07 00:59:35.799  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.facebook.katana
+11-07 00:59:35.838  9613  9688 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.facebook.katana (FACEBOOK)
+11-07 00:59:36.470  9613  9688 D AntiBrainrotA11y: Continuous evaluation: pkg=com.facebook.katana, effectiveUsage=0s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:59:36.470  9613  9688 D AntiBrainrotA11y: Continuous blocking triggered for com.facebook.katana (Native app restricted)
+11-07 00:59:36.544   574  2021 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 00:59:37.619  9613  9613 D AntiBrainrotA11y: Recorded 1 s of continuous foreground usage for com.facebook.katana (accumulated=1s)
+

@@ -1,0 +1,13 @@
+--------- beginning of system
+11-07 01:00:31.471   574   735 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 0
+--------- beginning of main
+11-07 01:00:32.881  9613  9613 D AntiBrainrotA11y: Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)
+11-07 01:00:32.881  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.snapchat.android
+11-07 01:00:32.882  9613  9688 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.snapchat.android (SNAPCHAT)
+11-07 01:00:33.186  9613  9685 D AntiBrainrotA11y: Continuous evaluation: pkg=com.snapchat.android, effectiveUsage=0s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 01:00:33.186  9613  9685 D AntiBrainrotA11y: Continuous blocking triggered for com.snapchat.android (Native app restricted)
+11-07 01:00:33.284   574  1519 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 01:00:35.313  9613  9613 D AntiBrainrotA11y: Recorded 2 s of continuous foreground usage for com.snapchat.android (accumulated=2s)
+11-07 01:00:35.313  9613  9613 D AntiBrainrotA11y: Event from supported package: com.snapchat.android -> SNAPCHAT (type=32)
+11-07 01:00:35.313  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.snapchat.android
+

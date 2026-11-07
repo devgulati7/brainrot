@@ -36,6 +36,12 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
     private val serviceScope = CoroutineScope(Dispatchers.Default + serviceJob)
 
     @Volatile
+    private var cachedAppBlockingEnabled: Boolean = true
+    private val cachedPlatformEnabled = ConcurrentHashMap<PlatformId, Boolean>()
+    @Volatile
+    private var lastBlockLaunchMillis = 0L
+
+    @Volatile
     private var currentForegroundPackage: String? = null
     @Volatile
     private var currentForegroundPlatform: PlatformId? = null
@@ -45,11 +51,47 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
 
     private val accumulatedSessionSeconds = ConcurrentHashMap<PlatformId, Long>()
 
+    override fun onCreate() {
+        super.onCreate()
+        initCachedState()
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         isServiceRunning = true
         _isServiceRunningFlow.value = true
+        initCachedState()
         Log.d("AntiBrainrotA11y", "Accessibility service connected and running.")
+    }
+
+    private fun initCachedState() {
+        val app = applicationContext as? AntiBrainrotApp ?: return
+        serviceScope.launch {
+            try {
+                app.preferencesRepository.userPreferencesFlow.collect { prefs ->
+                    cachedAppBlockingEnabled = prefs.isAppBlockingEnabled
+                    Log.d("AntiBrainrotA11y", "Cached isAppBlockingEnabled updated: ${prefs.isAppBlockingEnabled}")
+                }
+            } catch (e: Exception) {
+                if (e !is CancellationException) {
+                    Log.e("AntiBrainrotA11y", "Error observing preferences", e)
+                }
+            }
+        }
+        serviceScope.launch {
+            try {
+                app.platformRepository.getAllConfigs().collect { configs ->
+                    configs.forEach { cfg ->
+                        cachedPlatformEnabled[cfg.platformId] = cfg.enabled
+                    }
+                    Log.d("AntiBrainrotA11y", "Cached platform configs updated: $cachedPlatformEnabled")
+                }
+            } catch (e: Exception) {
+                if (e !is CancellationException) {
+                    Log.e("AntiBrainrotA11y", "Error observing platform configs", e)
+                }
+            }
+        }
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
@@ -86,7 +128,60 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
         }
 
         Log.d("AntiBrainrotA11y", "Event from supported package: $packageName -> $platformId (type=$eventType)")
+
+        // Synchronous Zero-Latency Fast Path:
+        // Evaluates blocking synchronously in memory without yielding to coroutine hops or Room DB queries.
+        val isBlockingEnabled = cachedAppBlockingEnabled
+        val isPlatformEnabled = cachedPlatformEnabled[platformId] ?: true
+
+        val shouldBlock = blockingPolicy.shouldBlock(
+            packageName = packageName,
+            isAppBlockingEnabled = isBlockingEnabled,
+            isFocusModeActive = false,
+            isPlatformEnabled = isPlatformEnabled,
+            isDailyLimitExceeded = false
+        )
+
+        if (shouldBlock) {
+            Log.d("AntiBrainrotA11y", "Instant blocking triggered for $packageName ($platformId)")
+            stopForegroundMonitoring()
+
+            // Asynchronously record blocked attempt
+            val app = applicationContext as? AntiBrainrotApp
+            if (app != null) {
+                serviceScope.launch {
+                    try {
+                        app.usageRepository.recordBlockedAttempt(platformId, "Native app restricted")
+                    } catch (e: Exception) {
+                        Log.e("AntiBrainrotA11y", "Failed to record blocked attempt", e)
+                    }
+                }
+            }
+
+            launchBlockingActivity(platformId)
+            return
+        }
+
+        // If not blocked (e.g. Master Switch is OFF or platform disabled), monitor usage
         handleSupportedPackageInForeground(packageName, platformId)
+    }
+
+    private fun launchBlockingActivity(platformId: PlatformId) {
+        val now = System.currentTimeMillis()
+        if (now - lastBlockLaunchMillis < 30L) {
+            return
+        }
+        lastBlockLaunchMillis = now
+
+        val intent = Intent(applicationContext, BlockingActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_NO_ANIMATION
+            putExtra(BlockingActivity.EXTRA_PLATFORM_ID, platformId.id)
+            putExtra(BlockingActivity.EXTRA_REASON, "Native app restricted")
+        }
+        startActivity(intent)
     }
 
     private fun handleSupportedPackageInForeground(packageName: String, platformId: PlatformId) {
@@ -157,13 +252,7 @@ class AntiBrainrotAccessibilityService : AccessibilityService() {
                         val reason = "Native app restricted"
                         Log.d("AntiBrainrotA11y", "Continuous blocking triggered for $packageName ($reason)")
                         app.usageRepository.recordBlockedAttempt(platformId, reason)
-
-                        val intent = Intent(applicationContext, BlockingActivity::class.java).apply {
-                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                            putExtra(BlockingActivity.EXTRA_PLATFORM_ID, platformId.id)
-                            putExtra(BlockingActivity.EXTRA_REASON, reason)
-                        }
-                        startActivity(intent)
+                        launchBlockingActivity(platformId)
                         break
                     }
 

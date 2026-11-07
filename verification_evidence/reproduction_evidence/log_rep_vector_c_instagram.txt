@@ -1,0 +1,14 @@
+--------- beginning of system
+11-07 00:59:06.634   574   592 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+11-07 00:59:09.180   574   893 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 0
+--------- beginning of main
+11-07 00:59:09.860  9613  9613 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:59:09.860  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:59:09.861  9613  9685 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:59:10.219  9613  9613 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:59:10.399  9613  9613 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:59:10.474  9613  9688 D AntiBrainrotA11y: Continuous evaluation: pkg=com.instagram.android, effectiveUsage=9s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:59:10.474  9613  9688 D AntiBrainrotA11y: Continuous blocking triggered for com.instagram.android (Native app restricted)
+11-07 00:59:10.505   574   893 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 00:59:11.344  9613  9613 D AntiBrainrotA11y: Recorded 1 s of continuous foreground usage for com.instagram.android (accumulated=10s)
+

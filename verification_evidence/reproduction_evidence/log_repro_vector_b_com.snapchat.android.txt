@@ -1,0 +1,4 @@
+--------- beginning of system
+11-07 00:43:26.450   574  1519 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+11-07 00:43:30.691   574  2715 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+

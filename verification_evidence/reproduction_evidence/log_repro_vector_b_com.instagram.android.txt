@@ -1,0 +1,42 @@
+--------- beginning of system
+11-07 00:40:39.439   574   735 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity (has extras)} from uid 10130
+11-07 00:40:39.540   574   735 W ActivityTaskManager: Background activity start [callingPackage: com.google.android.youtube; callingUid: 10130; appSwitchState: 1; isCallingUidForeground: false; callingUidHasAnyVisibleWindow: false; callingUidProcState: TRANSIENT_BACKGROUND; isCallingUidPersistentSystemProcess: false; realCallingUid: 10130; isRealCallingUidForeground: false; realCallingUidHasAnyVisibleWindow: false; realCallingUidProcState: TRANSIENT_BACKGROUND; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: null; allowBackgroundActivityStart: false; intent: Intent { flg=0x10008000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity (has extras) }; callerApp: ProcessRecord{fafe7a3 5477:com.google.android.youtube/u0a130}; inVisibleTask: false]
+11-07 00:40:39.770   574   735 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{58c3207 u0 com.google.android.youtube/.HomeActivity} t285 f}}
+11-07 00:40:40.563   574   981 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:40:41.059   574  2531 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:40:41.406   574  2531 W ActivityTaskManager: takeTaskSnapshot: taskId=286 not found or not visible
+--------- beginning of main
+11-07 00:40:45.487  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:40:45.540  4676  4676 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:40:45.552  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:40:46.117  4676  4711 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+11-07 00:40:49.521   574   591 I ActivityTaskManager: Displayed com.instagram.android/.MainActivity: +8s926ms
+11-07 00:40:49.699  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:49.699  4676  4676 D AntiBrainrotA11y: Restarting inactive monitoring job for com.instagram.android
+11-07 00:40:49.703  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:40:49.788  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:40:49.930   574  2715 I ActivityTaskManager: moveTaskToBack: Task{9684616 #286 type=standard A=10160:com.instagram.android}
+11-07 00:40:52.695  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+11-07 00:40:53.134   574  1813 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:40:53.489   574   735 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{aecfebe u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t279} PAUSING
+11-07 00:40:53.784  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:53.784  4676  4676 D AntiBrainrotA11y: Restarting inactive monitoring job for com.instagram.android
+11-07 00:40:53.785  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:40:53.825   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{aecfebe u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t279}
+11-07 00:40:55.290  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+11-07 00:40:55.386   574  1813 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:40:55.901   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{fb22f1b u0 com.antibrainrot.app/.MainActivity} t284}
+11-07 00:40:55.903   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{fb22f1b u0 com.antibrainrot.app/.MainActivity} t284}
+11-07 00:40:57.750  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:57.750  4676  4676 D AntiBrainrotA11y: Restarting inactive monitoring job for com.instagram.android
+11-07 00:40:57.751  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:40:57.753  4676  4676 D AntiBrainrotA11y: Recorded 12 s of continuous foreground usage for com.instagram.android (accumulated=12s)
+11-07 00:40:57.766  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:57.767  4676  4676 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:40:57.767  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:40:57.767  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:40:57.793  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:58.126  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:58.606  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=4194304)
+11-07 00:40:59.517  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+

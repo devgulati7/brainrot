@@ -1,0 +1,25 @@
+--------- beginning of main
+11-07 00:57:47.473   574   591 I ActivityTaskManager: Displayed com.antibrainrot.app/.MainActivity: +615ms
+--------- beginning of system
+11-07 00:57:51.555   574  2028 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity (has extras)} from uid 10130
+11-07 00:57:51.558   574  2028 W ActivityTaskManager: Background activity start [callingPackage: com.google.android.youtube; callingUid: 10130; appSwitchState: 2; isCallingUidForeground: false; callingUidHasAnyVisibleWindow: false; callingUidProcState: LAST_ACTIVITY; isCallingUidPersistentSystemProcess: false; realCallingUid: 10130; isRealCallingUidForeground: false; realCallingUidHasAnyVisibleWindow: false; realCallingUidProcState: LAST_ACTIVITY; isRealCallingUidPersistentSystemProcess: false; originatingPendingIntent: null; allowBackgroundActivityStart: false; intent: Intent { flg=0x10008000 cmp=com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity (has extras) }; callerApp: ProcessRecord{486f055 10030:com.google.android.youtube/u0a130}; inVisibleTask: false]
+11-07 00:57:51.750   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{13aee38 u0 com.antibrainrot.app/.MainActivity} t298 f}}
+11-07 00:57:51.750   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{13aee38 u0 com.antibrainrot.app/.MainActivity} t298 f}}
+11-07 00:57:51.849   574  2028 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{7bf7f0c u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity} t299 f}}
+11-07 00:57:52.102   574  1813 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{b7a1c70 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t298} RESUMED
+11-07 00:57:57.123   574   735 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.android.youtube/.app.honeycomb.Shell$HomeActivity} from uid 0
+11-07 00:57:57.252   574  1389 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1981408)
+11-07 00:57:58.268  9613  9613 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:57:58.269  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.google.android.youtube
+11-07 00:57:58.295  9613  9685 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.google.android.youtube (YOUTUBE)
+11-07 00:57:58.772  9613  9685 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=22s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:57:58.772  9613  9685 D AntiBrainrotA11y: Continuous blocking triggered for com.google.android.youtube (Native app restricted)
+11-07 00:57:58.963   574  2028 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 00:58:00.960  9613  9613 D AntiBrainrotA11y: Recorded 2 s of continuous foreground usage for com.google.android.youtube (accumulated=6s)
+11-07 00:58:01.703  9613  9613 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:58:01.703  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.google.android.youtube
+11-07 00:58:01.703  9613  9685 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.google.android.youtube (YOUTUBE)
+11-07 00:58:02.077  9613  9685 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=24s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:58:02.078  9613  9685 D AntiBrainrotA11y: Continuous blocking triggered for com.google.android.youtube (Native app restricted)
+11-07 00:58:02.138   574  1813 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+

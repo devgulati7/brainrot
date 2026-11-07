@@ -1,0 +1,10 @@
+--------- beginning of system
+11-07 00:41:57.336   574  1560 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:41:59.119   574   860 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:42:01.250   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:42:03.768   574  2533 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:42:04.512   574   588 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+11-07 00:42:05.485   574  1813 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:42:19.986   574   634 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:42:21.731   574  1389 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+

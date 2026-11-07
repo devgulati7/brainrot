@@ -1,0 +1,17 @@
+--------- beginning of system
+11-07 00:59:49.684   574  2718 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 0
+--------- beginning of main
+11-07 00:59:50.677  9613  9613 D AntiBrainrotA11y: Event from supported package: com.facebook.katana -> FACEBOOK (type=32)
+11-07 00:59:50.680  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.facebook.katana
+11-07 00:59:50.687  9613  9685 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.facebook.katana (FACEBOOK)
+11-07 00:59:52.387  9613  9613 D AntiBrainrotA11y: Event from supported package: com.facebook.katana -> FACEBOOK (type=32)
+11-07 00:59:53.645  9613  9685 D AntiBrainrotA11y: Continuous evaluation: pkg=com.facebook.katana, effectiveUsage=3s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:59:53.646  9613  9685 D AntiBrainrotA11y: Continuous blocking triggered for com.facebook.katana (Native app restricted)
+11-07 00:59:53.863   574  2021 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 00:59:54.265   574   591 I ActivityTaskManager: Displayed com.facebook.katana/.MainActivity: +4s571ms
+11-07 00:59:54.371   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{84d07ca u0 com.facebook.katana/.MainActivity} t301}
+11-07 00:59:54.456   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{84d07ca u0 com.facebook.katana/.MainActivity} t301}
+11-07 00:59:54.457   574   594 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (2063007)
+11-07 00:59:56.269  9613  9613 D AntiBrainrotA11y: Recorded 5 s of continuous foreground usage for com.facebook.katana (accumulated=6s)
+11-07 00:59:57.163   574   591 I ActivityTaskManager: Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +3s310ms
+

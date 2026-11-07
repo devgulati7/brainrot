@@ -237,4 +237,69 @@ class BlockingPolicyTest {
         assertTrue(blockingPolicy.isLimitReached(usageSeconds = 480L, dailyLimitMinutes = 8))
         assertTrue(blockingPolicy.isLimitReached(usageSeconds = 500L, dailyLimitMinutes = 8))
     }
+
+    @Test
+    fun testMasterSwitchToggleRegression_On_Off_On() {
+        val priorityPlatforms = listOf(
+            "com.google.android.youtube",
+            "com.instagram.android",
+            "com.facebook.katana",
+            "com.snapchat.android"
+        )
+
+        // Phase 1: Master Switch ON -> All 4 priority platforms must block
+        for (pkg in priorityPlatforms) {
+            assertTrue("Platform $pkg must block when master switch is ON",
+                blockingPolicy.shouldBlock(pkg, isAppBlockingEnabled = true, isFocusModeActive = false))
+        }
+
+        // Phase 2: Master Switch OFF -> All 4 priority platforms must NOT block
+        for (pkg in priorityPlatforms) {
+            assertFalse("Platform $pkg must NOT block when master switch is OFF",
+                blockingPolicy.shouldBlock(pkg, isAppBlockingEnabled = false, isFocusModeActive = false))
+        }
+
+        // Phase 3: Master Switch re-enabled ON -> All 4 priority platforms must immediately re-arm and block
+        for (pkg in priorityPlatforms) {
+            assertTrue("Platform $pkg must immediately re-arm and block when master switch is re-enabled ON",
+                blockingPolicy.shouldBlock(pkg, isAppBlockingEnabled = true, isFocusModeActive = false))
+        }
+    }
+
+    @Test
+    fun testRapidBurstLaunchesRegression() {
+        val target = "com.instagram.android"
+        // Simulate rapid burst calls in succession
+        for (i in 1..20) {
+            val decision = blockingPolicy.evaluate(
+                packageName = target,
+                isAppBlockingEnabled = true,
+                isFocusModeActive = false,
+                isPlatformEnabled = true
+            )
+            assertTrue("Rapid burst attempt $i must be blocked immediately", decision.shouldBlock)
+            assertEquals(BlockingReason.ALWAYS_REDIRECT_TO_CLEAN_WEB, decision.reason)
+        }
+    }
+
+    @Test
+    fun testPlatformScopePriorityPlatformsSegregation() {
+        val priorityPlatforms = mapOf(
+            "com.google.android.youtube" to PlatformId.YOUTUBE,
+            "com.instagram.android" to PlatformId.INSTAGRAM,
+            "com.facebook.katana" to PlatformId.FACEBOOK,
+            "com.snapchat.android" to PlatformId.SNAPCHAT
+        )
+
+        for ((pkg, expectedId) in priorityPlatforms) {
+            val identified = blockingPolicy.identifyPlatform(pkg)
+            assertEquals("Expected $expectedId for $pkg", expectedId, identified)
+            assertTrue("Priority platform must be blocked",
+                blockingPolicy.shouldBlock(pkg, isAppBlockingEnabled = true))
+        }
+
+        // Baseline platform (TikTok) is distinct
+        val baselinePkg = "com.zhiliaoapp.musically"
+        assertEquals(PlatformId.TIKTOK, blockingPolicy.identifyPlatform(baselinePkg))
+    }
 }

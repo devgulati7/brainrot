@@ -1,0 +1,7 @@
+--------- beginning of system
+11-07 00:42:59.440   574  1519 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:43:01.207   574  2540 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:43:01.750   574   638 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000
+11-07 00:43:05.851   574  1203 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:43:09.987   574  1560 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+

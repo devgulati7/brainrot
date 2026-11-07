@@ -1,0 +1,20 @@
+--------- beginning of system
+11-07 00:41:27.579   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:41:28.157   574   589 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:41:29.308   574   893 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 2000
+--------- beginning of main
+11-07 00:41:30.622  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:41:30.622  4676  4676 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:41:30.656  4676  4709 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:41:30.829  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+11-07 00:41:35.220   574   634 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:41:35.635   574   589 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:41:38.264   574   591 I ActivityTaskManager: Displayed com.instagram.android/.MainActivity: +6s559ms
+11-07 00:41:40.300  4676  4676 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:41:40.301  4676  4676 D AntiBrainrotA11y: Restarting inactive monitoring job for com.instagram.android
+11-07 00:41:40.303  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:41:47.628  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+11-07 00:41:49.424  4676  4676 D AntiBrainrotA11y: Recorded 18 s of continuous foreground usage for com.instagram.android (accumulated=47s)
+11-07 00:41:49.552   574   602 W ActivityTaskManager: Force removing ActivityRecord{5f54b7b u0 com.instagram.android/.MainActivity} t288 f}}: app died, no saved state
+11-07 00:41:52.450   574  2715 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+

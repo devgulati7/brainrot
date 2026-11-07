@@ -1,0 +1,2 @@
+﻿=== appops get com.antibrainrot.app GET_USAGE_STATS ===
+GET_USAGE_STATS: allow; time=+1s87ms ago

@@ -1,0 +1,9 @@
+--------- beginning of system
+11-07 00:43:49.225   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:43:51.019   574  1020 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:43:51.931   574  1020 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.snapchat.android/.MainActivity} from uid 2000
+11-07 00:43:54.602   574  2718 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:43:55.841   574   589 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:43:56.946   574  1020 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:44:00.707   574  1020 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+

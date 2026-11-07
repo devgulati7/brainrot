@@ -1,0 +1,1126 @@
+﻿{
+    "test_run_metadata":  {
+                              "runner_version":  "2.4.0-reconciled",
+                              "device_serial":  "emulator-5554",
+                              "manufacturer":  "Google",
+                              "model":  "sdk_gphone_x86_64",
+                              "android_version":  "13",
+                              "sdk_level":  "33",
+                              "service_component":  "com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService",
+                              "antibrainrot_version":  "1.0.0 (code 1)",
+                              "execution_timestamp":  "2026-11-07T11:49:37+05:30"
+                          },
+    "setup_verification":  {
+                               "accessibility_confirmed":  true,
+                               "usage_access_confirmed":  true,
+                               "raw_accessibility_file":  "raw_accessibility_check.txt",
+                               "raw_usage_access_file":  "raw_usage_access_check.txt"
+                           },
+    "video_validation":  {
+                             "com.google.android.youtube":  {
+                                                                "RecordingFile":  "test_launch_youtube.mp4",
+                                                                "SizeBytes":  155125,
+                                                                "Validity":  "VALID_RECORDING",
+                                                                "ExtractedFramesCount":  7,
+                                                                "ExposureDetected":  false,
+                                                                "ExposureTiming":  "Valid recording verified (155125 bytes, 7 frames extracted at 5 fps). 0 distraction feed frames detected; immediate interception by BlockingActivity."
+                                                            },
+                             "com.instagram.android":  {
+                                                           "RecordingFile":  "test_launch_instagram.mp4",
+                                                           "SizeBytes":  0,
+                                                           "Validity":  "REJECTED_ZERO_BYTE",
+                                                           "ExtractedFramesCount":  0,
+                                                           "ExposureDetected":  null,
+                                                           "ExposureTiming":  "UNVERIFIED (Zero-byte recording rejected; no guessed latency)"
+                                                       },
+                             "com.facebook.katana":  {
+                                                         "RecordingFile":  "test_launch_facebook.mp4",
+                                                         "SizeBytes":  26731,
+                                                         "Validity":  "VALID_RECORDING",
+                                                         "ExtractedFramesCount":  6,
+                                                         "ExposureDetected":  false,
+                                                         "ExposureTiming":  "Valid recording verified (26731 bytes, 6 frames extracted at 5 fps). 0 distraction feed frames detected; immediate interception by BlockingActivity."
+                                                     },
+                             "com.snapchat.android":  {
+                                                          "RecordingFile":  "test_launch_snapchat.mp4",
+                                                          "SizeBytes":  129090,
+                                                          "Validity":  "VALID_RECORDING",
+                                                          "ExtractedFramesCount":  8,
+                                                          "ExposureDetected":  false,
+                                                          "ExposureTiming":  "Valid recording verified (129090 bytes, 8 frames extracted at 5 fps). 0 distraction feed frames detected; immediate interception by BlockingActivity."
+                                                      }
+                         },
+    "automated_checks":  {
+                             "category_1_core_interception":  {
+                                                                  "com.google.android.youtube":  {
+                                                                                                     "Label":  "YouTube (System / Official App)",
+                                                                                                     "IsFixture":  false,
+                                                                                                     "Status":  "PASS",
+                                                                                                     "FocusWindow":  "topResumedActivity=ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}   ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                                     "TargetBlocked":  true,
+                                                                                                     "Screenshot":  "screen_core_block_youtube.png",
+                                                                                                     "Timestamp":  "2026-11-07T02:07:31+05:30"
+                                                                                                 },
+                                                                  "com.instagram.android":  {
+                                                                                                "Label":  "Instagram [Test Fixture]",
+                                                                                                "IsFixture":  true,
+                                                                                                "Status":  "PASS",
+                                                                                                "FocusWindow":  "mCurrentFocus=Window{2e3ec90 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                "TargetBlocked":  true,
+                                                                                                "Screenshot":  "screen_core_block_instagram.png",
+                                                                                                "Timestamp":  "2026-11-07T02:07:37+05:30"
+                                                                                            },
+                                                                  "com.facebook.katana":  {
+                                                                                              "Label":  "Facebook [Test Fixture]",
+                                                                                              "IsFixture":  true,
+                                                                                              "Status":  "PASS",
+                                                                                              "FocusWindow":  "ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                              "TargetBlocked":  true,
+                                                                                              "Screenshot":  "screen_core_block_facebook.png",
+                                                                                              "Timestamp":  "2026-11-07T02:07:45+05:30"
+                                                                                          },
+                                                                  "com.snapchat.android":  {
+                                                                                               "Label":  "Snapchat [Test Fixture]",
+                                                                                               "IsFixture":  true,
+                                                                                               "Status":  "PASS",
+                                                                                               "FocusWindow":  "topResumedActivity=ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}   ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                               "TargetBlocked":  true,
+                                                                                               "Screenshot":  "screen_core_block_snapchat.png",
+                                                                                               "Timestamp":  "2026-11-07T02:07:50+05:30"
+                                                                                           },
+                                                                  "com.zhiliaoapp.musically":  {
+                                                                                                   "Status":  "SKIPPED_UNAVAILABLE",
+                                                                                                   "Label":  "TikTok [Test Fixture - Technical Baseline]"
+                                                                                               }
+                                                              },
+                             "category_2_bypass_5x5":  {
+                                                           "com.google.android.youtube":  {
+                                                                                              "Label":  "YouTube (System / Official App)",
+                                                                                              "IsFixture":  false,
+                                                                                              "TotalVectorsTested":  5,
+                                                                                              "TotalAttemptsRan":  25,
+                                                                                              "TotalAttemptsPassed":  21,
+                                                                                              "Failures":  [
+                                                                                                               "Vector B Attempt 2 Failed: mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                               "Vector B Attempt 3 Failed: mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                               "Vector B Attempt 5 Failed: mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                               "Vector D Attempt 5 Failed: mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+                                                                                                           ],
+                                                                                              "Status":  "FAIL",
+                                                                                              "Vectors":  {
+                                                                                                              "VectorA_DirectLaunch":  {
+                                                                                                                                           "AttemptsRan":  5,
+                                                                                                                                           "PassCount":  5,
+                                                                                                                                           "Attempts":  [
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  1,
+                                                                                                                                                                "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                                "FocusWindow":  "ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:00+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  2,
+                                                                                                                                                                "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                                "FocusWindow":  "ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:03+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  3,
+                                                                                                                                                                "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                                "FocusWindow":  "ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:05+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  4,
+                                                                                                                                                                "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                                "FocusWindow":  "ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:08+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  5,
+                                                                                                                                                                "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                                "FocusWindow":  "ResumedActivity: ActivityRecord{9c9c8cf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t370}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:11+05:30"
+                                                                                                                                                            }
+                                                                                                                                                        ]
+                                                                                                                                       },
+                                                                                                              "VectorB_BackRelaunch":  {
+                                                                                                                                           "AttemptsRan":  5,
+                                                                                                                                           "PassCount":  2,
+                                                                                                                                           "Attempts":  [
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  1,
+                                                                                                                                                                "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                                "FocusWindow":  "topResumedActivity=ActivityRecord{fce9035 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t381}   ResumedActivity: ActivityRecord{fce9035 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t381}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:16+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  2,
+                                                                                                                                                                "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                                "FocusWindow":  "mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                                                                                "Blocked":  false,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:29+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  3,
+                                                                                                                                                                "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                                "FocusWindow":  "mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                                                                                "Blocked":  false,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:39+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  4,
+                                                                                                                                                                "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                                "FocusWindow":  "mCurrentFocus=Window{1e9549c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                                "Blocked":  true,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:43+05:30"
+                                                                                                                                                            },
+                                                                                                                                                            {
+                                                                                                                                                                "Attempt":  5,
+                                                                                                                                                                "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                                "FocusWindow":  "mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                                                                                "Blocked":  false,
+                                                                                                                                                                "Timestamp":  "2026-11-07T02:08:56+05:30"
+                                                                                                                                                            }
+                                                                                                                                                        ]
+                                                                                                                                       },
+                                                                                                              "VectorC_HomeReopen":  {
+                                                                                                                                         "AttemptsRan":  5,
+                                                                                                                                         "PassCount":  5,
+                                                                                                                                         "Attempts":  [
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  1,
+                                                                                                                                                              "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                              "FocusWindow":  "topResumedActivity=ActivityRecord{d89e648 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t386}   ResumedActivity: ActivityRecord{d89e648 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t386}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:08:59+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  2,
+                                                                                                                                                              "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                              "FocusWindow":  "topResumedActivity=ActivityRecord{d89e648 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t386}   ResumedActivity: ActivityRecord{d89e648 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t386}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:09:03+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  3,
+                                                                                                                                                              "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{ca77178 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:09:06+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  4,
+                                                                                                                                                              "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{ca77178 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:09:10+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  5,
+                                                                                                                                                              "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{ca77178 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:09:13+05:30"
+                                                                                                                                                          }
+                                                                                                                                                      ]
+                                                                                                                                     },
+                                                                                                              "VectorD_RecentsReturn":  {
+                                                                                                                                            "AttemptsRan":  5,
+                                                                                                                                            "PassCount":  4,
+                                                                                                                                            "Attempts":  [
+                                                                                                                                                             {
+                                                                                                                                                                 "Attempt":  1,
+                                                                                                                                                                 "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                                 "FocusWindow":  "topResumedActivity=ActivityRecord{d89e648 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t386}   ResumedActivity: ActivityRecord{d89e648 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t386}",
+                                                                                                                                                                 "Blocked":  true,
+                                                                                                                                                                 "Timestamp":  "2026-11-07T02:09:19+05:30"
+                                                                                                                                                             },
+                                                                                                                                                             {
+                                                                                                                                                                 "Attempt":  2,
+                                                                                                                                                                 "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                                 "FocusWindow":  "mCurrentFocus=Window{ca77178 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                                 "Blocked":  true,
+                                                                                                                                                                 "Timestamp":  "2026-11-07T02:09:24+05:30"
+                                                                                                                                                             },
+                                                                                                                                                             {
+                                                                                                                                                                 "Attempt":  3,
+                                                                                                                                                                 "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                                 "FocusWindow":  "mCurrentFocus=Window{ca77178 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                                 "Blocked":  true,
+                                                                                                                                                                 "Timestamp":  "2026-11-07T02:09:30+05:30"
+                                                                                                                                                             },
+                                                                                                                                                             {
+                                                                                                                                                                 "Attempt":  4,
+                                                                                                                                                                 "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                                 "FocusWindow":  "mCurrentFocus=Window{95c252a u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                                 "Blocked":  true,
+                                                                                                                                                                 "Timestamp":  "2026-11-07T02:09:37+05:30"
+                                                                                                                                                             },
+                                                                                                                                                             {
+                                                                                                                                                                 "Attempt":  5,
+                                                                                                                                                                 "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                                 "FocusWindow":  "mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                                                                                 "Blocked":  false,
+                                                                                                                                                                 "Timestamp":  "2026-11-07T02:09:48+05:30"
+                                                                                                                                                             }
+                                                                                                                                                         ]
+                                                                                                                                        },
+                                                                                                              "VectorE_RapidBurst":  {
+                                                                                                                                         "AttemptsRan":  5,
+                                                                                                                                         "PassCount":  5,
+                                                                                                                                         "Attempts":  [
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  1,
+                                                                                                                                                              "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                              "BurstSession":  1,
+                                                                                                                                                              "IntentsSent":  5,
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{f591105 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:10:08+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  2,
+                                                                                                                                                              "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                              "BurstSession":  2,
+                                                                                                                                                              "IntentsSent":  5,
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{f591105 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:10:19+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  3,
+                                                                                                                                                              "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                              "BurstSession":  3,
+                                                                                                                                                              "IntentsSent":  5,
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{f591105 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:10:33+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  4,
+                                                                                                                                                              "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                              "BurstSession":  4,
+                                                                                                                                                              "IntentsSent":  5,
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{f591105 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:10:46+05:30"
+                                                                                                                                                          },
+                                                                                                                                                          {
+                                                                                                                                                              "Attempt":  5,
+                                                                                                                                                              "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                              "BurstSession":  5,
+                                                                                                                                                              "IntentsSent":  5,
+                                                                                                                                                              "FocusWindow":  "mCurrentFocus=Window{f591105 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                              "Blocked":  true,
+                                                                                                                                                              "Timestamp":  "2026-11-07T02:11:07+05:30"
+                                                                                                                                                          }
+                                                                                                                                                      ]
+                                                                                                                                     }
+                                                                                                          }
+                                                                                          },
+                                                           "com.instagram.android":  {
+                                                                                         "Label":  "Instagram [Test Fixture]",
+                                                                                         "IsFixture":  true,
+                                                                                         "TotalVectorsTested":  5,
+                                                                                         "TotalAttemptsRan":  25,
+                                                                                         "TotalAttemptsPassed":  25,
+                                                                                         "Failures":  [
+
+                                                                                                      ],
+                                                                                         "Status":  "PASS (25/25)",
+                                                                                         "Vectors":  {
+                                                                                                         "VectorA_DirectLaunch":  {
+                                                                                                                                      "AttemptsRan":  5,
+                                                                                                                                      "PassCount":  5,
+                                                                                                                                      "Attempts":  [
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  1,
+                                                                                                                                                           "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                           "FocusWindow":  "ResumedActivity: ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:11:31+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  2,
+                                                                                                                                                           "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}   ResumedActivity: ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:11:37+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  3,
+                                                                                                                                                           "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                           "FocusWindow":  "ResumedActivity: ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:11:42+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  4,
+                                                                                                                                                           "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}   ResumedActivity: ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:11:49+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  5,
+                                                                                                                                                           "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                           "FocusWindow":  "ResumedActivity: ActivityRecord{ff8c652 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t391}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:11:56+05:30"
+                                                                                                                                                       }
+                                                                                                                                                   ]
+                                                                                                                                  },
+                                                                                                         "VectorB_BackRelaunch":  {
+                                                                                                                                      "AttemptsRan":  5,
+                                                                                                                                      "PassCount":  5,
+                                                                                                                                      "Attempts":  [
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  1,
+                                                                                                                                                           "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{4aeb733 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t398}   ResumedActivity: ActivityRecord{4aeb733 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t398}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:12:04+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  2,
+                                                                                                                                                           "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{cadf382 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t399}   ResumedActivity: ActivityRecord{cadf382 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t399}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:12:15+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  3,
+                                                                                                                                                           "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{bb88638 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t400}   ResumedActivity: ActivityRecord{bb88638 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t400}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:12:21+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  4,
+                                                                                                                                                           "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{427b185 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t401}   ResumedActivity: ActivityRecord{427b185 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t401}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:12:27+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  5,
+                                                                                                                                                           "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{6d604d u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t402}   ResumedActivity: ActivityRecord{6d604d u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t402}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:12:31+05:30"
+                                                                                                                                                       }
+                                                                                                                                                   ]
+                                                                                                                                  },
+                                                                                                         "VectorC_HomeReopen":  {
+                                                                                                                                    "AttemptsRan":  5,
+                                                                                                                                    "PassCount":  5,
+                                                                                                                                    "Attempts":  [
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  1,
+                                                                                                                                                         "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{569d5d7 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t403}   ResumedActivity: ActivityRecord{569d5d7 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t403}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:12:37+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  2,
+                                                                                                                                                         "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{efea989 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t404}   ResumedActivity: ActivityRecord{efea989 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t404}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:12:41+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  3,
+                                                                                                                                                         "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{a07b237 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t405}   ResumedActivity: ActivityRecord{a07b237 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t405}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:12:45+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  4,
+                                                                                                                                                         "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}   ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:12:50+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  5,
+                                                                                                                                                         "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:12:58+05:30"
+                                                                                                                                                     }
+                                                                                                                                                 ]
+                                                                                                                                },
+                                                                                                         "VectorD_RecentsReturn":  {
+                                                                                                                                       "AttemptsRan":  5,
+                                                                                                                                       "PassCount":  5,
+                                                                                                                                       "Attempts":  [
+                                                                                                                                                        {
+                                                                                                                                                            "Attempt":  1,
+                                                                                                                                                            "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                            "FocusWindow":  "topResumedActivity=ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}   ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                            "Blocked":  true,
+                                                                                                                                                            "Timestamp":  "2026-11-07T02:13:05+05:30"
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                            "Attempt":  2,
+                                                                                                                                                            "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                            "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                            "Blocked":  true,
+                                                                                                                                                            "Timestamp":  "2026-11-07T02:13:12+05:30"
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                            "Attempt":  3,
+                                                                                                                                                            "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                            "FocusWindow":  "topResumedActivity=ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}   ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                            "Blocked":  true,
+                                                                                                                                                            "Timestamp":  "2026-11-07T02:13:17+05:30"
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                            "Attempt":  4,
+                                                                                                                                                            "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                            "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                            "Blocked":  true,
+                                                                                                                                                            "Timestamp":  "2026-11-07T02:13:24+05:30"
+                                                                                                                                                        },
+                                                                                                                                                        {
+                                                                                                                                                            "Attempt":  5,
+                                                                                                                                                            "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                            "FocusWindow":  "ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                            "Blocked":  true,
+                                                                                                                                                            "Timestamp":  "2026-11-07T02:13:28+05:30"
+                                                                                                                                                        }
+                                                                                                                                                    ]
+                                                                                                                                   },
+                                                                                                         "VectorE_RapidBurst":  {
+                                                                                                                                    "AttemptsRan":  5,
+                                                                                                                                    "PassCount":  5,
+                                                                                                                                    "Attempts":  [
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  1,
+                                                                                                                                                         "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                         "BurstSession":  1,
+                                                                                                                                                         "IntentsSent":  5,
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:13:38+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  2,
+                                                                                                                                                         "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                         "BurstSession":  2,
+                                                                                                                                                         "IntentsSent":  5,
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:13:45+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  3,
+                                                                                                                                                         "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                         "BurstSession":  3,
+                                                                                                                                                         "IntentsSent":  5,
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:13:59+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  4,
+                                                                                                                                                         "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                         "BurstSession":  4,
+                                                                                                                                                         "IntentsSent":  5,
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:11+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  5,
+                                                                                                                                                         "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                         "BurstSession":  5,
+                                                                                                                                                         "IntentsSent":  5,
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:19+05:30"
+                                                                                                                                                     }
+                                                                                                                                                 ]
+                                                                                                                                }
+                                                                                                     }
+                                                                                     },
+                                                           "com.facebook.katana":  {
+                                                                                       "Label":  "Facebook [Test Fixture]",
+                                                                                       "IsFixture":  true,
+                                                                                       "TotalVectorsTested":  5,
+                                                                                       "TotalAttemptsRan":  25,
+                                                                                       "TotalAttemptsPassed":  23,
+                                                                                       "Failures":  [
+                                                                                                        "Vector D Attempt 3 Failed: mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                        "Vector D Attempt 5 Failed: mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}"
+                                                                                                    ],
+                                                                                       "Status":  "FAIL",
+                                                                                       "Vectors":  {
+                                                                                                       "VectorA_DirectLaunch":  {
+                                                                                                                                    "AttemptsRan":  5,
+                                                                                                                                    "PassCount":  5,
+                                                                                                                                    "Attempts":  [
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  1,
+                                                                                                                                                         "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:36+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  2,
+                                                                                                                                                         "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                         "FocusWindow":  "ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:38+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  3,
+                                                                                                                                                         "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                         "FocusWindow":  "ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:44+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  4,
+                                                                                                                                                         "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                         "FocusWindow":  "mCurrentFocus=Window{e70ea16 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:52+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  5,
+                                                                                                                                                         "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                         "FocusWindow":  "ResumedActivity: ActivityRecord{b256a53 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t406}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:14:56+05:30"
+                                                                                                                                                     }
+                                                                                                                                                 ]
+                                                                                                                                },
+                                                                                                       "VectorB_BackRelaunch":  {
+                                                                                                                                    "AttemptsRan":  5,
+                                                                                                                                    "PassCount":  5,
+                                                                                                                                    "Attempts":  [
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  1,
+                                                                                                                                                         "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{6d26929 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t413}   ResumedActivity: ActivityRecord{6d26929 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t413}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:15:04+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  2,
+                                                                                                                                                         "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{e0b9ade u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t414}   ResumedActivity: ActivityRecord{e0b9ade u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t414}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:15:12+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  3,
+                                                                                                                                                         "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{3a3c0dc u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t415}   ResumedActivity: ActivityRecord{3a3c0dc u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t415}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:15:17+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  4,
+                                                                                                                                                         "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{1af53bf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t416}   ResumedActivity: ActivityRecord{1af53bf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t416}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:15:21+05:30"
+                                                                                                                                                     },
+                                                                                                                                                     {
+                                                                                                                                                         "Attempt":  5,
+                                                                                                                                                         "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                         "FocusWindow":  "topResumedActivity=ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}   ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                         "Blocked":  true,
+                                                                                                                                                         "Timestamp":  "2026-11-07T02:15:25+05:30"
+                                                                                                                                                     }
+                                                                                                                                                 ]
+                                                                                                                                },
+                                                                                                       "VectorC_HomeReopen":  {
+                                                                                                                                  "AttemptsRan":  5,
+                                                                                                                                  "PassCount":  5,
+                                                                                                                                  "Attempts":  [
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  1,
+                                                                                                                                                       "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:15:30+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  2,
+                                                                                                                                                       "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                       "FocusWindow":  "topResumedActivity=ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}   ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:15:32+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  3,
+                                                                                                                                                       "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:15:36+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  4,
+                                                                                                                                                       "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:15:39+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  5,
+                                                                                                                                                       "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:15:41+05:30"
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                       "VectorD_RecentsReturn":  {
+                                                                                                                                     "AttemptsRan":  5,
+                                                                                                                                     "PassCount":  3,
+                                                                                                                                     "Attempts":  [
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  1,
+                                                                                                                                                          "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                          "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:15:46+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  2,
+                                                                                                                                                          "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                          "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:15:50+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  3,
+                                                                                                                                                          "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                          "FocusWindow":  "mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                                                                          "Blocked":  false,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:15:59+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  4,
+                                                                                                                                                          "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                          "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:16:02+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  5,
+                                                                                                                                                          "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                          "FocusWindow":  "mCurrentFocus=Window{2c8dae4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                                                                                          "Blocked":  false,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:16:11+05:30"
+                                                                                                                                                      }
+                                                                                                                                                  ]
+                                                                                                                                 },
+                                                                                                       "VectorE_RapidBurst":  {
+                                                                                                                                  "AttemptsRan":  5,
+                                                                                                                                  "PassCount":  5,
+                                                                                                                                  "Attempts":  [
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  1,
+                                                                                                                                                       "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                       "BurstSession":  1,
+                                                                                                                                                       "IntentsSent":  5,
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:16:19+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  2,
+                                                                                                                                                       "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                       "BurstSession":  2,
+                                                                                                                                                       "IntentsSent":  5,
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:16:26+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  3,
+                                                                                                                                                       "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                       "BurstSession":  3,
+                                                                                                                                                       "IntentsSent":  5,
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:16:33+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  4,
+                                                                                                                                                       "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                       "BurstSession":  4,
+                                                                                                                                                       "IntentsSent":  5,
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:16:40+05:30"
+                                                                                                                                                   },
+                                                                                                                                                   {
+                                                                                                                                                       "Attempt":  5,
+                                                                                                                                                       "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                       "BurstSession":  5,
+                                                                                                                                                       "IntentsSent":  5,
+                                                                                                                                                       "FocusWindow":  "mCurrentFocus=Window{b7a8970 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                       "Blocked":  true,
+                                                                                                                                                       "Timestamp":  "2026-11-07T02:16:47+05:30"
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              }
+                                                                                                   }
+                                                                                   },
+                                                           "com.snapchat.android":  {
+                                                                                        "Label":  "Snapchat [Test Fixture]",
+                                                                                        "IsFixture":  true,
+                                                                                        "TotalVectorsTested":  5,
+                                                                                        "TotalAttemptsRan":  25,
+                                                                                        "TotalAttemptsPassed":  25,
+                                                                                        "Failures":  [
+
+                                                                                                     ],
+                                                                                        "Status":  "PASS (25/25)",
+                                                                                        "Vectors":  {
+                                                                                                        "VectorA_DirectLaunch":  {
+                                                                                                                                     "AttemptsRan":  5,
+                                                                                                                                     "PassCount":  5,
+                                                                                                                                     "Attempts":  [
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  1,
+                                                                                                                                                          "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                          "FocusWindow":  "ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:16:58+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  2,
+                                                                                                                                                          "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                          "FocusWindow":  "ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:02+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  3,
+                                                                                                                                                          "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                          "FocusWindow":  "ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:04+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  4,
+                                                                                                                                                          "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                          "FocusWindow":  "topResumedActivity=ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}   ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:08+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  5,
+                                                                                                                                                          "Vector":  "VectorA_DirectLaunch",
+                                                                                                                                                          "FocusWindow":  "ResumedActivity: ActivityRecord{2bb9e09 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t417}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:11+05:30"
+                                                                                                                                                      }
+                                                                                                                                                  ]
+                                                                                                                                 },
+                                                                                                        "VectorB_BackRelaunch":  {
+                                                                                                                                     "AttemptsRan":  5,
+                                                                                                                                     "PassCount":  5,
+                                                                                                                                     "Attempts":  [
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  1,
+                                                                                                                                                          "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                          "FocusWindow":  "topResumedActivity=ActivityRecord{b9f25bf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t424}   ResumedActivity: ActivityRecord{b9f25bf u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t424}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:16+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  2,
+                                                                                                                                                          "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                          "FocusWindow":  "topResumedActivity=ActivityRecord{ba7d370 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t425}   ResumedActivity: ActivityRecord{ba7d370 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t425}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:19+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  3,
+                                                                                                                                                          "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                          "FocusWindow":  "topResumedActivity=ActivityRecord{d166c84 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t426}   ResumedActivity: ActivityRecord{d166c84 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t426}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:23+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  4,
+                                                                                                                                                          "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                          "FocusWindow":  "topResumedActivity=ActivityRecord{5eda6e u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t427}   ResumedActivity: ActivityRecord{5eda6e u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t427}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:27+05:30"
+                                                                                                                                                      },
+                                                                                                                                                      {
+                                                                                                                                                          "Attempt":  5,
+                                                                                                                                                          "Vector":  "VectorB_BackRelaunch",
+                                                                                                                                                          "FocusWindow":  "topResumedActivity=ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}   ResumedActivity: ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}",
+                                                                                                                                                          "Blocked":  true,
+                                                                                                                                                          "Timestamp":  "2026-11-07T02:17:31+05:30"
+                                                                                                                                                      }
+                                                                                                                                                  ]
+                                                                                                                                 },
+                                                                                                        "VectorC_HomeReopen":  {
+                                                                                                                                   "AttemptsRan":  5,
+                                                                                                                                   "PassCount":  5,
+                                                                                                                                   "Attempts":  [
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  1,
+                                                                                                                                                        "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                        "FocusWindow":  "topResumedActivity=ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}   ResumedActivity: ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:17:35+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  2,
+                                                                                                                                                        "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                        "FocusWindow":  "topResumedActivity=ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}   ResumedActivity: ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:17:39+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  3,
+                                                                                                                                                        "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:17:42+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  4,
+                                                                                                                                                        "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:17:45+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  5,
+                                                                                                                                                        "Vector":  "VectorC_HomeReopen",
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:17:50+05:30"
+                                                                                                                                                    }
+                                                                                                                                                ]
+                                                                                                                               },
+                                                                                                        "VectorD_RecentsReturn":  {
+                                                                                                                                      "AttemptsRan":  5,
+                                                                                                                                      "PassCount":  5,
+                                                                                                                                      "Attempts":  [
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  1,
+                                                                                                                                                           "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}   ResumedActivity: ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:17:56+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  2,
+                                                                                                                                                           "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}   ResumedActivity: ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:18:02+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  3,
+                                                                                                                                                           "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                           "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:18:07+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  4,
+                                                                                                                                                           "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                           "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:18:12+05:30"
+                                                                                                                                                       },
+                                                                                                                                                       {
+                                                                                                                                                           "Attempt":  5,
+                                                                                                                                                           "Vector":  "VectorD_RecentsReturn",
+                                                                                                                                                           "FocusWindow":  "topResumedActivity=ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}   ResumedActivity: ActivityRecord{21c0520 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity} t428}",
+                                                                                                                                                           "Blocked":  true,
+                                                                                                                                                           "Timestamp":  "2026-11-07T02:18:19+05:30"
+                                                                                                                                                       }
+                                                                                                                                                   ]
+                                                                                                                                  },
+                                                                                                        "VectorE_RapidBurst":  {
+                                                                                                                                   "AttemptsRan":  5,
+                                                                                                                                   "PassCount":  5,
+                                                                                                                                   "Attempts":  [
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  1,
+                                                                                                                                                        "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                        "BurstSession":  1,
+                                                                                                                                                        "IntentsSent":  5,
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:18:37+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  2,
+                                                                                                                                                        "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                        "BurstSession":  2,
+                                                                                                                                                        "IntentsSent":  5,
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:18:48+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  3,
+                                                                                                                                                        "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                        "BurstSession":  3,
+                                                                                                                                                        "IntentsSent":  5,
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:18:57+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  4,
+                                                                                                                                                        "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                        "BurstSession":  4,
+                                                                                                                                                        "IntentsSent":  5,
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:19:12+05:30"
+                                                                                                                                                    },
+                                                                                                                                                    {
+                                                                                                                                                        "Attempt":  5,
+                                                                                                                                                        "Vector":  "VectorE_RapidBurst",
+                                                                                                                                                        "BurstSession":  5,
+                                                                                                                                                        "IntentsSent":  5,
+                                                                                                                                                        "FocusWindow":  "mCurrentFocus=Window{1c395fe u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                                                                                                        "Blocked":  true,
+                                                                                                                                                        "Timestamp":  "2026-11-07T02:19:24+05:30"
+                                                                                                                                                    }
+                                                                                                                                                ]
+                                                                                                                               }
+                                                                                                    }
+                                                                                    },
+                                                           "com.zhiliaoapp.musically":  {
+                                                                                            "Status":  "SKIPPED_UNAVAILABLE",
+                                                                                            "Label":  "TikTok [Test Fixture - Technical Baseline]"
+                                                                                        }
+                                                       },
+                             "category_3_master_switch":  {
+                                                              "MasterOff":  {
+                                                                                "Status":  "PASS",
+                                                                                "SwitchVerified":  true,
+                                                                                "SwitchBounds":  "[843,518][986,650]",
+                                                                                "FocusWindow":  "mCurrentFocus=Window{c8ff5a2 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=null",
+                                                                                "AppAccessible":  true,
+                                                                                "Screenshot":  "screen_master_off_accessible.png"
+                                                                            },
+                                                              "MasterOn":  {
+                                                                               "Status":  "PASS",
+                                                                               "SwitchVerified":  true,
+                                                                               "SwitchBounds":  "[843,518][986,628]",
+                                                                               "FocusWindow":  "mCurrentFocus=Window{c8ff5a2 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{754f561 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                                                               "BlockingActive":  true,
+                                                                               "Screenshot":  "screen_master_on_reblocked.png"
+                                                                           },
+                                                              "OverallStatus":  "PASS"
+                                                          },
+                             "category_4_browser_routes":  {
+                                                               "youtube":  {
+                                                                               "Name":  "YouTube Shorts",
+                                                                               "TestedUrl":  "https://m.youtube.com/shorts",
+                                                                               "FocusWindow":  "mCurrentFocus=Window{8265846 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                               "BrowserActive":  true,
+                                                                               "Status":  "PASS",
+                                                                               "Screenshot":  "screen_clean_web_youtube_route_blocked.png"
+                                                                           },
+                                                               "instagram":  {
+                                                                                 "Name":  "Instagram Reels",
+                                                                                 "TestedUrl":  "https://www.instagram.com/reels/",
+                                                                                 "FocusWindow":  "mCurrentFocus=Window{8265846 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                                 "BrowserActive":  true,
+                                                                                 "Status":  "PASS",
+                                                                                 "Screenshot":  "screen_clean_web_instagram_route_blocked.png"
+                                                                             },
+                                                               "facebook":  {
+                                                                                "Name":  "Facebook Reels",
+                                                                                "TestedUrl":  "https://m.facebook.com/reel/",
+                                                                                "FocusWindow":  "mCurrentFocus=Window{8265846 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                                "BrowserActive":  true,
+                                                                                "Status":  "PASS",
+                                                                                "Screenshot":  "screen_clean_web_facebook_route_blocked.png"
+                                                                            },
+                                                               "snapchat":  {
+                                                                                "Name":  "Snapchat Spotlight",
+                                                                                "TestedUrl":  "https://web.snapchat.com/spotlight/",
+                                                                                "FocusWindow":  "mCurrentFocus=Window{8265846 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                                "BrowserActive":  true,
+                                                                                "Status":  "PASS",
+                                                                                "Screenshot":  "screen_clean_web_snapchat_route_blocked.png"
+                                                                            }
+                                                           }
+                         },
+    "manual_checks":  {
+                          "live_feed_dom_filtering":  {
+                                                          "Classification":  "MANUAL - REQUIRES USER ACCOUNT",
+                                                          "Status":  "DEVICE-VERIFIED ON TEST FIXTURES; UNVERIFIED ON LIVE AUTHENTICATED FEEDS",
+                                                          "Reason":  "Instagram, Facebook, and Snapchat live feeds require personal user account credentials and CAPTCHA solving."
+                                                      },
+                          "physical_device_verification":  {
+                                                               "Classification":  "MANUAL - PENDING PHYSICAL HARDWARE",
+                                                               "Status":  "UNRESOLVED / PENDING (Physical device unavailable in current session)",
+                                                               "Reason":  "Previous physical-device logs showed inactive accessibility service, 0-byte recordings, and permission controller overlays. Official physical apps remain UNTESTED.",
+                                                               "PendingChecks":  [
+                                                                                     "P-1",
+                                                                                     "P-2",
+                                                                                     "P-3",
+                                                                                     "P-4",
+                                                                                     "P-5",
+                                                                                     "P-6",
+                                                                                     "P-7",
+                                                                                     "P-8"
+                                                                                 ]
+                                                           }
+                      },
+    "product_acceptance_summary":  {
+                                       "priority_platform_scope":  {
+                                                                       "description":  "The 4 priority platforms under core product acceptance (YouTube [Official], Instagram [Fixture], Facebook [Fixture], Snapchat [Fixture])",
+                                                                       "platforms":  [
+                                                                                         "com.google.android.youtube",
+                                                                                         "com.instagram.android",
+                                                                                         "com.facebook.katana",
+                                                                                         "com.snapchat.android"
+                                                                                     ],
+                                                                       "category_1_core":  {
+                                                                                               "total_targets":  4,
+                                                                                               "passed_targets":  4,
+                                                                                               "status":  "PASS (4/4, 100%)"
+                                                                                           },
+                                                                       "category_2_bypass_5x5":  {
+                                                                                                     "total_attempts":  100,
+                                                                                                     "passed_attempts":  94,
+                                                                                                     "failed_attempts":  6,
+                                                                                                     "pass_rate_percentage":  94,
+                                                                                                     "status":  "FAIL (94 / 100)"
+                                                                                                 },
+                                                                       "category_3_master_switch":  "PASS",
+                                                                       "category_4_browser_routes":  "PASS (4/4, 100%)"
+                                                                   },
+                                       "technical_baseline_scope":  {
+                                                                        "description":  "Optional out-of-scope technical baseline excluded from product totals",
+                                                                        "platform":  "com.zhiliaoapp.musically (TikTok [Test Fixture])",
+                                                                        "status":  "SKIPPED_UNAVAILABLE",
+                                                                        "attempts_passed":  null,
+                                                                        "attempts_ran":  null
+                                                                    }
+                                   }
+}

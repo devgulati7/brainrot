@@ -1,0 +1,20 @@
+--------- beginning of system
+11-07 00:40:16.424   574   588 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+11-07 00:40:17.619   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{aecfebe u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t279}
+11-07 00:40:18.483   574  1813 W ActivityTaskManager: takeTaskSnapshot: taskId=285 not found or not visible
+11-07 00:40:18.534   574  1813 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+11-07 00:40:19.288   574  2531 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 2000
+11-07 00:40:20.600   574  2531 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+11-07 00:40:21.303   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{fb22f1b u0 com.antibrainrot.app/.MainActivity} t284}
+11-07 00:40:21.303   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{fb22f1b u0 com.antibrainrot.app/.MainActivity} t284}
+--------- beginning of main
+11-07 00:40:22.716  4676  4676 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:40:22.717  4676  4676 D AntiBrainrotA11y: Switching foreground monitoring from null to com.google.android.youtube
+11-07 00:40:22.719  4676  4711 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.google.android.youtube (YOUTUBE)
+11-07 00:40:22.803   574  1720 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+11-07 00:40:23.331  4676  4676 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:40:23.677   574   594 W ActivityTaskManager: Launch timeout has expired, giving up wake lock!
+11-07 00:40:24.073   574  1519 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+11-07 00:40:24.169  4676  4676 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:40:24.414  4676  4709 D AntiBrainrotA11y: Continuous monitoring: App blocking disabled
+

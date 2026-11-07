@@ -31,7 +31,9 @@
         <activity
             android:name=".ui.blocking.BlockingActivity"
             android:exported="false"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.antibrainrot.app.blocking"
+            android:excludeFromRecents="true"
             android:theme="@style/Theme.AntiBrainrot.Blocking" />
 
         <!-- Optional best-effort Accessibility Service for real-time app redirection -->

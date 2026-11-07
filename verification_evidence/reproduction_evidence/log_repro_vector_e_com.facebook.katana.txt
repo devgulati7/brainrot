@@ -1,0 +1,7 @@
+--------- beginning of system
+11-07 00:43:15.387   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000
+11-07 00:43:16.049   574  2536 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000
+11-07 00:43:17.956   574  1799 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000
+11-07 00:43:18.830   574  1799 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000
+11-07 00:43:19.320   574  1799 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 2000
+

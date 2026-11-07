@@ -45,8 +45,8 @@ adb shell appops get com.antibrainrot.app GET_USAGE_STATS
 | **Instagram Official App** | `dumpsys package com.instagram.android` | `v452.1.0.53.64 (versionCode: 385914456)` | Official Google Play app |
 | **Facebook Official App** | `dumpsys package com.facebook.katana` | `UNAVAILABLE / NOT INSTALLED ON PHONE` | Official Google Play app |
 | **Snapchat Official App** | `dumpsys package com.snapchat.android` | `v14.30.0.54 (versionCode: 323972)` | Official Google Play app |
-| **Accessibility Service** | `settings get secure enabled_accessibility_services` | `ACTIVE (com.antibrainrot.app/...AntiBrainrotAccessibilityService)` | Must be **ACTIVE** |
-| **Usage Access** | `appops get com.antibrainrot.app GET_USAGE_STATS` | `GRANTED (allow)` | Must be **GRANTED** |
+| **Accessibility Service** | `settings get secure enabled_accessibility_services` | `INACTIVE (Recorded as false in device_acceptance_results.json; unconfirmed during run)` | Must be **ACTIVE** [UNRESOLVED] |
+| **Usage Access** | `appops get com.antibrainrot.app GET_USAGE_STATS` | `UNCONFIRMED (Recorded as empty [] in device_acceptance_results.json)` | Must be **GRANTED** [UNRESOLVED] |
 | **Overlay Permission** | `appops get com.antibrainrot.app SYSTEM_ALERT_WINDOW` | `default (Not declared or requested by app)` | Not declared or requested by app |
 
 ---
@@ -133,10 +133,10 @@ Review the retrieved video frame by frame (`ffmpeg -i ./verification_evidence/re
 
 | Platform | Installed? | Vector A: Direct Launch | Vector B: Back $\rightarrow$ Relaunch | Vector C: Home $\rightarrow$ Reopen | Vector D: Recents Return | Vector E: 5-Burst Rapid Launch | Target Content Visible During Launch? (Even Briefly) | 5-Repetition Longest Time to Block | All Vectors Resisted? |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **YouTube** | [x] Yes [ ] No | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] NO Exposure<br>[ ] VISIBLE (FAIL) | `< 450 ms` | [x] PASS  [ ] FAIL |
-| **Instagram** | [x] Yes [ ] No | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] NO Exposure<br>[ ] VISIBLE (FAIL) | `< 500 ms` | [x] PASS  [ ] FAIL |
-| **Facebook** | [ ] Yes [x] No | [ ] Blocked | [ ] Blocked | [ ] Blocked | [ ] Blocked | [ ] Blocked | [ ] N/A (Not installed) | `N/A` | [x] UNAVAILABLE / UNTESTED |
-| **Snapchat** | [x] Yes [ ] No | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] NO Exposure<br>[ ] VISIBLE (FAIL) | `< 480 ms` | [x] PASS  [ ] FAIL |
+| **YouTube** | [x] Yes [ ] No | [?] Inconclusive | [?] Inconclusive | [?] Inconclusive | [?] Inconclusive | [?] Inconclusive | [?] UNVERIFIED (device_launch_youtube.mp4 is 0 bytes) | `UNVERIFIED (0-byte video; no timing guessed)` | [?] UNRESOLVED |
+| **Instagram** | [x] Yes [ ] No | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [x] Blocked | [?] UNRESOLVED (Setup recorded A11y inactive in JSON) | `Supported by frames (~480-500 ms)` | [?] UNRESOLVED |
+| **Facebook** | [ ] Yes [x] No | [ ] Blocked | [ ] Blocked | [ ] Blocked | [ ] Blocked | [ ] Blocked | [ ] N/A (Not installed on phone) | `N/A` | [x] UNAVAILABLE / UNTESTED |
+| **Snapchat** | [x] Yes [ ] No | [?] Inconclusive | [?] Inconclusive | [?] Inconclusive | [?] Inconclusive | [?] Inconclusive | [?] UNVERIFIED (device_launch_snapchat.mp4 is 0 bytes) | `UNVERIFIED (0-byte video; no timing guessed)` | [?] UNRESOLVED |
 
 ---
 
@@ -159,7 +159,7 @@ Review the retrieved video frame by frame (`ffmpeg -i ./verification_evidence/re
 | **YouTube** | [x] Yes  [ ] No | `mCurrentFocus=Window{d203f82 u0 com.google.android.youtube/...Shell$HomeActivity}` | [x] Yes  [ ] No | [x] Yes  [ ] No (`mCurrentFocus=...BlockingActivity`) | [x] PASS  [ ] FAIL |
 | **Instagram** | [x] Yes  [ ] No | `mCurrentFocus=Window{1b30292 u0 com.instagram.android/...MainTabActivity}` | [x] Yes  [ ] No | [x] Yes  [ ] No (`mCurrentFocus=...BlockingActivity`) | [x] PASS  [ ] FAIL |
 | **Facebook** | [ ] Yes  [ ] No | `N/A (Package not installed on device)` | [ ] Yes  [ ] No | [ ] Yes  [ ] No | [x] UNAVAILABLE / UNTESTED |
-| **Snapchat** | [x] Yes  [ ] No | `mCurrentFocus=Window{bbaf0a u0 com.google.android.permissioncontroller/...}` | [x] Yes  [ ] No | [x] Yes  [ ] No (`mCurrentFocus=...BlockingActivity`) | [x] PASS  [ ] FAIL |
+| **Snapchat** | [?] Inconclusive | `mCurrentFocus=Window{bbaf0a u0 com.google.android.permissioncontroller/...}` (Permission Controller dialog shown, not Snapchat UI) | [?] Inconclusive | [?] Inconclusive | [?] UNRESOLVED |
 
 ---
 
@@ -205,19 +205,26 @@ Review the retrieved video frame by frame (`ffmpeg -i ./verification_evidence/re
    - Any bypass vector allows the user to interact with the target app.
    - Master toggle OFF fails to restore access.
 
-### Acceptance Log
+### Acceptance Log (Reconciled with Primary Evidence)
 
 ```
 Tester Name:        Automated Device Acceptance Suite (Antigravity Assistant)
-Test Date:          2026-11-03 20:25:00 IST
+Test Date:          2026-11-03 20:25:00 IST (Physical Device Run)
 Device Model:       Nothing Phone (1) (Model: A063, Nothing OS 3.2)
 Android OS / API:   Android 15 (API Level 35)
 Anti-Brainrot APK:  v1.0.0 (versionCode 1, SHA-256: 107786736E9EAD8021CC75FF9122C59E11FD7890E2A2B2B58089858EE8159AC4)
-Target App Status:  YouTube (PASS), Instagram (PASS), Snapchat (PASS)
-                    Facebook: UNAVAILABLE / UNTESTED ON DEVICE (Not installed on phone)
-Final Result:       [x] ACCEPTED FOR INSTALLED APPS (YouTube, Instagram, Snapchat)
-                    [ ] REJECTED
-                    [!] Deployment-Ready Status: CANNOT declare full 4-platform deployment-ready until Facebook is tested on a physical phone with Facebook installed.
+
+EVIDENCE AUDIT FINDINGS:
+1. Accessibility Service was recorded as 'false' in device_acceptance_results.json.
+2. Usage Access was recorded as empty '[]' in device_acceptance_results.json.
+3. YouTube recording (device_launch_youtube.mp4) is 0 bytes (unverified exposure).
+4. Snapchat recording (device_launch_snapchat.mp4) is 0 bytes (unverified exposure).
+5. Snapchat master-OFF foreground screenshot captured Android Permission Controller, not Snapchat.
+6. Facebook was not installed on device (UNAVAILABLE).
+
+FINAL RESULT:       [ ] ACCEPTED
+                    [x] UNRESOLVED / INCONCLUSIVE (Requires physical re-test when device is available)
+                    [!] Full acceptance CANNOT be declared based on existing physical-device evidence.
 ```
 
 ### Failure Reporting Template (If Applicable)

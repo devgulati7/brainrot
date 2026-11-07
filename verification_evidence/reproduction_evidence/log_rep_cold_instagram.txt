@@ -1,0 +1,18 @@
+--------- beginning of system
+11-07 00:58:35.419   574  1389 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.instagram.android/.MainActivity} from uid 0
+11-07 00:58:36.427   574  2021 W ActivityTaskManager: takeTaskSnapshot: taskId=300 not found or not visible
+--------- beginning of main
+11-07 00:58:37.110  9613  9613 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:58:37.111  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+11-07 00:58:37.113  9613  9685 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.instagram.android (INSTAGRAM)
+11-07 00:58:37.617  9613  9685 D AntiBrainrotA11y: Continuous evaluation: pkg=com.instagram.android, effectiveUsage=3s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:58:37.618  9613  9685 D AntiBrainrotA11y: Continuous blocking triggered for com.instagram.android (Native app restricted)
+11-07 00:58:37.702   574  1389 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 00:58:38.433   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{6340288 u0 com.instagram.android/.MainActivity} t300}
+11-07 00:58:38.542   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{6340288 u0 com.instagram.android/.MainActivity} t300}
+11-07 00:58:38.544   574   594 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1991233)
+11-07 00:58:39.903   574   591 I ActivityTaskManager: Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +2s195ms
+11-07 00:58:40.255  9613  9613 D AntiBrainrotA11y: Recorded 3 s of continuous foreground usage for com.instagram.android (accumulated=3s)
+11-07 00:58:40.257  9613  9613 D AntiBrainrotA11y: Event from supported package: com.instagram.android -> INSTAGRAM (type=32)
+11-07 00:58:40.380  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.instagram.android
+

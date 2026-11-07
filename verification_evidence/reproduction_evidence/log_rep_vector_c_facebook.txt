@@ -1,0 +1,19 @@
+--------- beginning of system
+11-07 01:00:03.329   574   592 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+11-07 01:00:05.436   574   893 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.facebook.katana/.MainActivity} from uid 0
+--------- beginning of main
+11-07 01:00:05.991  9613  9613 D AntiBrainrotA11y: Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)
+11-07 01:00:05.991  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.facebook.katana
+11-07 01:00:05.992  9613  9688 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.facebook.katana (FACEBOOK)
+11-07 01:00:06.112  9613  9613 D AntiBrainrotA11y: Event from supported package: com.facebook.katana -> FACEBOOK (type=4194304)
+11-07 01:00:06.181  9613  9685 D AntiBrainrotA11y: Continuous evaluation: pkg=com.facebook.katana, effectiveUsage=6s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 01:00:06.181  9613  9685 D AntiBrainrotA11y: Continuous blocking triggered for com.facebook.katana (Native app restricted)
+11-07 01:00:06.327   574  2540 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 01:00:06.828  9613  9613 D AntiBrainrotA11y: Event from supported package: com.facebook.katana -> FACEBOOK (type=32)
+11-07 01:00:06.828  9613  9613 D AntiBrainrotA11y: Restarting inactive monitoring job for com.facebook.katana
+11-07 01:00:06.868  9613  9685 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.facebook.katana (FACEBOOK)
+11-07 01:00:07.321  9613  9688 D AntiBrainrotA11y: Continuous evaluation: pkg=com.facebook.katana, effectiveUsage=7s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 01:00:07.323  9613  9688 D AntiBrainrotA11y: Continuous blocking triggered for com.facebook.katana (Native app restricted)
+11-07 01:00:07.711   574  1070 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 01:00:08.083  9613  9613 D AntiBrainrotA11y: Recorded 2 s of continuous foreground usage for com.facebook.katana (accumulated=8s)
+

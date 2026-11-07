@@ -1,0 +1,19 @@
+--------- beginning of system
+11-07 00:57:35.804   574   735 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.android.youtube/.app.honeycomb.Shell$HomeActivity} from uid 0
+11-07 00:57:37.520   574   893 W ActivityTaskManager: takeTaskSnapshot: taskId=299 not found or not visible
+--------- beginning of main
+11-07 00:57:37.867  9613  9613 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:57:37.867  9613  9613 D AntiBrainrotA11y: Switching foreground monitoring from null to com.google.android.youtube
+11-07 00:57:37.873  9613  9688 D AntiBrainrotA11y: Starting continuous foreground monitoring for com.google.android.youtube (YOUTUBE)
+11-07 00:57:38.232  9613  9613 D AntiBrainrotA11y: Event from supported package: com.google.android.youtube -> YOUTUBE (type=32)
+11-07 00:57:39.167  9613  9688 D AntiBrainrotA11y: Continuous evaluation: pkg=com.google.android.youtube, effectiveUsage=20s, limit=2700s, isLimitExceeded=false, focusActive=false -> shouldBlock=true
+11-07 00:57:39.167  9613  9688 D AntiBrainrotA11y: Continuous blocking triggered for com.google.android.youtube (Native app restricted)
+11-07 00:57:39.271   574   735 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=com.antibrainrot.app/.ui.blocking.BlockingActivity (has extras)} from uid 10159
+11-07 00:57:39.836   574   594 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{7bf7f0c u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity} t299}
+11-07 00:57:39.937   574   594 W ActivityTaskManager: Activity pause timeout for ActivityRecord{7bf7f0c u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity} t299}
+11-07 00:57:39.937   574   594 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1956296)
+11-07 00:57:41.909   574   591 I ActivityTaskManager: Displayed com.antibrainrot.app/.ui.blocking.BlockingActivity: +2s621ms
+11-07 00:57:42.151  9613  9613 D AntiBrainrotA11y: Recorded 4 s of continuous foreground usage for com.google.android.youtube (accumulated=4s)
+11-07 00:57:46.815   574   893 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.antibrainrot.app/.MainActivity} from uid 0
+11-07 00:57:46.905   574  2718 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1984266)
+

@@ -3,6 +3,7 @@ package com.antibrainrot.app.ui.blocking
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -65,6 +66,7 @@ class BlockingActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        overridePendingTransition(0, 0)
         setIntent(intent)
         updateFromIntent(intent)
     }
@@ -75,9 +77,25 @@ class BlockingActivity : ComponentActivity() {
         currentPlatformId.value = PlatformId.fromId(platformIdStr) ?: PlatformId.YOUTUBE
     }
 
+    private fun returnToHome() {
+        val homeIntent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_HOME)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        startActivity(homeIntent)
+        finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        overridePendingTransition(0, 0)
         updateFromIntent(intent)
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                returnToHome()
+            }
+        })
 
         setContent {
             AntiBrainrotTheme {
@@ -99,12 +117,7 @@ class BlockingActivity : ComponentActivity() {
                             finish()
                         },
                         onClose = {
-                            val homeIntent = Intent(Intent.ACTION_MAIN).apply {
-                                addCategory(Intent.CATEGORY_HOME)
-                                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                            }
-                            startActivity(homeIntent)
-                            finish()
+                            returnToHome()
                         }
                     )
                 }

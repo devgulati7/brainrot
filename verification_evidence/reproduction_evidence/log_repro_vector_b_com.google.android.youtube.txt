@@ -1,0 +1,6 @@
+--------- beginning of system
+11-07 00:39:24.308   574  2543 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+11-07 00:39:31.493   574   588 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.android.youtube/.HomeActivity} from uid 2000
+--------- beginning of main
+11-07 00:39:34.870  4676  4676 D AntiBrainrotA11y: Accessibility service connected and running.
+

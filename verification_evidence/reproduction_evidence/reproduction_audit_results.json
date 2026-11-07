@@ -1,0 +1,205 @@
+{
+    "timestamp":  "2026-11-07T00:39:12+05:30",
+    "device":  "emulator-5554",
+    "master_switch_check":  {
+                                "switch_ui_checked":  false,
+                                "target_launched":  "com.instagram.android",
+                                "focused_window":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{6616b1d u0 com.instagram.android/com.instagram.android.MainActivity}",
+                                "target_remained_in_front":  true,
+                                "blocking_activity_resumed":  false,
+                                "verdict":  "FAIL_SWITCH_NOT_ON",
+                                "screenshot":  "screen_switch_on_eval.png",
+                                "recording":  "rec_switch_on_eval.mp4",
+                                "log_file":  "log_switch_on_eval.txt"
+                            },
+    "bypass_reproductions":  {
+                                 "com.google.android.youtube":  {
+                                                                    "label":  "YouTube (System / Official App)",
+                                                                    "is_fixture":  false,
+                                                                    "vector_b_back":  {
+                                                                                          "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_BACK -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                          "focus_initial":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                          "focus_after_back":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                          "focus_after_relaunch":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                          "target_in_foreground":  false,
+                                                                                          "blocking_resumed":  false,
+                                                                                          "outcome":  "FAIL",
+                                                                                          "screenshot":  "screen_repro_vector_b_com.google.android.youtube.png",
+                                                                                          "recording":  "rec_repro_vector_b_com.google.android.youtube.mp4",
+                                                                                          "log_file":  "log_repro_vector_b_com.google.android.youtube.txt"
+                                                                                      },
+                                                                    "vector_c_home":  {
+                                                                                          "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_HOME -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                          "focus_after_home":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                          "focus_after_reopen":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                          "target_in_foreground":  false,
+                                                                                          "blocking_resumed":  false,
+                                                                                          "outcome":  "FAIL",
+                                                                                          "screenshot":  "screen_repro_vector_c_com.google.android.youtube.png",
+                                                                                          "recording":  "rec_repro_vector_c_com.google.android.youtube.mp4",
+                                                                                          "log_file":  "log_repro_vector_c_com.google.android.youtube.txt"
+                                                                                      },
+                                                                    "vector_d_recents":  {
+                                                                                             "action_sequence":  "am start MainActivity -\u003e am start target -\u003e wait 1.5s -\u003e KEYCODE_APP_SWITCH -\u003e tap center -\u003e wait 1.2s",
+                                                                                             "focus_after_recents":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{4e21663 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                                             "target_in_foreground":  false,
+                                                                                             "blocking_resumed":  false,
+                                                                                             "outcome":  "FAIL",
+                                                                                             "screenshot":  "screen_repro_vector_d_com.google.android.youtube.png",
+                                                                                             "recording":  "rec_repro_vector_d_com.google.android.youtube.mp4",
+                                                                                             "log_file":  "log_repro_vector_d_com.google.android.youtube.txt"
+                                                                                         },
+                                                                    "vector_e_burst":  {
+                                                                                           "action_sequence":  "5 x am start intents spaced 250ms apart -\u003e wait 1.2s",
+                                                                                           "focus_after_burst":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=null",
+                                                                                           "target_in_foreground":  false,
+                                                                                           "blocking_resumed":  false,
+                                                                                           "outcome":  "FAIL",
+                                                                                           "screenshot":  "screen_repro_vector_e_com.google.android.youtube.png",
+                                                                                           "recording":  "rec_repro_vector_e_com.google.android.youtube.mp4",
+                                                                                           "log_file":  "log_repro_vector_e_com.google.android.youtube.txt"
+                                                                                       }
+                                                                },
+                                 "com.instagram.android":  {
+                                                               "label":  "Instagram [Test Fixture]",
+                                                               "is_fixture":  true,
+                                                               "vector_b_back":  {
+                                                                                     "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_BACK -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                     "focus_initial":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=null",
+                                                                                     "focus_after_back":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                     "focus_after_relaunch":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{f6a0667 u0 com.instagram.android/com.instagram.android.MainActivity}",
+                                                                                     "target_in_foreground":  true,
+                                                                                     "blocking_resumed":  false,
+                                                                                     "outcome":  "FAIL",
+                                                                                     "screenshot":  "screen_repro_vector_b_com.instagram.android.png",
+                                                                                     "recording":  "rec_repro_vector_b_com.instagram.android.mp4",
+                                                                                     "log_file":  "log_repro_vector_b_com.instagram.android.txt"
+                                                                                 },
+                                                               "vector_c_home":  {
+                                                                                     "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_HOME -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                     "focus_after_home":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                     "focus_after_reopen":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{9cacc13 u0 com.instagram.android/com.instagram.android.MainActivity}",
+                                                                                     "target_in_foreground":  true,
+                                                                                     "blocking_resumed":  false,
+                                                                                     "outcome":  "FAIL",
+                                                                                     "screenshot":  "screen_repro_vector_c_com.instagram.android.png",
+                                                                                     "recording":  "rec_repro_vector_c_com.instagram.android.mp4",
+                                                                                     "log_file":  "log_repro_vector_c_com.instagram.android.txt"
+                                                                                 },
+                                                               "vector_d_recents":  {
+                                                                                        "action_sequence":  "am start MainActivity -\u003e am start target -\u003e wait 1.5s -\u003e KEYCODE_APP_SWITCH -\u003e tap center -\u003e wait 1.2s",
+                                                                                        "focus_after_recents":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{21bd258 u0 com.instagram.android/com.instagram.android.MainActivity}",
+                                                                                        "target_in_foreground":  true,
+                                                                                        "blocking_resumed":  false,
+                                                                                        "outcome":  "FAIL",
+                                                                                        "screenshot":  "screen_repro_vector_d_com.instagram.android.png",
+                                                                                        "recording":  "rec_repro_vector_d_com.instagram.android.mp4",
+                                                                                        "log_file":  "log_repro_vector_d_com.instagram.android.txt"
+                                                                                    },
+                                                               "vector_e_burst":  {
+                                                                                      "action_sequence":  "5 x am start intents spaced 250ms apart -\u003e wait 1.2s",
+                                                                                      "focus_after_burst":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                      "target_in_foreground":  false,
+                                                                                      "blocking_resumed":  false,
+                                                                                      "outcome":  "FAIL",
+                                                                                      "screenshot":  "screen_repro_vector_e_com.instagram.android.png",
+                                                                                      "recording":  "rec_repro_vector_e_com.instagram.android.mp4",
+                                                                                      "log_file":  "log_repro_vector_e_com.instagram.android.txt"
+                                                                                  }
+                                                           },
+                                 "com.facebook.katana":  {
+                                                             "label":  "Facebook [Test Fixture]",
+                                                             "is_fixture":  true,
+                                                             "vector_b_back":  {
+                                                                                   "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_BACK -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                   "focus_initial":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                   "focus_after_back":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                   "focus_after_relaunch":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                   "target_in_foreground":  false,
+                                                                                   "blocking_resumed":  false,
+                                                                                   "outcome":  "FAIL",
+                                                                                   "screenshot":  "screen_repro_vector_b_com.facebook.katana.png",
+                                                                                   "recording":  "rec_repro_vector_b_com.facebook.katana.mp4",
+                                                                                   "log_file":  "log_repro_vector_b_com.facebook.katana.txt"
+                                                                               },
+                                                             "vector_c_home":  {
+                                                                                   "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_HOME -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                   "focus_after_home":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                   "focus_after_reopen":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                   "target_in_foreground":  false,
+                                                                                   "blocking_resumed":  false,
+                                                                                   "outcome":  "FAIL",
+                                                                                   "screenshot":  "screen_repro_vector_c_com.facebook.katana.png",
+                                                                                   "recording":  "rec_repro_vector_c_com.facebook.katana.mp4",
+                                                                                   "log_file":  "log_repro_vector_c_com.facebook.katana.txt"
+                                                                               },
+                                                             "vector_d_recents":  {
+                                                                                      "action_sequence":  "am start MainActivity -\u003e am start target -\u003e wait 1.5s -\u003e KEYCODE_APP_SWITCH -\u003e tap center -\u003e wait 1.2s",
+                                                                                      "focus_after_recents":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{4e21663 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                                      "target_in_foreground":  false,
+                                                                                      "blocking_resumed":  false,
+                                                                                      "outcome":  "FAIL",
+                                                                                      "screenshot":  "screen_repro_vector_d_com.facebook.katana.png",
+                                                                                      "recording":  "rec_repro_vector_d_com.facebook.katana.mp4",
+                                                                                      "log_file":  "log_repro_vector_d_com.facebook.katana.txt"
+                                                                                  },
+                                                             "vector_e_burst":  {
+                                                                                    "action_sequence":  "5 x am start intents spaced 250ms apart -\u003e wait 1.2s",
+                                                                                    "focus_after_burst":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                    "target_in_foreground":  false,
+                                                                                    "blocking_resumed":  false,
+                                                                                    "outcome":  "FAIL",
+                                                                                    "screenshot":  "screen_repro_vector_e_com.facebook.katana.png",
+                                                                                    "recording":  "rec_repro_vector_e_com.facebook.katana.mp4",
+                                                                                    "log_file":  "log_repro_vector_e_com.facebook.katana.txt"
+                                                                                }
+                                                         },
+                                 "com.snapchat.android":  {
+                                                              "label":  "Snapchat [Test Fixture]",
+                                                              "is_fixture":  true,
+                                                              "vector_b_back":  {
+                                                                                    "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_BACK -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                    "focus_initial":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                    "focus_after_back":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                    "focus_after_relaunch":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                    "target_in_foreground":  false,
+                                                                                    "blocking_resumed":  false,
+                                                                                    "outcome":  "FAIL",
+                                                                                    "screenshot":  "screen_repro_vector_b_com.snapchat.android.png",
+                                                                                    "recording":  "rec_repro_vector_b_com.snapchat.android.mp4",
+                                                                                    "log_file":  "log_repro_vector_b_com.snapchat.android.txt"
+                                                                                },
+                                                              "vector_c_home":  {
+                                                                                    "action_sequence":  "am start -\u003e wait 1.5s -\u003e KEYCODE_HOME -\u003e wait 600ms -\u003e am start -\u003e wait 1.2s",
+                                                                                    "focus_after_home":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                    "focus_after_reopen":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                    "target_in_foreground":  false,
+                                                                                    "blocking_resumed":  false,
+                                                                                    "outcome":  "FAIL",
+                                                                                    "screenshot":  "screen_repro_vector_c_com.snapchat.android.png",
+                                                                                    "recording":  "rec_repro_vector_c_com.snapchat.android.mp4",
+                                                                                    "log_file":  "log_repro_vector_c_com.snapchat.android.txt"
+                                                                                },
+                                                              "vector_d_recents":  {
+                                                                                       "action_sequence":  "am start MainActivity -\u003e am start target -\u003e wait 1.5s -\u003e KEYCODE_APP_SWITCH -\u003e tap center -\u003e wait 1.2s",
+                                                                                       "focus_after_recents":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{4e21663 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+                                                                                       "target_in_foreground":  false,
+                                                                                       "blocking_resumed":  false,
+                                                                                       "outcome":  "FAIL",
+                                                                                       "screenshot":  "screen_repro_vector_d_com.snapchat.android.png",
+                                                                                       "recording":  "rec_repro_vector_d_com.snapchat.android.mp4",
+                                                                                       "log_file":  "log_repro_vector_d_com.snapchat.android.txt"
+                                                                                   },
+                                                              "vector_e_burst":  {
+                                                                                     "action_sequence":  "5 x am start intents spaced 250ms apart -\u003e wait 1.2s",
+                                                                                     "focus_after_burst":  "  mCurrentFocus=Window{2981b4f u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}   mCurrentFocus=Window{199c21 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+                                                                                     "target_in_foreground":  false,
+                                                                                     "blocking_resumed":  false,
+                                                                                     "outcome":  "FAIL",
+                                                                                     "screenshot":  "screen_repro_vector_e_com.snapchat.android.png",
+                                                                                     "recording":  "rec_repro_vector_e_com.snapchat.android.mp4",
+                                                                                     "log_file":  "log_repro_vector_e_com.snapchat.android.txt"
+                                                                                 }
+                                                          }
+                             }
+}
