@@ -66,6 +66,8 @@ import com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService
 import com.antibrainrot.app.blocking.PermissionManager
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
+import com.antibrainrot.app.ui.theme.BlueBorder
+import com.antibrainrot.app.ui.theme.BlueContainer
 import com.antibrainrot.app.ui.theme.CanvasWarm
 import com.antibrainrot.app.ui.theme.EvergreenPrimary
 import com.antibrainrot.app.ui.theme.InkPrimary
@@ -73,6 +75,8 @@ import com.antibrainrot.app.ui.theme.InkSecondary
 import com.antibrainrot.app.ui.theme.InkTertiary
 import com.antibrainrot.app.ui.theme.LineDivider
 import com.antibrainrot.app.ui.theme.OchreAlert
+import com.antibrainrot.app.ui.theme.OchreTint
+import com.antibrainrot.app.ui.theme.PrimaryBlue
 import com.antibrainrot.app.ui.theme.RustMuted
 import com.antibrainrot.app.ui.theme.RustTint
 import com.antibrainrot.app.ui.theme.SageLine
@@ -197,7 +201,7 @@ fun SettingsScreen(
                                 onCheckedChange = { viewModel.toggleGlobalAppBlocking(it) },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = EvergreenPrimary,
+                                    checkedTrackColor = if (isA11yActive) PrimaryBlue else OchreAlert,
                                     uncheckedThumbColor = InkTertiary,
                                     uncheckedTrackColor = SurfaceSubtle
                                 )
@@ -216,6 +220,28 @@ fun SettingsScreen(
                             color = InkSecondary
                         )
                         Spacer(modifier = Modifier.height(6.dp))
+
+                        val isBlockingEnabled = state.preferences.isAppBlockingEnabled
+                        val badgeText = when {
+                            !isBlockingEnabled -> "Paused"
+                            isA11yActive -> "Protected"
+                            else -> "Setup needed"
+                        }
+                        val badgeTextColor = when {
+                            !isBlockingEnabled -> InkSecondary
+                            isA11yActive -> PrimaryBlue
+                            else -> OchreAlert
+                        }
+                        val badgeBgColor = when {
+                            !isBlockingEnabled -> SurfaceSubtle
+                            isA11yActive -> BlueContainer
+                            else -> OchreTint
+                        }
+                        val badgeBorderColor = when {
+                            !isBlockingEnabled -> LineDivider
+                            isA11yActive -> BlueBorder
+                            else -> LineDivider
+                        }
 
                         COVERED_PLATFORMS.forEach { platformId ->
                             val meta = PlatformMeta.forId(platformId)
@@ -254,14 +280,14 @@ fun SettingsScreen(
                                 }
                                 Surface(
                                     shape = RoundedCornerShape(6.dp),
-                                    color = SageTint,
-                                    border = androidx.compose.foundation.BorderStroke(1.dp, SageLine)
+                                    color = badgeBgColor,
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, badgeBorderColor)
                                 ) {
                                     Text(
-                                        text = "Protected",
+                                        text = badgeText,
                                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                                        color = EvergreenPrimary
+                                        color = badgeTextColor
                                     )
                                 }
                             }
@@ -289,7 +315,7 @@ fun SettingsScreen(
                                 Text(
                                     text = if (isA11yActive) "Active • Real-time detection operational" else "Action needed • Tap to open guided setup",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = if (isA11yActive) EvergreenPrimary else OchreAlert
+                                    color = if (isA11yActive) PrimaryBlue else OchreAlert
                                 )
                             }
                             Icon(
