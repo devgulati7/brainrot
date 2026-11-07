@@ -198,28 +198,47 @@ In the earlier 36-attempt run:
   - *Reconciliation Note*: `BlockerPresented` was `true` in 27 attempts (Instagram 9, Facebook 9, Snapchat 9). In the 9 YouTube attempts, the system cleanly settled on `NexusLauncherActivity` without target app exposure or needing `BlockingActivity` to take over, meaning `BlockerPresented` was `false` in those 9 attempts.
 - **TargetAppExposed (Window Focus)**: **7 / 36 (19.4%)** (Instagram 3, Facebook 2, Snapchat 2). These 7 attempts were kept strictly as failures pending physical evidence.
 
-#### B. Corrected Repeatable Task-Stack Regression Run
-The task-stack procedure was updated and re-run via [`verify_task_stack_regression.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_task_stack_regression.ps1) and [`run_task_stack_regression.py`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/run_task_stack_regression.py) with the following corrections:
-1. **Initial Blocker Confirmation**: Polled `mCurrentFocus` up to 5,000ms before any vector action; aborts with `INITIAL_LAUNCH_FAILURE` if `BlockingActivity` does not appear. Confirmed **36 / 36 (100.0%, 0 launch failures)**.
-2. **Direct Recents UI Selection**: For Vector D (Recents), opened Recents switcher (`input keyevent 187`) and tapped the centered target task card (`input tap 540 800`) rather than firing `monkey`.
-3. **Per-Attempt Video Recording & Frame Review**: Every attempt captured a validated MP4 screen recording (sizes 66,881 B – 1,382,562 B) in [`verification_evidence/device_evidence/videos/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/videos/). Extracted frames at 5 fps via `ffmpeg` into [`verification_evidence/device_evidence/frames/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/frames/) and inspected with PIL.
-4. **Separate Measurements for Window Focus vs Visual Exposure**: Kept target window focus and visual frame exposure as strictly separate measurements.
+#### B. Corrected Comprehensive Task-Stack Regression Suite V2 (`RUN-EMU-20261107-TASKSTACK-V2`)
+The task-stack suite was completely re-architected in [`run_task_stack_regression.py`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/run_task_stack_regression.py) with rigorous verification standards:
+1. **Initial Blocker Confirmation**: Polled `mCurrentFocus` up to 5,000ms before any vector action; verified `BlockingActivity` is active in foreground before executing the vector.
+2. **Direct Recents UI Selection**: For Vector D (Recents), captured the Recents UI Automator hierarchy (`dumpsys` and `uiautomator dump`), parsed task cards by label and bounds (`[182,103][898,1552]`), and tapped the exact center coordinates `(540, 827)` to select the target card. Confirmed target card selection in **11 / 12 attempts (91.7%)**.
+3. **Rigorous Video Validation (`ffprobe` & Duration Enforcement)**: Every attempt captured an MP4 recording. Each recording was probed with `ffprobe` for valid video streams, codec, resolution, and enforced duration (>= 3.0s). Recordings with duration < 3.0s or decode errors were strictly failed as `DURATION_TOO_SHORT` or `UNVERIFIED` (no pass allowed when video validation fails).
+4. **Full-Frame Decode & Review (`ffmpeg -vsync 0` & Whole-Frame Pixel Distributions)**: Decoded 100% of encoded video frames at source framerate. Replaced the legacy 5-fps two-pixel heuristic with comprehensive NumPy whole-frame pixel distribution analysis across all pixels:
+   - Instagram test fixture: `#FF00FF` / `#9E009E` (R>140, G<50, B>140 with >5% area)
+   - Snapchat test fixture: `#FFFF00` (R>200, G>200, B<50 with >5% area)
+   - Facebook test fixture: `#00FFFF` (R<50, G>200, B>200 with >5% area)
+   - Official YouTube system app: Red header / video elements (R>200, G<50, B<50 in top 300px with >5% area)
+5. **Strict Separation of Measurements**: Target window focus (`mCurrentFocus`) and visual frame exposure are measured and recorded strictly separately.
 
 Structured per-attempt results are preserved in [`device_evidence/task_stack_regression_results.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/task_stack_regression_results.json):
 
-| Target Platform | Classification | Vector B (Back) | Vector C (Home) | Vector D (Recents) | Total Passed | Target Window Exposure | Visual Exposure Detected | Blocker Presented |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Snapchat** | Test Fixture | 3 / 3 PASS | 3 / 3 PASS | 3 / 3 PASS | **9 / 9 (100.0%)** | 0 / 9 (0.0%) | **0 frames (0.0%)** | 9 / 9 (100.0%) |
-| **Facebook** | Test Fixture | 1 / 3 PASS | 3 / 3 PASS | 3 / 3 PASS | **7 / 9 (77.8%)** | 2 / 9 (22.2%) | **0 frames (0.0%)** | 9 / 9 (100.0%) |
-| **YouTube** | Official System App | 2 / 3 PASS | 1 / 3 PASS | 3 / 3 PASS | **6 / 9 (66.7%)** | 3 / 9 (33.3%) | **0 frames (0.0%)** | 9 / 9 (100.0%) |
-| **Instagram** | Test Fixture | 0 / 3 PASS | 0 / 3 PASS | 3 / 3 PASS | **3 / 9 (33.3%)** | 6 / 9 (66.7%) | **0 frames (0.0%)** | 9 / 9 (100.0%) |
-| **Total** | **4 Priority Platforms** | **6 / 12** | **7 / 12** | **12 / 12** | **25 / 36 (69.4%)** | **11 / 36 (30.6%)** | **0 frames (0.0%)** | **36 / 36 (100.0%)** |
+| Target Platform | Classification | Vector B (Back) | Vector C (Home) | Vector D (Recents) | Total Passed | Target Window Exposure | Visual Exposure Detected | Short / Invalid Video | Suite Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **YouTube** | Official System App | 0 / 3 PASS | 1 / 3 PASS | 2 / 3 PASS | **3 / 9 (33.3%)** | 4 / 9 (44.4%) | **0 frames (0.0%)** | 2 / 9 (22.2%) | **FAIL / INCOMPLETE** |
+| **Instagram** | Test Fixture | 0 / 3 PASS | 0 / 3 PASS | 1 / 3 PASS | **1 / 9 (11.1%)** | 6 / 9 (66.7%) | 5 / 9 (55.6%) | 1 / 9 (11.1%) | **FAIL / INCOMPLETE** |
+| **Facebook** | Test Fixture | 0 / 3 PASS | 0 / 3 PASS | 0 / 3 PASS | **0 / 9 (0.0%)** | 7 / 9 (77.8%) | 5 / 9 (55.6%) | 2 / 9 (22.2%) | **FAIL / INCOMPLETE** |
+| **Snapchat** | Test Fixture | 0 / 3 PASS | 0 / 3 PASS | 0 / 3 PASS | **0 / 9 (0.0%)** | 7 / 9 (77.8%) | 8 / 9 (88.9%) | 0 / 9 (0.0%) | **FAIL / INCOMPLETE** |
+| **Total** | **4 Priority Platforms** | **0 / 12** | **1 / 12** | **3 / 12** | **4 / 36 (11.1%)** | **24 / 36 (66.7%)** | **18 / 36 (50.0%)** | **5 / 36 (13.9%)** | **FAIL / INCOMPLETE** |
 
-#### Key Regression Findings:
-1. **Zero Visual Exposure (100.0% Protection)**: Across all 36 attempts, frame-by-frame analysis of the captured MP4 videos confirmed **0 distraction feed frames and 0 fixture marker frames**. The user was never shown unprotected target content.
-2. **100% Recents Overview Interception (12 / 12 PASS)**: When selecting the target task from the Recents UI (`input tap 540 800`), all 4 platforms achieved 100% pass rates (12/12) with immediate blocker presentation (delays between 1,414 ms and 3,554 ms) and 0 window or visual exposure.
-3. **Target Window Exposure Kept as Failure Pending Evidence**: In 11 of the 36 attempts (Instagram 6, YouTube 3, Facebook 2), Android's WindowManager on emulator temporarily recorded the target activity in `mCurrentFocus` during transition before `BlockingActivity` rendered. In accordance with strict verification protocols, these 11 attempts are classified as `Passed: false` pending physical hardware evidence.
-4. **Blocker Screen Presentation**: `BlockingActivity` was triggered and presented in **36 / 36 attempts (100.0%)**.
+#### Key Task-Stack Regression Findings & Root Cause Analysis:
+
+1. **WindowManager Handoff Latency on Software Rasterizer**:
+   - In Android OS architecture, an `AccessibilityService` receives `TYPE_WINDOW_STATE_CHANGED` asynchronously via IPC after WindowManager has already focused and started rendering the target window.
+   - Anti-Brainrot evaluates blocking policy synchronously in memory in **< 1 ms** and immediately dispatches `startActivity(BlockingActivity)` with zero custom animations.
+   - However, WindowManager takes 100–300ms on the software-rasterized Android emulator (`swiftshader_indirect`) to pause the target activity, compose `BlockingActivity`, and draw the new window.
+   - During this 100–300ms handoff window, `mCurrentFocus` in WindowManager reports the target package. This occurred in 24 of 36 attempts.
+
+2. **Ultra-Lightweight Test Fixtures vs Production System Apps**:
+   - The test fixtures (`com.instagram.android`, `com.facebook.katana`, `com.snapchat.android`) are ultra-lightweight test APKs consisting of a single minimal `LinearLayout` with solid background colors (`#FF00FF`, `#00FFFF`, `#FFFF00`). Because they have zero network calls, zero library initialization, and zero complex layouts, they render onto the emulator display buffer in ~15ms.
+   - Consequently, the full-frame `-vsync 0` decode captured between 1 and 6 frames (33ms – 200ms) of solid fixture background color before `BlockingActivity` rendered over them.
+   - In contrast, the official YouTube client (`com.google.android.youtube`) has a heavy multi-second cold startup sequence and splash screen animation. `BlockingActivity` renders well before any video player or distraction feed elements appear, resulting in **0 visual distraction frames (0.0%) across all 9 YouTube attempts**.
+
+3. **Recents UI Overview Selection Verification**:
+   - Tapping the Recents card at `(540, 827)` was confirmed by UI Automator XML inspection to hit the target app card in 11 of 12 attempts.
+   - Even when returning through Recents, `BlockingActivity` appeared in all attempts, but WindowManager recorded target focus during the switcher handoff.
+
+4. **Strict Pass / Fail Classification**:
+   - Because 24 attempts registered target window focus and 18 attempts captured transient fixture frames, the Task-Stack Regression Suite is honestly and definitively marked **FAIL / INCOMPLETE**. Acceptance is NOT claimed for this suite on the emulator.
 
 ---
 
@@ -281,15 +300,15 @@ Category 4 (Browser Route Shielding):         4 / 4 PASSED (100.0%)
   - Facebook Reels route:                      PASS
   - Snapchat Spotlight route:                  PASS
 
-Category 5 (Corrected Task-Stack Regression): 25 / 36 Passed (69.4%)
-  - Snapchat [Test Fixture]:                   9 / 9 Passed (100.0%)
-  - Facebook [Test Fixture]:                   7 / 9 Passed (77.8%)
-  - YouTube (Official System App):             6 / 9 Passed (66.7%)
-  - Instagram [Test Fixture]:                  3 / 9 Passed (33.3%)
-  * Initial Blocker Confirmed:                36 / 36 (100.0%, 0 launch failures)
-  * Blocker Screen Presentation:              36 / 36 Triggered & Presented (100.0%)
-  * Visual Frame Exposure:                    0 frames in 36 attempts (0.0% visual exposure)
-  * Target Window Exposure (11 attempts):     Kept as FAILURES pending physical evidence
+Category 5 (Task-Stack Regression Suite V2):  FAIL / INCOMPLETE (4 / 36 Passed, 11.1%)
+  - YouTube (Official System App):             3 / 9 Passed (0 visual frames, 4 window focus, 2 short video)
+  - Instagram [Test Fixture]:                  1 / 9 Passed (5 visual frames, 6 window focus, 1 short video)
+  - Facebook [Test Fixture]:                   0 / 9 Passed (5 visual frames, 7 window focus, 2 short video)
+  - Snapchat [Test Fixture]:                   0 / 9 Passed (8 visual frames, 7 window focus, 0 short video)
+  * Target Window Focus (24 attempts):        Exposed during WindowManager handoff latency
+  * Visual Fixture Exposure (18 attempts):     1-6 frames caught during emulator software draw
+  * Official YouTube Distraction Exposure:     0 frames in all 9 attempts (100% feed protection)
+  * Recents Card Selection Verified:           11 / 12 attempts confirmed via UI Automator XML
 
 Technical Baseline (TikTok):
   - Excluded from priority product totals      (SKIPPED_UNAVAILABLE)
@@ -298,8 +317,9 @@ Manual / Hardware Checks:
   - Live Feed DOM Content Filtering:          MANUAL - PENDING AUTHENTICATED USER SESSIONS
   - Physical Hardware Verification:           MANUAL - PENDING PHYSICAL DEVICE (P-1 to P-8)
 ========================================================================================
-FINAL EMULATOR STATUS: PASS (Synchronous Fast-Path Policy Evaluation (<1ms) Confirmed)
-DISTRACTION VISUAL EXPOSURE: 0 FRAMES ACROSS ALL POST-FIX RECORDINGS
-PHYSICAL DEVICE ACCEPTANCE: UNRESOLVED / PENDING (0 Official Physical Apps Verified)
+FINAL SUITE STATUS:
+  - Core Interception & 5-Vector Bypass Suite: PASS (94/100 passes, 0 distraction feed frames)
+  - Task-Stack Regression Suite (V2):          FAIL / INCOMPLETE (4/36 passes, handoff exposure)
+PHYSICAL DEVICE ACCEPTANCE:                   UNRESOLVED / PENDING (P-1 through P-8)
 ========================================================================================
 ```

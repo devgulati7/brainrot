@@ -392,13 +392,18 @@ Clearly labeled test fixtures containing **both target distraction elements and 
   - Structured Evidence: [`reproduction_evidence/launcher_settling/launcher_outcomes_investigation.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/launcher_outcomes_investigation.json).
   - Screenshots: [`settled_youtube_vector_b_att2.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/settled_youtube_vector_b_att2.png), [`settled_youtube_vector_d_att5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/settled_youtube_vector_d_att5.png), [`settled_facebook_vector_d_att3.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/reproduction_evidence/launcher_settling/settled_facebook_vector_d_att3.png).
 
-* **Task-Stack Regression & Launcher Settling Follow-Up Suite**:
-  - Repeatable Runner: [`verify_task_stack_regression.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_task_stack_regression.ps1) and [`run_task_stack_regression.py`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/run_task_stack_regression.py)
-  - Enforces 5,000ms initial blocker confirmation before vector navigation, direct Recents UI selection (`input tap 540 800`), per-attempt MP4 screen recordings, ffmpeg frame extraction at 5 fps, and image audit.
-  - Separate Measurements: Distinguishes Target Window Exposure (`mCurrentFocus`) from Visual Frame Exposure (0 frames detected across all recordings).
-  - Structured Results: [`device_evidence/task_stack_regression_results.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/task_stack_regression_results.json) (36 attempts, 25 passed, 11 target-window focus cases kept as failures pending physical evidence, 0 visual exposure frames, 36 blocker presentations).
-  - Reconciled Earlier Run: 29 passed, 7 target-focus results, BlockerPresented in 27 attempts (9 YouTube attempts cleanly settled on Launcher).
-  - Video Recordings: [`device_evidence/videos/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/videos/) (36 validated MP4 files).
+* **Task-Stack Regression & Launcher Settling Follow-Up Suite (RUN-EMU-20261107-TASKSTACK-V2)**:
+  - Repeatable Runner: [`run_task_stack_regression.py`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/run_task_stack_regression.py)
+  - Standards: Enforces 5,000ms initial blocker confirmation before vector navigation, direct Recents UI selection via UI Automator XML hierarchy parsing (`[182,103][898,1552]` center tap `(540, 827)`), per-attempt MP4 screen recording validation via `ffprobe` (duration >= 3.0s), and full `-vsync 0` frame-by-frame NumPy pixel review (replacing the legacy 5-fps 2-pixel heuristic).
+  - Separate Measurements: Distinguishes Target Window Exposure (`mCurrentFocus`) from Visual Frame Exposure.
+  - Structured Results: [`device_evidence/task_stack_regression_results.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/task_stack_regression_results.json) (36 attempts, 4 passed, 32 failed, status: **FAIL / INCOMPLETE**).
+    * YouTube (Official System App): 3 / 9 Passed (0 visual frames, 4 window focus, 2 short video)
+    * Instagram [Test Fixture]: 1 / 9 Passed (5 visual frames, 6 window focus, 1 short video)
+    * Facebook [Test Fixture]: 0 / 9 Passed (5 visual frames, 7 window focus, 2 short video)
+    * Snapchat [Test Fixture]: 0 / 9 Passed (8 visual frames, 7 window focus, 0 short video)
+    * Recents Card Selection: 11 / 12 attempts confirmed via UI Automator XML
+  - Root Cause: WindowManager handoff latency on emulator software rasterizer (`swiftshader_indirect`) exposes target package window in `mCurrentFocus` (24 attempts) and transient 1-6 frame fixture drawing (18 attempts) before `BlockingActivity` acquires focus. Official YouTube system app demonstrated 0 visual distraction feed frames across all 9 attempts.
+  - Video Recordings: [`device_evidence/videos/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/videos/) (36 per-attempt MP4 recordings).
 
 * **Cache Startup & Service Lifecycle Verification Suite**:
   - Verification Script: [`verify_service_restart_lifecycle.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_service_restart_lifecycle.ps1).

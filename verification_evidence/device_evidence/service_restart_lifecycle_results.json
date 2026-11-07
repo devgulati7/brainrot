@@ -1,26 +1,26 @@
 ﻿{
     "ScenarioA_MasterSwitchOff":  {
                                       "Description":  "Saved Master Switch OFF honored immediately on service restart",
-                                      "PreloadLog":  "11-07 14:20:32.072 28781 28781 D AntiBrainrotA11y: Pre-load completed in 124ms: isAppBlockingEnabled=false, platformConfigs={YOUTUBE=true, INSTAGRAM=true, FACEBOOK=true, TIKTOK=true, SNAPCHAT=true}",
-                                      "PreloadDurationMs":  124,
-                                      "FocusAfterLaunch":  "mCurrentFocus=Window{e3cf615 u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}",
+                                      "PreloadLog":  "11-07 19:41:28.815  8716  8716 D AntiBrainrotA11y: Pre-load completed in 88ms: isAppBlockingEnabled=false, platformConfigs={YOUTUBE=true, INSTAGRAM=true, FACEBOOK=true, TIKTOK=true, SNAPCHAT=true}",
+                                      "PreloadDurationMs":  88,
+                                      "FocusAfterLaunch":  "mCurrentFocus=Window{cd220bc u0 com.google.android.youtube/com.google.android.apps.youtube.app.application.upgrade.NewVersionAvailableActivity}",
                                       "BlockingPrevented":  true,
                                       "Passed":  true
                                   },
     "ScenarioB_PlatformDisabled":  {
                                        "Description":  "Individual platform disabled honored immediately on service restart",
-                                       "PreloadLog":  "11-07 14:20:48.840 28934 28934 D AntiBrainrotA11y: Pre-load completed in 95ms: isAppBlockingEnabled=true, platformConfigs={YOUTUBE=true, INSTAGRAM=false, FACEBOOK=true, TIKTOK=true, SNAPCHAT=true}",
-                                       "PreloadDurationMs":  95,
-                                       "InstagramFocus":  "mCurrentFocus=Window{d759380 u0 com.instagram.android/com.instagram.android.MainActivity}",
-                                       "FacebookFocus":  "mCurrentFocus=Window{562ce99 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
+                                       "PreloadLog":  "11-07 19:41:45.397  8868  8868 D AntiBrainrotA11y: Pre-load completed in 90ms: isAppBlockingEnabled=true, platformConfigs={YOUTUBE=true, INSTAGRAM=false, FACEBOOK=true, TIKTOK=true, SNAPCHAT=true}",
+                                       "PreloadDurationMs":  90,
+                                       "InstagramFocus":  "mCurrentFocus=Window{27c92ab u0 com.instagram.android/com.instagram.android.MainActivity}",
+                                       "FacebookFocus":  "mCurrentFocus=Window{2bbdfc3 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}",
                                        "InstagramAllowed":  true,
                                        "FacebookBlocked":  true,
                                        "Passed":  true
                                    },
     "ScenarioC_LatencyAudit":  {
                                    "Description":  "Audit of synchronous preload duration vs service binding",
-                                   "PreloadDurationMsA":  124,
-                                   "PreloadDurationMsB":  95,
+                                   "PreloadDurationMsA":  88,
+                                   "PreloadDurationMsB":  90,
                                    "PreloadSafeUnderTimeout":  true,
                                    "ServiceBindingNormal":  true
                                }

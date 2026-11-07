@@ -175,6 +175,7 @@ $results["ScenarioB_PlatformDisabled"] = [ordered]@{
 
 # Restore Instagram to enabled in SQLite
 "UPDATE platform_configs SET enabled = 1 WHERE platformId = 'instagram';" | & $adb -s $DeviceSerial shell "sqlite3 /data/data/com.antibrainrot.app/databases/anti_brainrot_db"
+Restart-ServiceClean
 
 # --------------------------------------------------------------------------
 # Scenario C: Preload Timing & Service Binding Latency Audit
