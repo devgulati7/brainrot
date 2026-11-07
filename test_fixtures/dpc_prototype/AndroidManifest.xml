@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- TEST-ONLY DPC PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.antibrainrot.dpcprototype">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
-    <application android:label="DPC Prototype">
+    <application android:label="DPC Prototype (Test Only)">
         <receiver
             android:name=".DpcReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
@@ -16,8 +17,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- Protected test-only command interface:
+             Requires android.permission.DUMP so third-party apps cannot invoke privileged DPC operations.
+             Only ADB shell (UID 2000) or system possesses android.permission.DUMP. -->
         <activity
             android:name=".DpcCommandActivity"
+            android:permission="android.permission.DUMP"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

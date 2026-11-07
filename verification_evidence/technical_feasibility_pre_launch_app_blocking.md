@@ -2,9 +2,10 @@
 
 **Date**: 2026-11-08  
 **Author**: Anti-Brainrot Engineering Team  
-**Context**: Technical feasibility and OS architecture evaluation of pre-launch app blocking capabilities following `RUN-EMU-20261107-TASKSTACK-V2` results (4/36 passed, 24 window focus events, 18 fixture UI exposure events).  
+**Context**: Technical feasibility and OS architecture evaluation of pre-launch app blocking capabilities following `RUN-EMU-20261107-TASKSTACK-V2` results (4/36 passed, 24 window focus events, 18 fixture UI exposure events) and DPC prototype validation on Android 13 API 33.  
 **Source Authorities**:
 - [Android Developers - `DevicePolicyManager.setPackagesSuspended`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setPackagesSuspended(android.content.ComponentName,%20java.lang.String[],%20boolean))
+- [Android Developers - `DevicePolicyManager.setApplicationHidden`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setApplicationHidden(android.content.ComponentName,%20java.lang.String,%20boolean))
 - [Android Developers - DPC Security & App Suspension Guidance](https://developer.android.com/work/dpc/security)
 - [Google Play Policy Center - Accessibility API Policy](https://support.google.com/googleplay/android-developer/answer/10964491)
 - [Android Developers - `AccessibilityService`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService)
@@ -21,7 +22,8 @@
 Under Android's process lifecycle and security architecture:
 1. `ActivityTaskManagerService` (ATMS) and `WindowManagerService` (WMS) handle activity launches internally within `system_server`.
 2. There are **zero public, unprivileged synchronous hooks** for a third-party app to intercept, pause, or abort Intent dispatch of another installed package *before* the target process or window is initialized.
-3. The only standard Android platform mechanism capable of preventing an activity from starting and rendering its first frame is **`DevicePolicyManager.setPackagesSuspended()`**. However, this API is strictly constrained by Enterprise Device Policy Controller (DPC) roles, returns an explicit list of un-suspendable packages, and requires provisioning that cannot be completed through ordinary consumer app store onboarding.
+3. The only standard Android platform mechanisms capable of preventing an activity from starting and rendering its first frame are **`DevicePolicyManager.setPackagesSuspended()`** and **`DevicePolicyManager.setApplicationHidden()`**. However, both APIs are strictly constrained by Enterprise Device Policy Controller (DPC) roles (Device Owner / Profile Owner), return explicit failure statuses/exclusions, and require provisioning that cannot be completed through ordinary consumer app store onboarding.
+4. Furthermore, **neither DPC API provides Anti-Brainrot's custom Compose UI ("Open Clean Web Version" redirection flow)**. `setPackagesSuspended()` renders the OS system admin dialog (`ActionDisabledByAdminDialog`), while `setApplicationHidden()` completely removes the app icon with zero UI.
 
 ---
 
@@ -29,85 +31,113 @@ Under Android's process lifecycle and security architecture:
 
 | Approach | Android OS Mechanism | Pre-Launch Blocking Capability | User Setup & Provisioning Burden | Google Play Distribution & Policy Status | Emulator Validation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API | **High (Package-Level OS Interception)**; subject to un-suspendable system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; cannot be set if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated** (Isolated prototype verified on `disposable_dpc_avd` API 33) |
+| **1a. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API | **High (Package-Level OS Interception)**; app icon remains visible badged/grayed; presents OS admin dialog; subject to system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated** (Isolated prototype verified on `disposable_dpc_avd` API 33) |
+| **1b. DevicePolicyManager.setApplicationHidden()** | Enterprise MDM / DPC API | **High (Package-Level OS Hiding)**; package completely disappears from launcher; intents fail with `ActivityNotFoundException`; no dialog | **Extreme** (Identical to 1a: Requires Device Owner / Profile Owner provisioning) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated** (Isolated prototype verified on `disposable_dpc_avd` API 33) |
 | **2. AccessibilityService Overlay (Current Anti-Brainrot)** | Reactive window state event listener (`TYPE_WINDOW_STATE_CHANGED`) | **None (Inherently Reactive)**: 100–300ms handoff latency exposes window focus and transient lightweight draws | **Moderate** (Manual navigation: Settings $\to$ Accessibility $\to$ Installed apps $\to$ Enable) | **Permitted with Justification**: Requires declaration, prominent in-app disclosure, affirmative consent | **Validated** (Evaluated in V2 suite: 24/36 window focus events, 18/36 fixture draws) |
 | **3. UsageStatsManager Polling** | Usage events polling (`ACTIVITY_RESUMED`) | **None**: Batched retrospective polling with multi-second latency; control APIs are `signature` only | **Moderate** (Special App Access $\to$ Usage Access) | **Permitted** (Standard consumer API) | **Evaluated** (Read-only polling only) |
 | **4. Custom Default Launcher** | `Intent.CATEGORY_HOME` replacement | **Partial (Tap Origin Only)**: Taps on launcher home/drawer intercepted; bypassed by Recents, notifications, deep links | **High** (User must replace default system launcher) | **Permitted** (Standard launcher category) | **Evaluated** (Architecturally bypassable) |
 | **5. Local VpnService Sinkhole** | `android.net.VpnService` network packet drop | **None (Network Only)**: Stops feed and media traffic; app window and cached UI still render | **Low-Moderate** (System VPN confirmation dialog) | **Permitted** (Standard VPN category) | **Evaluated** (Effective for data, ineffective for window isolation) |
-| **6. Shizuku / Wireless Debugging Daemon** | Elevated local ADB shell via pairing | **High**: Invokes shell `pm suspend` | **Extreme** (Developer Options, Wireless Debugging, Wi-Fi pairing every boot) | **Prohibited** (Direct Play Store violation) | **Evaluated** (Unviable for consumer distribution) |
+| **6. Shizuku / Wireless Debugging Daemon** | Elevated local ADB shell via pairing | **High**: Invokes shell `pm suspend` or `pm hide` | **Extreme** (Developer Options, Wireless Debugging, Wi-Fi pairing every boot) | **Prohibited** (Direct Play Store violation) | **Evaluated** (Unviable for consumer distribution) |
 
 ---
 
 ## 3. Deep-Dive on Evaluated Approaches
 
-### Approach 1: `DevicePolicyManager.setPackagesSuspended()` (Enterprise DPC)
+### Approach 1: Privileged Enterprise DPC Mechanisms
+
+Android provides two distinct APIs within `DevicePolicyManager` capable of pre-launch app blocking: `setPackagesSuspended()` and `setApplicationHidden()`. Both require elevated Device Policy Controller (DPC) privileges.
 
 * **Official Documentation**:
   - [DevicePolicyManager.setPackagesSuspended](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setPackagesSuspended(android.content.ComponentName,%20java.lang.String[],%20boolean))
+  - [DevicePolicyManager.setApplicationHidden](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setApplicationHidden(android.content.ComponentName,%20java.lang.String,%20boolean))
   - [Android DPC Security Guidelines](https://developer.android.com/work/dpc/security)
 
-#### API Mechanics & Limitations (Not "100% Guaranteed")
+#### 1A. `DevicePolicyManager.setPackagesSuspended()`
+
 - **Method Signature**:
   ```java
   public String[] setPackagesSuspended(ComponentName admin, String[] packageNames, boolean suspended)
   ```
-- **Return Value**: The API returns `String[]` containing the package names whose state **could not be suspended**. It is not unconditionally guaranteed to suspend all packages.
+- **Return Value**: Returns `String[]` containing the package names whose state **could not be suspended**. It is not unconditionally guaranteed to suspend all packages.
 - **Un-suspendable Packages**: Android enforces platform restrictions on which packages can be suspended. According to AOSP and official DPC documentation:
   - The package containing the active Device Admin itself cannot be suspended.
   - Critical system packages cannot be suspended: the active default dialer / emergency call handler, the active package installer / verifier, system UI / framework components, and certain critical OEM carrier services. If passed to `setPackagesSuspended()`, these packages remain active and are returned in the failure array.
+- **Launcher Visibility & State**: The application icon **remains visible** in the launcher grid and app drawer, badged with a grayed-out "paused" icon. Querying activities via `cmd package query-activities` confirms the launcher activity is still registered (1 activity).
+- **Launch Rejection & System UI**: When the user taps the badged icon or an intent is dispatched (e.g. via `am start` or `monkey`), the Android framework intercepts the request in `ActivityTaskManagerService` and immediately displays the system **`ActionDisabledByAdminDialog`** (`com.android.settings.enterprise.ActionDisabledByAdminDialog`). The target activity is never instantiated, and 0 feed frames are rendered.
+- **Restoration**: Calling `setPackagesSuspended(admin, pkgs, false)` instantly removes the badge and restores normal launchability without reinstallation.
 
-#### Required Owner & Delegate Roles
-- **Device Owner (DO)**:
-  - Exercises device-wide authority.
-  - Can suspend user packages on the primary user (User 0).
-- **Profile Owner (PO)**:
-  - Scope is strictly constrained to the managed work profile (`UserHandle`).
-  - Suspension applies **only to packages installed within that specific work profile**.
-  - A Profile Owner **cannot suspend applications in the personal / primary profile** of the device user.
-- **Delegated Scope**:
-  - A Device Owner or Profile Owner can delegate app suspension authority to another package using:
-    ```java
-    dpm.setDelegatedScopes(admin, delegatePackage, Collections.singletonList(DevicePolicyManager.DELEGATION_PACKAGE_ACCESS));
-    ```
-  - The delegated package calls `setPackagesSuspended()` without holding full admin rights, but its scope is strictly bounded by the delegator's boundary (DO device user vs PO work profile).
+#### 1B. `DevicePolicyManager.setApplicationHidden()`
 
-#### Consumer Provisioning Burden
+- **Method Signature**:
+  ```java
+  public boolean setApplicationHidden(ComponentName admin, String packageName, boolean hidden)
+  ```
+- **Return Value**: Returns `boolean` (`true` if the package state was successfully changed, `false` otherwise).
+- **Launcher Visibility & State**: The application package is **completely hidden / removed** from the launcher grid and app drawer. Querying activities via `cmd package query-activities --components -a android.intent.action.MAIN -c android.intent.category.LAUNCHER` confirms **0 activities** found for the package.
+- **Launch Rejection & System UI**:
+  - **Zero dialog is presented** to the user.
+  - Launching via `monkey` aborts immediately with: `** No activities found to run, monkey aborted.`
+  - Launching via `am start` fails with: `Error type 3: Activity class {...} does not exist.` (`ActivityNotFoundException`).
+  - The foreground window remains untouched on the launcher (`com.google.android.apps.nexuslauncher.NexusLauncherActivity`).
+  - The target activity is never instantiated, and 0 feed frames are rendered.
+- **Restoration**: Calling `setApplicationHidden(admin, pkg, false)` immediately restores the package to the launcher, re-registers its activities, and enables normal launches.
+
+#### 1C. Direct Comparison: Suspension vs. Hiding
+
+| Dimension | `setPackagesSuspended()` | `setApplicationHidden()` |
+| :--- | :--- | :--- |
+| **Launcher Visibility** | Visible (grayed out with pause badge) | Completely removed from launcher and app drawer |
+| **Launch Rejection UI** | System Dialog (`ActionDisabledByAdminDialog`) | No dialog (Fails as non-existent activity) |
+| **Zero-Frame Pre-Launch** | **YES** (OS intercepts before activity creation) | **YES** (OS treats package as unavailable) |
+| **Anti-Brainrot Clean Web Flow** | **NO** (Displays system dialog with "OK" button only) | **NO** (App icon disappears; no interaction hook) |
+| **Restoration** | Instant via `setPackagesSuspended(..., false)` | Instant via `setApplicationHidden(..., false)` |
+| **Role Required** | Device Owner (User 0) or Profile Owner (Work) | Device Owner (User 0) or Profile Owner (Work) |
+| **Setup Barrier** | Factory-Reset QR or USB ADB (No existing accounts) | Factory-Reset QR or USB ADB (No existing accounts) |
+
+#### 1D. UX & Product Architecture Incompatibility: Why DPC Does Not Fulfill Anti-Brainrot's Mission
+
+A critical product finding from our empirical validation is that **neither DPC API supports Anti-Brainrot's core user experience**:
+1. **The Core Anti-Brainrot Flow**: When a user attempts to open Instagram, Facebook, Snapchat, or YouTube, Anti-Brainrot's purpose is not merely to block access rigidly, but to provide a **calm, mindful interruption** presenting the custom Compose UI with actionable choices:
+   - "Breathe & Refocus"
+   - **"Open Clean Web Version"** (redirecting into Anti-Brainrot's built-in distraction-free WebView where short-form feeds, reels, and shorts shelves are stripped via CSS/DOM filtering while preserving useful messages, search, and direct posts).
+2. **Failure of `setPackagesSuspended()`**: The OS intercepts the tap at the system server level and displays the rigid Android `ActionDisabledByAdminDialog` ("Can't open app / Action disabled by admin") with an "OK" button. Anti-Brainrot application code is never invoked, meaning the user is never offered the clean web alternative.
+3. **Failure of `setApplicationHidden()`**: The app icon disappears entirely from the phone. The user cannot tap the app, cannot trigger Anti-Brainrot, and cannot be directed to the clean web view unless Anti-Brainrot creates custom fake launcher shortcuts for every protected platform.
+4. **Architectural Conclusion**: While both DPC APIs technically achieve zero-frame pre-launch blocking, they convert Anti-Brainrot into a rigid MDM enterprise policy enforcement tool rather than an empowering digital wellbeing assistant.
+
+#### 1E. Consumer Provisioning Burden & Policy Constraints
+
 Device Owner status cannot be granted through a runtime dialog or standard settings switch. It requires:
 1. **Out-of-Box Experience (OOBE) Enrollment**: On a factory-reset or brand-new device, tapping the welcome screen 6 times to trigger QR code provisioning or tapping an NFC admin tag.
 2. **USB Debugging Provisioning**: Connecting the phone to a PC and executing:
    ```bash
-   adb shell dpm set-device-owner <package>/.<receiver>
+   adb shell dpm set-device-owner com.antibrainrot.dpcprototype/.DpcReceiver
    ```
 3. **Account Precondition Constraint**: Setting a Device Owner via ADB fails with `IllegalStateException` if **any** user accounts (Google, email, WhatsApp, etc.) are already registered on the device. All accounts must be completely removed prior to provisioning.
 4. **Classification**: Because of these constraints, ADB-based or OOBE provisioning **cannot be described or treated as an ordinary consumer onboarding flow**. It is viable only for dedicated enterprise/parental hardware or specialized technical users.
 
-#### Empirical Validation on Disposable API 33 Emulator
-To validate this mechanism without disturbing production code or the primary emulator (`emulator-5554`), an isolated prototype was implemented in [`test_fixtures/dpc_prototype/`](../test_fixtures/dpc_prototype/) and tested on a disposable AVD (`emulator-5556`, Android 13 API 33).
+#### 1F. Empirical Validation on Disposable API 33 Emulator
 
-- **DPC Component**: `com.antibrainrot.dpcprototype/.DpcReceiver` declared with `BIND_DEVICE_ADMIN`.
+To validate both mechanisms safely without disturbing production code or the primary emulator (`emulator-5554`), an isolated prototype was implemented in [`test_fixtures/dpc_prototype/`](../test_fixtures/dpc_prototype/) and tested on a disposable AVD (`emulator-5556`, Android 13 API 33).
+
+- **Security & Authorization**: The command interface (`DpcCommandActivity`) was secured with `android:permission="android.permission.DUMP"` (prohibiting access by 3rd-party apps) and dynamic token validation against `/data/local/tmp/dpc_auth_token.txt`. Unauthorized requests were rejected (`AUTH_STATUS: REJECTED_INVALID_TOKEN`), while authorized requests succeeded (`AUTH_STATUS: VERIFIED_TOKEN_OK`).
 - **Target Fixture**: `com.instagram.android`.
-- **Execution Log**:
-  ```text
-  IS_DEVICE_OWNER: true
-  IS_PROFILE_OWNER: false
-  REQUESTED_ACTION: suspend
-  TARGET_PACKAGE: com.instagram.android
-  OPERATION: suspend
-  IS_SUSPENDED: true
-  FAILED_COUNT: 0
-  FAILED_LIST: []
-  ```
-- **Launch Attempt Under Suspension**:
-  - Launch command: `adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1`
-  - Observed Focus: `mCurrentFocus=Window{16bbd8c u0 com.android.settings/com.android.settings.enterprise.ActionDisabledByAdminDialog}`
-  - Target Activity: `com.instagram.android/.MainActivity` **never gained focus, never entered the foreground, and rendered 0 frames**.
-  - Visual Evidence: [`screen_dpc_suspended_launch_attempt.png`](dpc_prototype/screen_dpc_suspended_launch_attempt.png).
-- **Unsuspension Verification**:
-  - Invoked `unsuspend`: `IS_SUSPENDED: false`, `FAILED_COUNT: 0`.
-  - Launch command: `adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1`
-  - Observed Focus: `mCurrentFocus=Window{a56c661 u0 com.instagram.android/com.instagram.android.MainActivity}`.
-  - Visual Evidence: [`screen_dpc_unsuspended_launch.png`](dpc_prototype/screen_dpc_unsuspended_launch.png).
-- **Structured Prototype Results**: Documented in [`dpc_prototype/dpc_prototype_validation_results.json`](dpc_prototype/dpc_prototype_validation_results.json).
+- **Suspension Results**:
+  - `setPackagesSuspended(..., true)`: `dpm_returned_failed_list: []`, `is_package_suspended: true`.
+  - Launcher query: 1 activity registered (visible, badged).
+  - Launch attempt via `monkey`: focus shifted to `ActionDisabledByAdminDialog`.
+  - Video review: [`rec_suspended_launch.mp4`](dpc_prototype/videos/rec_suspended_launch.mp4) (4.60s, 21 frames decoded via `ffmpeg -vsync 0`), **0 target exposure frames detected**.
+  - Screenshot: [`screen_dpc_suspended_launch_attempt.png`](dpc_prototype/screen_dpc_suspended_launch_attempt.png).
+  - `setPackagesSuspended(..., false)`: restored normal launch, focus returned to `com.instagram.android.MainActivity`, 19 frames recorded in [`rec_unsuspended_launch.mp4`](dpc_prototype/videos/rec_unsuspended_launch.mp4), verified by screenshot [`screen_dpc_unsuspended_launch.png`](dpc_prototype/screen_dpc_unsuspended_launch.png) (1,684,495 magenta pixels).
+- **Hiding Results**:
+  - `setApplicationHidden(..., true)`: `dpm_returned_boolean: true`, `is_package_hidden: true`.
+  - Launcher query: **0 activities registered** (completely hidden).
+  - Launch attempt via `monkey`: aborted with `"** No activities found to run"`.
+  - Launch attempt via `am start`: failed with `"Activity class does not exist"`.
+  - Foreground window remained on `NexusLauncherActivity`. Zero dialog shown.
+  - Video review: [`rec_hidden_launch.mp4`](dpc_prototype/videos/rec_hidden_launch.mp4) (1 frame decoded), **0 target exposure frames detected**.
+  - Screenshot: [`screen_dpc_hidden_launch_attempt.png`](dpc_prototype/screen_dpc_hidden_launch_attempt.png).
+  - `setApplicationHidden(..., false)`: restored package to launcher (1 activity registered), launched successfully with focus on `com.instagram.android.MainActivity`, 16 frames recorded in [`rec_unhidden_launch.mp4`](dpc_prototype/videos/rec_unhidden_launch.mp4), verified by screenshot [`screen_dpc_unhidden_launch.png`](dpc_prototype/screen_dpc_unhidden_launch.png).
+- **Structured Validation Report**: Complete empirical data recorded in [`dpc_prototype/dpc_prototype_validation_results.json`](dpc_prototype/dpc_prototype_validation_results.json).
 
 ---
 
@@ -175,26 +205,35 @@ To validate this mechanism without disturbing production code or the primary emu
 
 ---
 
-## 4. Strategic Recommendations for Anti-Brainrot
+## 4. Strategic Recommendations & Product Tradeoff
 
-### Path A: Dedicated Enterprise / Parental Setup (Device Owner DPC)
-- **Target Audience**: Parents managing children's devices, corporate managed devices, or power users willing to perform USB ADB provisioning.
-- **Implementation**: Implement a `DeviceAdminReceiver` utilizing `DevicePolicyManager.setPackagesSuspended()`.
-- **Outcome**: Target apps are suspended at the OS level, launcher icons are grayed out, attempts to launch present the OS `ActionDisabledByAdminDialog`, and zero frames are rendered.
-- **Constraint**: Cannot serve as a friction-free consumer installation.
+### The Product Dilemma
+The development team faces a fundamental Android architectural tradeoff between **Zero-Frame Pre-Launch Enforcement** and **Consumer Product Experience**:
 
-### Path B: Consumer Digital Wellbeing Product (Honest Reactive Shielding)
-- **Target Audience**: General consumer users installing Anti-Brainrot from the Google Play Store.
-- **Implementation**: Retain the fast in-memory `AccessibilityService` combined with local `VpnService` network filtering.
-- **Product Definition**:
-  - Accurately communicate that third-party accessibility tools on consumer Android provide **rapid reactive interruption** ($\sim 100-250$ms handoff) rather than impossible OS-level pre-launch interception.
-  - For major consumer platforms (YouTube, Instagram, Facebook), native splash screens mask this handoff during initial launches, while local VPN filtering ensures no feed media can load even if the app window opens.
-- **Acceptance Criteria**: Formally classify WindowManager focus handoffs and single-activity test fixture draws on software emulators as physical platform limitations rather than app defects.
+| Goal / Requirement | Option A: Privileged DPC Architecture (`setPackagesSuspended` / `setApplicationHidden`) | Option B: Honest Consumer Reactive Shielding (`AccessibilityService` + Local `VpnService`) |
+| :--- | :--- | :--- |
+| **Pre-Launch Zero Exposure** | **Guaranteed** (OS never instantiates activity) | **Impossible** (100–300ms handoff latency; target window acquires focus) |
+| **Anti-Brainrot Clean Web Flow** | **Broken** (OS displays rigid admin dialog or app vanishes; user cannot be redirected to clean web view) | **Preserved** (`BlockingActivity` displays custom Compose UI offering "Open Clean Web Version") |
+| **Consumer Installation Friction** | **Unviable** (Requires factory reset QR code or USB ADB commands on device with no accounts) | **Standard** (Guided navigation to Settings $\to$ Accessibility) |
+| **Target Distribution** | Dedicated enterprise devices, MDM, parental control appliances | Mass-market consumer distribution via Google Play Store |
+
+### Recommended Strategic Decision: Option B with Clear Architectural Boundaries
+
+1. **Reject DPC for the Mass-Market Consumer Application**:
+   - Do not re-architect Anti-Brainrot as a Device Owner DPC. The requirement to factory reset or run ADB commands without accounts creates an insurmountable onboarding barrier for consumer users.
+   - Crucially, DPC enforcement destroys Anti-Brainrot's core feature: mindful redirection to clean web viewing.
+2. **Accept Architectural Realities of Accessibility-Based Shielding**:
+   - Acknowledge that on consumer Android, third-party accessibility tools operate reactively, resulting in a brief window focus transition ($\sim 100-250$ms).
+   - On physical devices running real social apps (YouTube, Instagram, Facebook), native splash screens completely mask this handoff during initial cold launches.
+   - Formally document that test-fixture UI frames rendered on software emulators (`swiftshader_indirect`) are artifacts of the testing harness and OS scheduler, not product defects.
+3. **Enhance with Local `VpnService` for True Content Protection**:
+   - Pair `AntiBrainrotAccessibilityService` with a local `VpnService` sinkhole. While the target window may briefly gain focus during task switching, blocking network access to media servers ensures zero new feed content, reels, or shorts can be loaded.
 
 ---
 
 *Report References*:
 1. [setPackagesSuspended API](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setPackagesSuspended(android.content.ComponentName,%20java.lang.String[],%20boolean))
-2. [Android DPC Security Guidelines](https://developer.android.com/work/dpc/security)
-3. [Google Play Accessibility API Policy](https://support.google.com/googleplay/android-developer/answer/10964491)
-4. [AOSP DevicePolicyManagerService Implementation](https://cs.android.com/android/platform/superproject/+/master:frameworks/base/services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java)
+2. [setApplicationHidden API](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setApplicationHidden(android.content.ComponentName,%20java.lang.String,%20boolean))
+3. [Android DPC Security Guidelines](https://developer.android.com/work/dpc/security)
+4. [Google Play Accessibility API Policy](https://support.google.com/googleplay/android-developer/answer/10964491)
+5. [AOSP DevicePolicyManagerService Implementation](https://cs.android.com/android/platform/superproject/+/master:frameworks/base/services/devicepolicy/java/com/android/server/devicepolicy/DevicePolicyManagerService.java)

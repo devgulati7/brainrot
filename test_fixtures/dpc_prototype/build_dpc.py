@@ -20,12 +20,13 @@ def create_files():
     os.makedirs(os.path.join(DPC_DIR, "res", "xml"), exist_ok=True)
     os.makedirs(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype"), exist_ok=True)
 
-    # 1. Manifest
+    # 1. Manifest with privileged permission protection
     manifest = """<?xml version="1.0" encoding="utf-8"?>
+<!-- TEST-ONLY DPC PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.antibrainrot.dpcprototype">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
-    <application android:label="DPC Prototype">
+    <application android:label="DPC Prototype (Test Only)">
         <receiver
             android:name=".DpcReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
@@ -39,8 +40,12 @@ def create_files():
             </intent-filter>
         </receiver>
 
+        <!-- Protected test-only command interface:
+             Requires android.permission.DUMP so third-party apps cannot invoke privileged DPC operations.
+             Only ADB shell (UID 2000) or system possesses android.permission.DUMP. -->
         <activity
             android:name=".DpcCommandActivity"
+            android:permission="android.permission.DUMP"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -64,6 +69,7 @@ def create_files():
     # 3. DpcReceiver.java
     dpc_receiver = """package com.antibrainrot.dpcprototype;
 
+// TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
 import android.app.admin.DeviceAdminReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -75,7 +81,7 @@ public class DpcReceiver extends DeviceAdminReceiver {
     @Override
     public void onEnabled(Context context, Intent intent) {
         super.onEnabled(context, intent);
-        Log.i(TAG, "DpcReceiver onEnabled");
+        Log.i(TAG, "DpcReceiver onEnabled: Device Admin / Device Owner active");
     }
 }
 """
@@ -85,6 +91,7 @@ public class DpcReceiver extends DeviceAdminReceiver {
     # 4. DpcCommandActivity.java
     dpc_activity = """package com.antibrainrot.dpcprototype;
 
+// TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
 import android.app.Activity;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
@@ -93,13 +100,16 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Arrays;
 
 public class DpcCommandActivity extends Activity {
     private static final String TAG = "DpcPrototype";
+    private static final String TOKEN_PATH = "/data/local/tmp/dpc_auth_token.txt";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,20 +118,46 @@ public class DpcCommandActivity extends Activity {
         Intent intent = getIntent();
         String action = intent != null ? intent.getStringExtra("action") : null;
         String targetPackage = intent != null ? intent.getStringExtra("package") : null;
+        String providedToken = intent != null ? intent.getStringExtra("auth_token") : null;
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("TIMESTAMP: ").append(System.currentTimeMillis()).append("\\n");
+
+        // Security check: Validate auth token from /data/local/tmp/dpc_auth_token.txt
+        String expectedToken = null;
+        File tokenFile = new File(TOKEN_PATH);
+        if (tokenFile.exists()) {
+            try (BufferedReader br = new BufferedReader(new FileReader(tokenFile))) {
+                expectedToken = br.readLine();
+                if (expectedToken != null) {
+                    expectedToken = expectedToken.trim();
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Error reading token file", e);
+            }
+        }
+
+        if (expectedToken == null || !expectedToken.equals(providedToken)) {
+            Log.e(TAG, "AUTHENTICATION_FAILED: Missing or invalid auth_token. Access denied.");
+            sb.append("AUTH_STATUS: REJECTED_INVALID_TOKEN\\n");
+            emitResult(sb.toString());
+            finish();
+            return;
+        }
+
+        sb.append("AUTH_STATUS: VERIFIED_TOKEN_OK\\n");
 
         DevicePolicyManager dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
         ComponentName admin = new ComponentName(this, DpcReceiver.class);
         boolean isDO = dpm.isDeviceOwnerApp(getPackageName());
         boolean isPO = dpm.isProfileOwnerApp(getPackageName());
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("TIMESTAMP: ").append(System.currentTimeMillis()).append("\\n");
         sb.append("IS_DEVICE_OWNER: ").append(isDO).append("\\n");
         sb.append("IS_PROFILE_OWNER: ").append(isPO).append("\\n");
         sb.append("REQUESTED_ACTION: ").append(action).append("\\n");
         sb.append("TARGET_PACKAGE: ").append(targetPackage).append("\\n");
 
-        if (targetPackage != null && (action != null)) {
+        if (targetPackage != null && action != null) {
             String[] packages = new String[] { targetPackage };
             try {
                 if ("suspend".equalsIgnoreCase(action)) {
@@ -138,10 +174,27 @@ public class DpcCommandActivity extends Activity {
                     sb.append("IS_SUSPENDED: ").append(suspended).append("\\n");
                     sb.append("FAILED_COUNT: ").append(failed != null ? failed.length : 0).append("\\n");
                     sb.append("FAILED_LIST: ").append(failed != null ? Arrays.toString(failed) : "[]").append("\\n");
+                } else if ("hide".equalsIgnoreCase(action)) {
+                    boolean hideSuccess = dpm.setApplicationHidden(admin, targetPackage, true);
+                    boolean isHidden = dpm.isApplicationHidden(admin, targetPackage);
+                    sb.append("OPERATION: hide\\n");
+                    sb.append("HIDE_SUCCESS: ").append(hideSuccess).append("\\n");
+                    sb.append("IS_HIDDEN: ").append(isHidden).append("\\n");
+                } else if ("unhide".equalsIgnoreCase(action)) {
+                    boolean unhideSuccess = dpm.setApplicationHidden(admin, targetPackage, false);
+                    boolean isHidden = dpm.isApplicationHidden(admin, targetPackage);
+                    sb.append("OPERATION: unhide\\n");
+                    sb.append("UNHIDE_SUCCESS: ").append(unhideSuccess).append("\\n");
+                    sb.append("IS_HIDDEN: ").append(isHidden).append("\\n");
                 } else if ("query".equalsIgnoreCase(action)) {
-                    boolean suspended = dpm.isPackageSuspended(admin, targetPackage);
+                    boolean suspended = false;
+                    try {
+                        suspended = dpm.isPackageSuspended(admin, targetPackage);
+                    } catch (Exception ignored) {}
+                    boolean isHidden = dpm.isApplicationHidden(admin, targetPackage);
                     sb.append("OPERATION: query\\n");
                     sb.append("IS_SUSPENDED: ").append(suspended).append("\\n");
+                    sb.append("IS_HIDDEN: ").append(isHidden).append("\\n");
                 }
             } catch (Exception e) {
                 sb.append("EXCEPTION: ").append(e.getClass().getName()).append(": ").append(e.getMessage()).append("\\n");
@@ -149,22 +202,25 @@ public class DpcCommandActivity extends Activity {
             }
         }
 
-        String resultStr = sb.toString();
-        Log.i(TAG, resultStr);
-
-        // Also write to app cache and /data/local/tmp/dpc_result.txt
-        try {
-            File outFile = new File("/data/local/tmp/dpc_result.txt");
-            FileWriter fw = new FileWriter(outFile);
-            fw.write(resultStr);
-            fw.close();
-            sb.append("OUTPUT_WRITTEN: true\\n");
-        } catch (IOException e) {
-            Log.e(TAG, "Failed writing to /data/local/tmp/dpc_result.txt", e);
-            sb.append("OUTPUT_WRITTEN: false (").append(e.getMessage()).append(")\\n");
-        }
-
+        emitResult(sb.toString());
         finish();
+    }
+
+    private void emitResult(String resultStr) {
+        Log.i(TAG, "[DPC_RESULT_START]\\n" + resultStr + "[DPC_RESULT_END]");
+
+        // Write to external files dir accessible by shell
+        try {
+            File externalDir = getExternalFilesDir(null);
+            if (externalDir != null) {
+                File outFile = new File(externalDir, "dpc_result.txt");
+                FileWriter fw = new FileWriter(outFile);
+                fw.write(resultStr);
+                fw.close();
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Failed writing to externalFilesDir", e);
+        }
     }
 }
 """
@@ -263,6 +319,14 @@ def build():
     ]
     print("Signing APK...")
     subprocess.run(cmd_sign, check=True)
+
+    # Clean intermediate build files
+    for p in [classes_dir, dex_dir, compiled_res_zip, base_apk, unaligned_apk, final_apk + ".idsig"]:
+        if os.path.isdir(p):
+            shutil.rmtree(p)
+        elif os.path.isfile(p):
+            os.remove(p)
+
     print(f"Successfully generated {final_apk}")
 
 if __name__ == "__main__":

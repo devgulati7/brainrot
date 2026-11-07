@@ -14,9 +14,21 @@ verification_evidence/
 ├── PHYSICAL_DEVICE_ACCEPTANCE_CHECKLIST.md      # Actionable physical-device acceptance checklist (covers 7 test points & failure protocol)
 ├── app-debug.apk                             # Current debug APK (v1.0.0, versionCode 1, SHA-256: 107786736E9EAD8021CC75FF9122C59E11FD7890E2A2B2B58089858EE8159AC4) for device installation
 ├── dpc_prototype/                            # Device Owner DPC prototype validation evidence (API 33 emulator-5556)
-│   ├── dpc_prototype_validation_results.json # Structured validation report: package suspension, launch rejection, unsuspension
+│   ├── dpc_prototype_validation_results.json # Structured validation report: suspension, hiding, auth security, launch checks
 │   ├── screen_dpc_suspended_launch_attempt.png # OS ActionDisabledByAdminDialog presented upon launch of suspended package
-│   └── screen_dpc_unsuspended_launch.png     # Target activity launched and focused after unsuspension
+│   ├── screen_dpc_unsuspended_launch.png     # Target activity launched and focused after unsuspension
+│   ├── screen_dpc_hidden_launch_attempt.png  # Launcher screen remains; launch aborted without UI dialog when hidden
+│   ├── screen_dpc_unhidden_launch.png        # Target activity launched and focused after unhiding
+│   ├── videos/                               # Validated MP4 screen recordings of launch attempts under DPC operations
+│   │   ├── rec_suspended_launch.mp4          # Launch attempt under suspension (4.60s, 0 exposure frames)
+│   │   ├── rec_unsuspended_launch.mp4        # Launch attempt after unsuspend (2.38s, 19 frames)
+│   │   ├── rec_hidden_launch.mp4             # Launch attempt while hidden (1 frame, 0 exposure frames)
+│   │   └── rec_unhidden_launch.mp4           # Launch attempt after unhide (2.08s, 16 frames)
+│   └── frames/                               # Decoded frame review directories (-vsync 0)
+│       ├── suspended_launch/
+│       ├── unsuspended_launch/
+│       ├── hidden_launch/
+│       └── unhidden_launch/
 ├── recordings/                               # MP4 screen recordings of target launches for frame-by-frame exposure analysis
 │   ├── launch_instagram.mp4                  # Launch recording: Instagram fixture (Bright Magenta marker)
 │   ├── launch_facebook.mp4                   # Launch recording: Facebook fixture (Bright Cyan marker)
@@ -420,8 +432,8 @@ Clearly labeled test fixtures containing **both target distraction elements and 
 
 * **Technical Feasibility Report: Pre-Launch App Blocking**:
   - Full Report: [`technical_feasibility_pre_launch_app_blocking.md`](technical_feasibility_pre_launch_app_blocking.md)
-  - Evaluates official Android APIs (`DevicePolicyManager.setPackagesSuspended`, `AccessibilityService`, `UsageStatsManager`, `Intent.CATEGORY_HOME` Launchers, `VpnService`, and Shizuku).
-  - Core Conclusion: **No standard, non-rooted Android application running on an ordinary consumer device can guarantee pre-launch zero-frame blocking.** The only OS mechanism that prevents an app from opening before its first screen appears is `DevicePolicyManager.setPackagesSuspended()`, which requires Device Owner provisioning (validated in isolated prototype on disposable API 33 emulator `emulator-5556`; returns failed package list for critical system packages and cannot be used as ordinary consumer onboarding). Evidence: [`dpc_prototype/`](dpc_prototype/).
+  - Evaluates official Android APIs (`DevicePolicyManager.setPackagesSuspended`, `DevicePolicyManager.setApplicationHidden`, `AccessibilityService`, `UsageStatsManager`, `Intent.CATEGORY_HOME` Launchers, `VpnService`, and Shizuku).
+  - Core Conclusion: **No standard, non-rooted Android application running on an ordinary consumer device can guarantee pre-launch zero-frame blocking.** The only OS mechanisms that prevent an app from opening before its first screen appears are `DevicePolicyManager.setPackagesSuspended()` and `DevicePolicyManager.setApplicationHidden()`, which require Device Owner provisioning (validated in isolated prototype on disposable API 33 emulator `emulator-5556`; both return explicit failure lists/booleans and cannot be used as ordinary consumer onboarding). Crucially, neither DPC API allows displaying Anti-Brainrot's custom Compose UI ("Open Clean Web Version" redirection flow). Evidence: [`dpc_prototype/`](dpc_prototype/).
 
 * **Cache Startup & Service Lifecycle Verification Suite**:
   - Verification Script: [`verify_service_restart_lifecycle.ps1`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/verify_service_restart_lifecycle.ps1).

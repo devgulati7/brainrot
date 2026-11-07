@@ -1,5 +1,6 @@
 package com.antibrainrot.dpcprototype;
 
+// TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
 import android.app.admin.DeviceAdminReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -11,6 +12,6 @@ public class DpcReceiver extends DeviceAdminReceiver {
     @Override
     public void onEnabled(Context context, Intent intent) {
         super.onEnabled(context, intent);
-        Log.i(TAG, "DpcReceiver onEnabled");
+        Log.i(TAG, "DpcReceiver onEnabled: Device Admin / Device Owner active");
     }
 }
