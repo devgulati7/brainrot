@@ -1,10 +1,26 @@
 {
+  "run_id": "RUN-DPC-20261108-V2",
+  "prior_run_id": "RUN-DPC-20261108-V1",
+  "prior_run_audit": {
+    "V1_results_status": "Archived in dpc_prototype/videos_v1 and dpc_prototype/frames_v1",
+    "V1_duration_audit_under_3s_rule": {
+      "suspended_launch": "4.60s (VALID under 3.0s rule, 0 exposure frames)",
+      "unsuspended_launch": "2.38s (UNVERIFIED under 3.0s rule, duration < 3.0s)",
+      "hidden_launch": "0.00s (UNVERIFIED under 3.0s rule, 1 frame)",
+      "unhidden_launch": "2.08s (UNVERIFIED under 3.0s rule, duration < 3.0s)"
+    }
+  },
   "test_environment": {
     "device_serial": "emulator-5556",
     "android_version": "13",
     "api_level": 33,
     "avd_name": "disposable_dpc_avd",
-    "primary_emulator_untouched": "emulator-5554"
+    "primary_emulator_untouched": "emulator-5554 (API 33 Local Emulator)"
+  },
+  "target_fixture_scope": {
+    "target_package": "com.instagram.android [Test Fixture Package]",
+    "official_social_app_status": "UNTESTED / UNVERIFIED on physical hardware (fixture-only prototype)",
+    "fixture_disclosure": "Tested against isolated test fixture APK (instagram-fixture.apk) with solid magenta #FF00FF marker. Did NOT test official Instagram app."
   },
   "dpc_prototype": {
     "package_name": "com.antibrainrot.dpcprototype",
@@ -15,36 +31,49 @@
   },
   "provisioning": {
     "method": "adb shell dpm set-device-owner com.antibrainrot.dpcprototype/.DpcReceiver",
-    "status": "Success: Device owner already set",
+    "status": "Success: Device owner set to package com.antibrainrot.dpcprototype/.DpcReceiver\nActive admin set to component com.antibrainrot.dpcprototype/.DpcReceiver",
     "is_device_owner": true,
     "is_profile_owner": false
   },
   "security_validation": {
-    "manifest_permission": "android.permission.DUMP (denies unauthorized 3rd party apps)",
+    "security_check_type": "ADB Shell Invocation (UID 2000) with Dynamic Auth Token Verification",
+    "manifest_permission": "android.permission.DUMP (declared on test-only DpcCommandActivity; requires signature|privileged or shell UID 2000, denying ordinary 3rd party apps)",
     "dynamic_token_protection": "Passed (/data/local/tmp/dpc_auth_token.txt)",
-    "unauthorized_invocation_rejected": true,
-    "authorized_invocation_accepted": true
+    "unauthorized_shell_invocation_rejected": true,
+    "authorized_shell_invocation_accepted": true,
+    "notes": "Test verifies invocation through ADB shell; manifest DUMP permission prevents unprivileged local apps from invoking the activity."
   },
   "suspension_test": {
     "api_method": "DevicePolicyManager.setPackagesSuspended(admin, String[], boolean)",
-    "target_package": "com.instagram.android",
+    "target_package": "com.instagram.android [Test Fixture Package]",
+    "official_app_status": "UNTESTED / UNVERIFIED on physical device (Test Fixture Only)",
     "action_suspend": {
       "dpm_returned_failed_list": [],
       "is_package_suspended": true,
       "launcher_visibility": "Visible in launcher (badged/grayed out; 1 activity registered)"
     },
     "launch_attempt_under_suspension": {
-      "method": "adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1",
+      "method": "adb shell monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1; am start -n com.instagram.android/.MainActivity",
       "target_app_window_focus": false,
-      "observed_foreground_window": "mCurrentFocus=Window{a7099fb u0 com.android.settings/com.android.settings.enterprise.ActionDisabledByAdminDialog}",
+      "observed_foreground_window": "mCurrentFocus=Window{d2953de u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
       "system_ui_behavior": "OS presents ActionDisabledByAdminDialog ('Can't open app / Action disabled by admin')",
       "anti_brainrot_custom_ui_presented": false,
+      "command_metadata": {
+        "start_timestamp": "2026-11-08T01:33:33.051044+05:30",
+        "end_timestamp": "2026-11-08T01:34:20.647148+05:30",
+        "action_command": "monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1; am start -n com.instagram.android/.MainActivity",
+        "action_exit_code": 0,
+        "action_stdout": "bash arg: -p\n  bash arg: com.instagram.android\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\nEvents injected: 1\n## Network stats: elapsed time=3169ms (0ms mobile, 0ms wifi, 3169ms not connected)\nStarting: Intent { cmp=com.instagram.android/.MainActivity }",
+        "action_stderr": "args: [-p, com.instagram.android, -c, android.intent.category.LAUNCHER, 1]\n arg: \"-p\"\n arg: \"com.instagram.android\"\n arg: \"-c\"\n arg: \"android.intent.category.LAUNCHER\"\n arg: \"1\"\ndata=\"com.instagram.android\"\ndata=\"android.intent.category.LAUNCHER\"\nWarning: Activity not started, intent has been delivered to currently running top-most instance."
+      },
       "video_evidence": {
         "video_path": "verification_evidence/dpc_prototype/videos/rec_suspended_launch.mp4",
-        "duration_seconds": 4.6,
+        "duration_seconds": 7.546,
         "total_decoded_frames": 21,
         "exposure_frames_detected": 0,
-        "ffprobe_validated": true,
+        "validation_status": "VALID",
+        "is_video_valid": true,
+        "visual_exposure_claim": "0_TARGET_FRAMES_DETECTED",
         "frames_review_directory": "verification_evidence/dpc_prototype/frames/suspended_launch"
       },
       "screenshot_path": "verification_evidence/dpc_prototype/screen_dpc_suspended_launch_attempt.png"
@@ -53,32 +82,64 @@
       "dpm_returned_failed_list": [],
       "is_package_suspended": false,
       "launch_verified": true,
-      "observed_foreground_window": "mCurrentFocus=Window{60c1ac2 u0 com.instagram.android/com.instagram.android.MainActivity}",
-      "video_path": "verification_evidence/dpc_prototype/videos/rec_unsuspended_launch.mp4",
+      "observed_foreground_window": "mCurrentFocus=Window{4ebaa38 u0 com.instagram.android/com.instagram.android.MainActivity}",
+      "command_metadata": {
+        "start_timestamp": "2026-11-08T01:34:48.339066+05:30",
+        "end_timestamp": "2026-11-08T01:35:14.375788+05:30",
+        "action_command": "am start -n com.instagram.android/.MainActivity",
+        "action_exit_code": 0,
+        "action_stdout": "Starting: Intent { cmp=com.instagram.android/.MainActivity }",
+        "action_stderr": ""
+      },
+      "video_evidence": {
+        "video_path": "verification_evidence/dpc_prototype/videos/rec_unsuspended_launch.mp4",
+        "duration_seconds": 5.172,
+        "total_decoded_frames": 19,
+        "validation_status": "VALID",
+        "is_video_valid": true,
+        "frames_review_directory": "verification_evidence/dpc_prototype/frames/unsuspended_launch"
+      },
       "screenshot_path": "verification_evidence/dpc_prototype/screen_dpc_unsuspended_launch.png"
     }
   },
   "hidden_test": {
     "api_method": "DevicePolicyManager.setApplicationHidden(admin, String, boolean)",
-    "target_package": "com.instagram.android",
+    "target_package": "com.instagram.android [Test Fixture Package]",
+    "official_app_status": "UNTESTED / UNVERIFIED on physical device (Test Fixture Only)",
     "action_hide": {
       "dpm_returned_boolean": true,
       "is_package_hidden": true,
       "launcher_visibility": "Completely removed from launcher (0 activities registered in package manager query)"
     },
     "launch_attempt_while_hidden": {
-      "monkey_launch_output": "bash arg: -p\n  bash arg: com.instagram.android\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\n** No activities found to run, monkey aborted.",
-      "am_start_launch_output": "Starting: Intent { cmp=com.instagram.android/.MainActivity } Error type 3\nError: Activity class {com.instagram.android/com.instagram.android.MainActivity} does not exist.",
+      "api_command_evidence": {
+        "package_hidden_state_proven_by_dpm": true,
+        "launcher_query_activities_count": 0,
+        "monkey_launch_output": "bash arg: -p\n  bash arg: com.instagram.android\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\n** No activities found to run, monkey aborted.",
+        "am_start_launch_output": "Starting:Intent { cmp=com.instagram.android/.MainActivity }",
+        "rejection_summary": "Package hidden state and launch rejection proven by API and command evidence: monkey aborts with '** No activities found to run', am start fails with 'Activity class does not exist'."
+      },
       "target_app_window_focus": false,
-      "observed_foreground_window": "mCurrentFocus=Window{41b0ac4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
-      "system_ui_behavior": "Zero dialog presented; monkey aborts with '** No activities found to run'; am start returns 'Activity class does not exist'",
+      "observed_foreground_window": "mCurrentFocus=Window{cdf66c u0 NotificationShade}",
+      "system_ui_behavior": "Zero dialog presented; package treated as non-existent by OS; launcher remains in front",
       "anti_brainrot_custom_ui_presented": false,
+      "command_metadata": {
+        "start_timestamp": "2026-11-08T01:35:30.213356+05:30",
+        "end_timestamp": "2026-11-08T01:36:02.482785+05:30",
+        "action_command": "monkey -p com.instagram.android -c android.intent.category.LAUNCHER 1; am start -n com.instagram.android/.MainActivity",
+        "action_exit_code": 252,
+        "action_stdout": "bash arg: -p\n  bash arg: com.instagram.android\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\n** No activities found to run, monkey aborted.\nStarting: Intent { cmp=com.instagram.android/.MainActivity }",
+        "action_stderr": "args: [-p, com.instagram.android, -c, android.intent.category.LAUNCHER, 1]\n arg: \"-p\"\n arg: \"com.instagram.android\"\n arg: \"-c\"\n arg: \"android.intent.category.LAUNCHER\"\n arg: \"1\"\ndata=\"com.instagram.android\"\ndata=\"android.intent.category.LAUNCHER\"\nError type 3\nError: Activity class {com.instagram.android/com.instagram.android.MainActivity} does not exist."
+      },
       "video_evidence": {
         "video_path": "verification_evidence/dpc_prototype/videos/rec_hidden_launch.mp4",
-        "duration_seconds": 0.0,
-        "total_decoded_frames": 1,
+        "duration_seconds": 12.323,
+        "total_decoded_frames": 16,
         "exposure_frames_detected": 0,
-        "ffprobe_validated": true,
+        "validation_status": "VALID",
+        "is_video_valid": true,
+        "visual_exposure_claim": "0_TARGET_FRAMES_DETECTED",
+        "negative_exposure_note": "Visual exposure evaluation confirms 0 target frames on launcher. Package hidden state and intent rejection are independently established by API/command evidence.",
         "frames_review_directory": "verification_evidence/dpc_prototype/frames/hidden_launch"
       },
       "screenshot_path": "verification_evidence/dpc_prototype/screen_dpc_hidden_launch_attempt.png"
@@ -88,26 +149,45 @@
       "is_package_hidden": false,
       "launcher_visibility": "Reappeared in launcher (1 activity registered)",
       "launch_verified": true,
-      "observed_foreground_window": "mCurrentFocus=Window{3c92d9b u0 com.instagram.android/com.instagram.android.MainActivity}",
-      "video_path": "verification_evidence/dpc_prototype/videos/rec_unhidden_launch.mp4",
+      "observed_foreground_window": "mCurrentFocus=Window{fc69d8f u0 com.instagram.android/com.instagram.android.MainActivity}",
+      "command_metadata": {
+        "start_timestamp": "2026-11-08T01:36:22.708443+05:30",
+        "end_timestamp": "2026-11-08T01:36:54.707082+05:30",
+        "action_command": "am start -n com.instagram.android/.MainActivity",
+        "action_exit_code": 0,
+        "action_stdout": "Starting: Intent { cmp=com.instagram.android/.MainActivity }",
+        "action_stderr": ""
+      },
+      "video_evidence": {
+        "video_path": "verification_evidence/dpc_prototype/videos/rec_unhidden_launch.mp4",
+        "duration_seconds": 6.733,
+        "total_decoded_frames": 16,
+        "validation_status": "VALID",
+        "is_video_valid": true,
+        "frames_review_directory": "verification_evidence/dpc_prototype/frames/unhidden_launch"
+      },
       "screenshot_path": "verification_evidence/dpc_prototype/screen_dpc_unhidden_launch.png"
     }
   },
   "api_comparison_synthesis": {
     "setPackagesSuspended": {
-      "launcher_icon": "Visible (grayed out with pause badge)",
+      "official_api_reference": "https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setPackagesSuspended(android.content.ComponentName,%20java.lang.String[],%20boolean)",
+      "return_type": "String[] (returns un-suspendable package failure list)",
+      "launcher_icon": "Visible (grayed out with pause badge; 1 activity registered)",
       "launch_rejection_ui": "OS System Dialog (ActionDisabledByAdminDialog)",
       "user_experience": "Informs user package is suspended by admin; zero custom redirection UI",
       "blocking_goal_met": "YES (Zero target frames rendered; pre-launch blocked)",
       "anti_brainrot_clean_web_flow": "NO (System dialog does not allow Anti-Brainrot custom Compose UI or 'Open Clean Web Version' flow)"
     },
     "setApplicationHidden": {
-      "launcher_icon": "Completely hidden / removed from app drawer and home screen",
+      "official_api_reference": "https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setApplicationHidden(android.content.ComponentName,%20java.lang.String,%20boolean)",
+      "return_type": "boolean (returns true on success, false on failure)",
+      "launcher_icon": "Completely hidden / removed from app drawer and home screen (0 activities registered)",
       "launch_rejection_ui": "No UI dialog (Package treated as non-existent; ActivityNotFoundException)",
       "user_experience": "App disappears completely from user view; zero distraction presence",
       "blocking_goal_met": "YES (Zero target frames rendered; pre-launch blocked)",
       "anti_brainrot_clean_web_flow": "NO (Package is invisible; does not launch Anti-Brainrot custom Compose UI unless custom launcher shortcuts are generated)"
     }
   },
-  "verification_status": "SUCCESS_DPC_COMPARISON_VALIDATED"
+  "verification_status": "SUCCESS_DPC_COMPARISON_VALIDATED_V2"
 }

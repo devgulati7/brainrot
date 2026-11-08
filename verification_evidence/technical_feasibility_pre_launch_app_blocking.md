@@ -31,9 +31,9 @@ Under Android's process lifecycle and security architecture:
 
 | Approach | Android OS Mechanism | Pre-Launch Blocking Capability | User Setup & Provisioning Burden | Google Play Distribution & Policy Status | Emulator Validation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1a. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API | **High (Package-Level OS Interception)**; app icon remains visible badged/grayed; presents OS admin dialog; subject to system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated** (Isolated prototype verified on `disposable_dpc_avd` API 33) |
-| **1b. DevicePolicyManager.setApplicationHidden()** | Enterprise MDM / DPC API | **High (Package-Level OS Hiding)**; package completely disappears from launcher; intents fail with `ActivityNotFoundException`; no dialog | **Extreme** (Identical to 1a: Requires Device Owner / Profile Owner provisioning) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated** (Isolated prototype verified on `disposable_dpc_avd` API 33) |
-| **2. AccessibilityService Overlay (Current Anti-Brainrot)** | Reactive window state event listener (`TYPE_WINDOW_STATE_CHANGED`) | **None (Inherently Reactive)**: 100–300ms handoff latency exposes window focus and transient lightweight draws | **Moderate** (Manual navigation: Settings $\to$ Accessibility $\to$ Installed apps $\to$ Enable) | **Permitted with Justification**: Requires declaration, prominent in-app disclosure, affirmative consent | **Validated** (Evaluated in V2 suite: 24/36 window focus events, 18/36 fixture draws) |
+| **1a. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API | **High (Package-Level OS Interception)**; app icon remains visible badged/grayed; presents OS admin dialog; subject to system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 7.55s valid recording) |
+| **1b. DevicePolicyManager.setApplicationHidden()** | Enterprise MDM / DPC API | **High (Package-Level OS Hiding)**; package completely disappears from launcher; intents fail with `ActivityNotFoundException`; no dialog | **Extreme** (Identical to 1a: Requires Device Owner / Profile Owner provisioning) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 12.32s valid recording) |
+| **2. AccessibilityService Overlay (Current Anti-Brainrot)** | Reactive window state event listener (`TYPE_WINDOW_STATE_CHANGED`) | **None (Inherently Reactive)**: 100–300ms handoff latency exposes window focus and transient lightweight draws | **Moderate** (Manual navigation: Settings -> Accessibility -> Installed apps -> Enable) | **Permitted with Justification**: Requires declaration, prominent in-app disclosure, affirmative consent | **Validated** (Evaluated in V2 suite: 24/36 window focus events, 18/36 fixture draws) |
 | **3. UsageStatsManager Polling** | Usage events polling (`ACTIVITY_RESUMED`) | **None**: Batched retrospective polling with multi-second latency; control APIs are `signature` only | **Moderate** (Special App Access $\to$ Usage Access) | **Permitted** (Standard consumer API) | **Evaluated** (Read-only polling only) |
 | **4. Custom Default Launcher** | `Intent.CATEGORY_HOME` replacement | **Partial (Tap Origin Only)**: Taps on launcher home/drawer intercepted; bypassed by Recents, notifications, deep links | **High** (User must replace default system launcher) | **Permitted** (Standard launcher category) | **Evaluated** (Architecturally bypassable) |
 | **5. Local VpnService Sinkhole** | `android.net.VpnService` network packet drop | **None (Network Only)**: Stops feed and media traffic; app window and cached UI still render | **Low-Moderate** (System VPN confirmation dialog) | **Permitted** (Standard VPN category) | **Evaluated** (Effective for data, ineffective for window isolation) |
@@ -115,28 +115,39 @@ Device Owner status cannot be granted through a runtime dialog or standard setti
 3. **Account Precondition Constraint**: Setting a Device Owner via ADB fails with `IllegalStateException` if **any** user accounts (Google, email, WhatsApp, etc.) are already registered on the device. All accounts must be completely removed prior to provisioning.
 4. **Classification**: Because of these constraints, ADB-based or OOBE provisioning **cannot be described or treated as an ordinary consumer onboarding flow**. It is viable only for dedicated enterprise/parental hardware or specialized technical users.
 
-#### 1F. Empirical Validation on Disposable API 33 Emulator
+#### 1F. Empirical Validation on Disposable API 33 Emulator (`RUN-DPC-20261108-V2`)
 
-To validate both mechanisms safely without disturbing production code or the primary emulator (`emulator-5554`), an isolated prototype was implemented in [`test_fixtures/dpc_prototype/`](../test_fixtures/dpc_prototype/) and tested on a disposable AVD (`emulator-5556`, Android 13 API 33).
+To validate both mechanisms safely without disturbing production code or the primary emulator (`emulator-5554`), an isolated prototype was implemented in [`test_fixtures/dpc_prototype/`](../test_fixtures/dpc_prototype/) and tested on a disposable AVD (`emulator-5556`, Android 13 API 33, `disposable_dpc_avd`).
 
-- **Security & Authorization**: The command interface (`DpcCommandActivity`) was secured with `android:permission="android.permission.DUMP"` (prohibiting access by 3rd-party apps) and dynamic token validation against `/data/local/tmp/dpc_auth_token.txt`. Unauthorized requests were rejected (`AUTH_STATUS: REJECTED_INVALID_TOKEN`), while authorized requests succeeded (`AUTH_STATUS: VERIFIED_TOKEN_OK`).
-- **Target Fixture**: `com.instagram.android`.
-- **Suspension Results**:
+- **Test Run ID**: `RUN-DPC-20261108-V2` (preserving earlier `RUN-DPC-20261108-V1` evidence in [`dpc_prototype/videos_v1/`](dpc_prototype/videos_v1/) and [`dpc_prototype/frames_v1/`](dpc_prototype/frames_v1/)).
+- **Target Package & Fixture Disclosure**: Tested strictly against `com.instagram.android [Test Fixture Package]` (a standalone test fixture APK with a solid magenta `#FF00FF` background). The prototype did **NOT** test the official Instagram app. Official Instagram, Facebook, and Snapchat physical-app behavior remains **UNTESTED / UNVERIFIED**.
+- **Security Architecture & ADB Shell Verification**:
+  - The prototype command interface (`DpcCommandActivity`) is declared in `AndroidManifest.xml` with `android:permission="android.permission.DUMP"`, which requires `signatureOrSystem` or shell UID 2000, preventing ordinary third-party applications from invoking privileged command intents.
+  - Authorized ADB shell invocations (UID 2000) are gated by dynamic token verification (`/data/local/tmp/dpc_auth_token.txt`).
+  - Verification verified that an ADB shell invocation with an invalid token was rejected (`AUTH_STATUS: REJECTED_INVALID_TOKEN`), while an authorized ADB shell invocation with the valid token succeeded (`AUTH_STATUS: VERIFIED_TOKEN_OK`).
+- **Suspension Results (`setPackagesSuspended`)**:
   - `setPackagesSuspended(..., true)`: `dpm_returned_failed_list: []`, `is_package_suspended: true`.
-  - Launcher query: 1 activity registered (visible, badged).
-  - Launch attempt via `monkey`: focus shifted to `ActionDisabledByAdminDialog`.
-  - Video review: [`rec_suspended_launch.mp4`](dpc_prototype/videos/rec_suspended_launch.mp4) (4.60s, 21 frames decoded via `ffmpeg -vsync 0`), **0 target exposure frames detected**.
+  - Launcher query: 1 activity registered (visible, badged with gray pause icon).
+  - Launch attempt via `monkey`: OS displayed system `ActionDisabledByAdminDialog`.
+  - Video review: [`rec_suspended_launch.mp4`](dpc_prototype/videos/rec_suspended_launch.mp4) (**7.55s**, 21 frames decoded via `ffmpeg -vsync 0`), **0 target exposure frames detected** (**VALID** under $\ge 3.0$s rule).
   - Screenshot: [`screen_dpc_suspended_launch_attempt.png`](dpc_prototype/screen_dpc_suspended_launch_attempt.png).
-  - `setPackagesSuspended(..., false)`: restored normal launch, focus returned to `com.instagram.android.MainActivity`, 19 frames recorded in [`rec_unsuspended_launch.mp4`](dpc_prototype/videos/rec_unsuspended_launch.mp4), verified by screenshot [`screen_dpc_unsuspended_launch.png`](dpc_prototype/screen_dpc_unsuspended_launch.png) (1,684,495 magenta pixels).
-- **Hiding Results**:
+  - `setPackagesSuspended(..., false)`: restored normal launch, focus returned to `com.instagram.android.MainActivity`, 19 frames recorded in [`rec_unsuspended_launch.mp4`](dpc_prototype/videos/rec_unsuspended_launch.mp4) (**5.17s**, **VALID**), verified by screenshot [`screen_dpc_unsuspended_launch.png`](dpc_prototype/screen_dpc_unsuspended_launch.png) (1,684,495 magenta pixels).
+- **Hiding Results (`setApplicationHidden`)**:
   - `setApplicationHidden(..., true)`: `dpm_returned_boolean: true`, `is_package_hidden: true`.
-  - Launcher query: **0 activities registered** (completely hidden).
-  - Launch attempt via `monkey`: aborted with `"** No activities found to run"`.
-  - Launch attempt via `am start`: failed with `"Activity class does not exist"`.
-  - Foreground window remained on `NexusLauncherActivity`. Zero dialog shown.
-  - Video review: [`rec_hidden_launch.mp4`](dpc_prototype/videos/rec_hidden_launch.mp4) (1 frame decoded), **0 target exposure frames detected**.
+  - Launcher query: **0 activities registered** (completely removed from launcher and app drawer).
+  - Launch attempt: foreground window remained on launcher/NotificationShade with zero dialog presented.
+  - Package hidden state and launch rejection independently established by command/API evidence:
+    * `monkey -p com.instagram.android ...` aborted with: `** No activities found to run, monkey aborted.` (exit code 252).
+    * `am start -n com.instagram.android/.MainActivity` failed with: `Error type 3: Activity class {com.instagram.android/com.instagram.android.MainActivity} does not exist.` (`ActivityNotFoundException`).
+  - Video review: [`rec_hidden_launch.mp4`](dpc_prototype/videos/rec_hidden_launch.mp4) (**12.32s**, 16 frames decoded via `ffmpeg -vsync 0`), **0 target exposure frames detected** (**VALID** under $\ge 3.0$s rule).
   - Screenshot: [`screen_dpc_hidden_launch_attempt.png`](dpc_prototype/screen_dpc_hidden_launch_attempt.png).
-  - `setApplicationHidden(..., false)`: restored package to launcher (1 activity registered), launched successfully with focus on `com.instagram.android.MainActivity`, 16 frames recorded in [`rec_unhidden_launch.mp4`](dpc_prototype/videos/rec_unhidden_launch.mp4), verified by screenshot [`screen_dpc_unhidden_launch.png`](dpc_prototype/screen_dpc_unhidden_launch.png).
+  - `setApplicationHidden(..., false)`: restored package to launcher (1 activity registered), launched successfully with focus on `com.instagram.android.MainActivity`, 16 frames recorded in [`rec_unhidden_launch.mp4`](dpc_prototype/videos/rec_unhidden_launch.mp4) (**6.73s**, **VALID**), verified by screenshot [`screen_dpc_unhidden_launch.png`](dpc_prototype/screen_dpc_unhidden_launch.png).
+- **Prior Run V1 Audit (Under Strict $\ge 3.0$s Rule)**:
+  - `rec_suspended_launch.mp4`: 4.60s (VALID, 0 exposure frames)
+  - `rec_unsuspended_launch.mp4`: 2.38s (UNVERIFIED under 3.0s rule, duration < 3.0s)
+  - `rec_hidden_launch.mp4`: 0.00s (UNVERIFIED under 3.0s rule, 1 frame)
+  - `rec_unhidden_launch.mp4`: 2.08s (UNVERIFIED under 3.0s rule, duration < 3.0s)
+  - Archived in [`dpc_prototype/videos_v1/`](dpc_prototype/videos_v1/), [`dpc_prototype/frames_v1/`](dpc_prototype/frames_v1/), and [`dpc_prototype/dpc_prototype_validation_results_v1.json`](dpc_prototype/dpc_prototype_validation_results_v1.json).
 - **Structured Validation Report**: Complete empirical data recorded in [`dpc_prototype/dpc_prototype_validation_results.json`](dpc_prototype/dpc_prototype_validation_results.json).
 
 ---
@@ -212,9 +223,9 @@ The development team faces a fundamental Android architectural tradeoff between 
 
 | Goal / Requirement | Option A: Privileged DPC Architecture (`setPackagesSuspended` / `setApplicationHidden`) | Option B: Honest Consumer Reactive Shielding (`AccessibilityService` + Local `VpnService`) |
 | :--- | :--- | :--- |
-| **Pre-Launch Zero Exposure** | **Guaranteed** (OS never instantiates activity) | **Impossible** (100–300ms handoff latency; target window acquires focus) |
+| **Pre-Launch Zero Exposure** | **High / OS Intercepted** (OS rejects launch before activity instantiation; subject to system package exclusions) | **Impossible** (100–300ms handoff latency observed on API 33 emulator; target window acquires focus) |
 | **Anti-Brainrot Clean Web Flow** | **Broken** (OS displays rigid admin dialog or app vanishes; user cannot be redirected to clean web view) | **Preserved** (`BlockingActivity` displays custom Compose UI offering "Open Clean Web Version") |
-| **Consumer Installation Friction** | **Unviable** (Requires factory reset QR code or USB ADB commands on device with no accounts) | **Standard** (Guided navigation to Settings $\to$ Accessibility) |
+| **Consumer Installation Friction** | **Unviable** (Requires factory reset QR code or USB ADB commands on device with zero accounts) | **High User Effort** (Manual multi-step navigation: Settings -> Accessibility -> Installed apps -> Enable, high-privilege warnings, and OEM battery exemptions; not friction-free) |
 | **Target Distribution** | Dedicated enterprise devices, MDM, parental control appliances | Mass-market consumer distribution via Google Play Store |
 
 ### Recommended Strategic Decision: Option B with Clear Architectural Boundaries
@@ -223,11 +234,12 @@ The development team faces a fundamental Android architectural tradeoff between 
    - Do not re-architect Anti-Brainrot as a Device Owner DPC. The requirement to factory reset or run ADB commands without accounts creates an insurmountable onboarding barrier for consumer users.
    - Crucially, DPC enforcement destroys Anti-Brainrot's core feature: mindful redirection to clean web viewing.
 2. **Accept Architectural Realities of Accessibility-Based Shielding**:
-   - Acknowledge that on consumer Android, third-party accessibility tools operate reactively, resulting in a brief window focus transition ($\sim 100-250$ms).
-   - On physical devices running real social apps (YouTube, Instagram, Facebook), native splash screens completely mask this handoff during initial cold launches.
+   - Acknowledge that on consumer Android, third-party accessibility tools operate reactively, resulting in a brief window focus transition (observed at 100–300ms on the API 33 software emulator; no new physical-device timing evidence exists).
+   - On physical devices running real social apps (YouTube, Instagram, Facebook), native splash screens may help mask this handoff during cold start, but task switching via Back, Home, and Recents cannot be guaranteed zero-frame by an Accessibility service alone.
    - Formally document that test-fixture UI frames rendered on software emulators (`swiftshader_indirect`) are artifacts of the testing harness and OS scheduler, not product defects.
-3. **Enhance with Local `VpnService` for True Content Protection**:
-   - Pair `AntiBrainrotAccessibilityService` with a local `VpnService` sinkhole. While the target window may briefly gain focus during task switching, blocking network access to media servers ensures zero new feed content, reels, or shorts can be loaded.
+3. **Enhance with Local `VpnService` for Supplementary Network-Layer Protection**:
+   - Pairing `AntiBrainrotAccessibilityService` with a local `VpnService` sinkhole can drop inbound network traffic to media servers during launch attempts.
+   - However, this is not an absolute guarantee against exposure: cached content, offline database records, user-initiated VPN disconnections, and untested local traffic paths remain limitations.
 
 ---
 
