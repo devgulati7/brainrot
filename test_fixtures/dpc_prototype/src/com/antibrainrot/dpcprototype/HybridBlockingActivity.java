@@ -1,23 +1,39 @@
 package com.antibrainrot.dpcprototype;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class HybridBlockingActivity extends Activity {
     private static final String TAG = "HybridBlocking";
+    private long dialogDetectedElapsedMs = 0;
+    private long activityOnCreateMs = 0;
+    private long firstDrawMs = 0;
+    private long focusGainedMs = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        activityOnCreateMs = SystemClock.elapsedRealtime();
 
-        final String targetPkg = getIntent() != null ? getIntent().getStringExtra("target_package") : "com.instagram.android";
+        Intent incoming = getIntent();
+        final String targetPkg = incoming != null ? incoming.getStringExtra("target_package") : "com.instagram.android";
+        dialogDetectedElapsedMs = incoming != null ? incoming.getLongExtra("dialog_detected_elapsed_ms", 0) : 0;
+        long onCreateDeltaMs = dialogDetectedElapsedMs > 0 ? (activityOnCreateMs - dialogDetectedElapsedMs) : -1;
+
+        Log.i("HYBRID_TIMING", "BLOCKER_ON_CREATE: elapsedRealtimeMs=" + activityOnCreateMs + " (deltaFromDetectionMs=" + onCreateDeltaMs + ")");
         Log.i(TAG, "HybridBlockingActivity displayed for: " + targetPkg);
 
         LinearLayout layout = new LinearLayout(this);
@@ -57,7 +73,18 @@ public class HybridBlockingActivity extends Activity {
             @Override
             public void onClick(View v) {
                 Log.i(TAG, "Open Clean Web Version clicked for " + targetPkg);
-                status.setText("Redirecting to Clean Web: https://www.instagram.com");
+                Intent browserIntent = new Intent();
+                browserIntent.setComponent(new ComponentName("com.antibrainrot.app", "com.antibrainrot.app.MainActivity"));
+                browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                browserIntent.putExtra("extra_open_platform", "instagram");
+                try {
+                    startActivity(browserIntent);
+                    Log.i(TAG, "Launched production filtered browser for instagram via MainActivity");
+                    status.setText("Launched Production Filtered Browser: com.antibrainrot.app");
+                } catch (Exception e) {
+                    Log.e(TAG, "Failed to launch production filtered browser", e);
+                    status.setText("Production Browser Launch Failed: " + e.getMessage());
+                }
             }
         });
         layout.addView(btnCleanWeb);
@@ -80,6 +107,53 @@ public class HybridBlockingActivity extends Activity {
         layout.addView(btnReturnHome);
 
         setContentView(layout);
+
+        layout.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            private boolean drawn = false;
+            @Override
+            public boolean onPreDraw() {
+                if (!drawn) {
+                    drawn = true;
+                    firstDrawMs = SystemClock.elapsedRealtime();
+                    long transitionMs = dialogDetectedElapsedMs > 0 ? (firstDrawMs - dialogDetectedElapsedMs) : -1;
+                    Log.i("HYBRID_TIMING", "BLOCKER_FIRST_FRAME_DRAWN: elapsedRealtimeMs=" + firstDrawMs + " transitionLatencyMs=" + transitionMs);
+                    saveTiming();
+                }
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            focusGainedMs = SystemClock.elapsedRealtime();
+            long focusLatencyMs = dialogDetectedElapsedMs > 0 ? (focusGainedMs - dialogDetectedElapsedMs) : -1;
+            Log.i("HYBRID_TIMING", "BLOCKER_FOCUS_GAINED: elapsedRealtimeMs=" + focusGainedMs + " focusTransitionLatencyMs=" + focusLatencyMs);
+            saveTiming();
+        }
+    }
+
+    private synchronized void saveTiming() {
+        try {
+            File externalDir = getExternalFilesDir(null);
+            if (externalDir != null) {
+                File timingFile = new File(externalDir, "hybrid_timing.txt");
+                FileWriter fw = new FileWriter(timingFile);
+                fw.write("DIALOG_DETECTED_MS: " + dialogDetectedElapsedMs + "\n");
+                fw.write("ACTIVITY_ON_CREATE_MS: " + activityOnCreateMs + "\n");
+                fw.write("FIRST_DRAW_MS: " + firstDrawMs + "\n");
+                fw.write("FOCUS_GAINED_MS: " + focusGainedMs + "\n");
+                long drawLatency = (firstDrawMs > 0 && dialogDetectedElapsedMs > 0) ? (firstDrawMs - dialogDetectedElapsedMs) : -1;
+                long focusLatency = (focusGainedMs > 0 && dialogDetectedElapsedMs > 0) ? (focusGainedMs - dialogDetectedElapsedMs) : -1;
+                fw.write("DRAW_LATENCY_MS: " + drawLatency + "\n");
+                fw.write("FOCUS_LATENCY_MS: " + focusLatency + "\n");
+                fw.close();
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Error writing timing file", e);
+        }
     }
 
     @Override

@@ -26,6 +26,8 @@ def create_files():
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.antibrainrot.dpcprototype">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="DPC Prototype (Test Only)">
         <receiver
             android:name=".DpcReceiver"
@@ -123,6 +125,10 @@ public class DpcReceiver extends DeviceAdminReceiver {
 
 // TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -225,6 +231,34 @@ public class DpcCommandActivity extends Activity {
                     sb.append("OPERATION: query\\n");
                     sb.append("IS_SUSPENDED: ").append(suspended).append("\\n");
                     sb.append("IS_HIDDEN: ").append(isHidden).append("\\n");
+                } else if ("post_notification".equalsIgnoreCase(action)) {
+                    NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                    String channelId = "test_hybrid_channel";
+                    NotificationChannel channel = new NotificationChannel(channelId, "Test Notifications", NotificationManager.IMPORTANCE_HIGH);
+                    nm.createNotificationChannel(channel);
+
+                    Intent targetIntent = new Intent();
+                    targetIntent.setComponent(new ComponentName(targetPackage, "com.instagram.android.MainActivity"));
+                    targetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    PendingIntent pi = PendingIntent.getActivity(this, 101, targetIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+                    Notification notification = new Notification.Builder(this, channelId)
+                        .setContentTitle("Instagram Test Notification")
+                        .setContentText("Tap to open suspended Instagram")
+                        .setSmallIcon(android.R.drawable.ic_dialog_info)
+                        .setContentIntent(pi)
+                        .setAutoCancel(true)
+                        .build();
+                    nm.notify(1001, notification);
+                    sb.append("OPERATION: post_notification\\n");
+                    sb.append("NOTIFICATION_POSTED: true\\n");
+                } else if ("trigger_caller_launch".equalsIgnoreCase(action)) {
+                    Intent targetIntent = new Intent();
+                    targetIntent.setComponent(new ComponentName(targetPackage, "com.instagram.android.MainActivity"));
+                    targetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(targetIntent);
+                    sb.append("OPERATION: trigger_caller_launch\\n");
+                    sb.append("CALLER_LAUNCH_TRIGGERED: true\\n");
                 }
             } catch (Exception e) {
                 sb.append("EXCEPTION: ").append(e.getClass().getName()).append(": ").append(e.getMessage()).append("\\n");
@@ -320,11 +354,16 @@ public class HybridAccessibilityService extends AccessibilityService {
                 return; // Debounce rapid triggers
             }
             lastTriggerTime = now;
-            Log.i(TAG, "ActionDisabledByAdminDialog DETECTED! Launching HybridBlockingActivity...");
+            long dialogDetectedElapsedMs = android.os.SystemClock.elapsedRealtime();
+            long dialogDetectedWallMs = System.currentTimeMillis();
+            Log.i("HYBRID_TIMING", "ACTION_DISABLED_DIALOG_DETECTED: elapsedRealtimeMs=" + dialogDetectedElapsedMs + " wallMs=" + dialogDetectedWallMs);
+            Log.i(TAG, "ActionDisabledByAdminDialog DETECTED at " + dialogDetectedElapsedMs + " ms. Launching HybridBlockingActivity...");
 
             Intent intent = new Intent(this, HybridBlockingActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
             intent.putExtra("target_package", "com.instagram.android");
+            intent.putExtra("dialog_detected_elapsed_ms", dialogDetectedElapsedMs);
+            intent.putExtra("dialog_detected_wall_ms", dialogDetectedWallMs);
             startActivity(intent);
         }
     }
@@ -342,23 +381,39 @@ public class HybridAccessibilityService extends AccessibilityService {
     hybrid_blocking = """package com.antibrainrot.dpcprototype;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class HybridBlockingActivity extends Activity {
     private static final String TAG = "HybridBlocking";
+    private long dialogDetectedElapsedMs = 0;
+    private long activityOnCreateMs = 0;
+    private long firstDrawMs = 0;
+    private long focusGainedMs = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        activityOnCreateMs = SystemClock.elapsedRealtime();
 
-        final String targetPkg = getIntent() != null ? getIntent().getStringExtra("target_package") : "com.instagram.android";
+        Intent incoming = getIntent();
+        final String targetPkg = incoming != null ? incoming.getStringExtra("target_package") : "com.instagram.android";
+        dialogDetectedElapsedMs = incoming != null ? incoming.getLongExtra("dialog_detected_elapsed_ms", 0) : 0;
+        long onCreateDeltaMs = dialogDetectedElapsedMs > 0 ? (activityOnCreateMs - dialogDetectedElapsedMs) : -1;
+
+        Log.i("HYBRID_TIMING", "BLOCKER_ON_CREATE: elapsedRealtimeMs=" + activityOnCreateMs + " (deltaFromDetectionMs=" + onCreateDeltaMs + ")");
         Log.i(TAG, "HybridBlockingActivity displayed for: " + targetPkg);
 
         LinearLayout layout = new LinearLayout(this);
@@ -398,7 +453,18 @@ public class HybridBlockingActivity extends Activity {
             @Override
             public void onClick(View v) {
                 Log.i(TAG, "Open Clean Web Version clicked for " + targetPkg);
-                status.setText("Redirecting to Clean Web: https://www.instagram.com");
+                Intent browserIntent = new Intent();
+                browserIntent.setComponent(new ComponentName("com.antibrainrot.app", "com.antibrainrot.app.MainActivity"));
+                browserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                browserIntent.putExtra("extra_open_platform", "instagram");
+                try {
+                    startActivity(browserIntent);
+                    Log.i(TAG, "Launched production filtered browser for instagram via MainActivity");
+                    status.setText("Launched Production Filtered Browser: com.antibrainrot.app");
+                } catch (Exception e) {
+                    Log.e(TAG, "Failed to launch production filtered browser", e);
+                    status.setText("Production Browser Launch Failed: " + e.getMessage());
+                }
             }
         });
         layout.addView(btnCleanWeb);
@@ -421,6 +487,53 @@ public class HybridBlockingActivity extends Activity {
         layout.addView(btnReturnHome);
 
         setContentView(layout);
+
+        layout.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            private boolean drawn = false;
+            @Override
+            public boolean onPreDraw() {
+                if (!drawn) {
+                    drawn = true;
+                    firstDrawMs = SystemClock.elapsedRealtime();
+                    long transitionMs = dialogDetectedElapsedMs > 0 ? (firstDrawMs - dialogDetectedElapsedMs) : -1;
+                    Log.i("HYBRID_TIMING", "BLOCKER_FIRST_FRAME_DRAWN: elapsedRealtimeMs=" + firstDrawMs + " transitionLatencyMs=" + transitionMs);
+                    saveTiming();
+                }
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            focusGainedMs = SystemClock.elapsedRealtime();
+            long focusLatencyMs = dialogDetectedElapsedMs > 0 ? (focusGainedMs - dialogDetectedElapsedMs) : -1;
+            Log.i("HYBRID_TIMING", "BLOCKER_FOCUS_GAINED: elapsedRealtimeMs=" + focusGainedMs + " focusTransitionLatencyMs=" + focusLatencyMs);
+            saveTiming();
+        }
+    }
+
+    private synchronized void saveTiming() {
+        try {
+            File externalDir = getExternalFilesDir(null);
+            if (externalDir != null) {
+                File timingFile = new File(externalDir, "hybrid_timing.txt");
+                FileWriter fw = new FileWriter(timingFile);
+                fw.write("DIALOG_DETECTED_MS: " + dialogDetectedElapsedMs + "\\n");
+                fw.write("ACTIVITY_ON_CREATE_MS: " + activityOnCreateMs + "\\n");
+                fw.write("FIRST_DRAW_MS: " + firstDrawMs + "\\n");
+                fw.write("FOCUS_GAINED_MS: " + focusGainedMs + "\\n");
+                long drawLatency = (firstDrawMs > 0 && dialogDetectedElapsedMs > 0) ? (firstDrawMs - dialogDetectedElapsedMs) : -1;
+                long focusLatency = (focusGainedMs > 0 && dialogDetectedElapsedMs > 0) ? (focusGainedMs - dialogDetectedElapsedMs) : -1;
+                fw.write("DRAW_LATENCY_MS: " + drawLatency + "\\n");
+                fw.write("FOCUS_LATENCY_MS: " + focusLatency + "\\n");
+                fw.close();
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "Error writing timing file", e);
+        }
     }
 
     @Override
@@ -432,8 +545,7 @@ public class HybridBlockingActivity extends Activity {
         startActivity(homeIntent);
         finishAndRemoveTask();
     }
-}
-"""
+}"""
     with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "HybridBlockingActivity.java"), "w", encoding="utf-8") as f:
         f.write(hybrid_blocking)
 

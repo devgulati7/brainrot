@@ -33,7 +33,7 @@ Under Android's process lifecycle and security architecture:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1a. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API (DO User 0) | **High (Package-Level OS Interception)**; app icon remains visible badged/grayed; presents OS admin dialog; subject to system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 7.55s valid recording) |
 | **1b. DevicePolicyManager.setApplicationHidden()** | Enterprise MDM / DPC API (DO User 0) | **High (Package-Level OS Hiding)**; package completely disappears from launcher; intents fail with `ActivityNotFoundException`; no dialog | **Extreme** (Identical to 1a: Requires Device Owner provisioning) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 12.32s valid recording) |
-| **1c. Hybrid DPC plus Accessibility** | Enterprise MDM (DO User 0) + AccessibilityService | **High (Zero Target App Opening)**: 0 fixture frames, no target focus; presents custom screen ("Open Clean Web Version"); brief OS dialog flash (~100–250ms) | **Extreme + High** (Compounded burden: requires BOTH full Device Owner provisioning AND manual Accessibility Service enablement) | **Unviable for Consumer Distribution**: High friction and dual privilege barriers preclude ordinary Google Play adoption | **Validated (RUN-HYBRID-20261109-V1)** (3.64s launcher, 18.10s non-launcher valid recordings, 0 magenta frames, custom screen presented) |
+| **1c. Hybrid DPC plus Accessibility** | Enterprise MDM (DO User 0) + AccessibilityService | **High (Zero Target App Opening)**: 0 fixture frames, no target focus; presents custom screen ("Open Clean Web Version"); measured OS dialog latency (~2.0–4.6s) | **Extreme + High** (Compounded burden: requires BOTH full Device Owner provisioning AND manual Accessibility Service enablement) | **Unviable for Consumer Distribution**: High friction and dual privilege barriers preclude ordinary Google Play adoption | **Validated (RUN-HYBRID-20261109-V2)** (3/3 valid recordings >=3.0s: launcher tap 20.40s, notif tap 21.74s, am start 9.19s; 0 magenta frames; production browser opened on clean web tap) |
 | **2. AccessibilityService Overlay (Current Anti-Brainrot)** | Reactive window state event listener (`TYPE_WINDOW_STATE_CHANGED`) | **None (Inherently Reactive)**: 100–300ms handoff latency exposes window focus and transient lightweight draws | **Moderate** (Manual navigation: Settings -> Accessibility -> Installed apps -> Enable) | **Permitted with Justification**: Requires declaration, prominent in-app disclosure, affirmative consent | **Validated** (Evaluated in V2 suite: 24/36 window focus events, 18/36 fixture draws) |
 | **3. UsageStatsManager Polling** | Usage events polling (`ACTIVITY_RESUMED`) | **None**: Batched retrospective polling with multi-second latency; control APIs are `signature` only | **Moderate** (Special App Access $\to$ Usage Access) | **Permitted** (Standard consumer API) | **Evaluated** (Read-only polling only) |
 | **4. Custom Default Launcher** | `Intent.CATEGORY_HOME` replacement | **Partial (Tap Origin Only)**: Taps on launcher home/drawer intercepted; bypassed by Recents, notifications, deep links | **High** (User must replace default system launcher) | **Permitted** (Standard launcher category) | **Evaluated** (Architecturally bypassable) |
@@ -164,36 +164,53 @@ To validate both mechanisms safely without disturbing production code or the pri
   - Archived in [`dpc_prototype/videos_v1/`](dpc_prototype/videos_v1/), [`dpc_prototype/frames_v1/`](dpc_prototype/frames_v1/), and [`dpc_prototype/dpc_prototype_validation_results_v1.json`](dpc_prototype/dpc_prototype_validation_results_v1.json).
 - **Structured Validation Report**: Complete empirical data recorded in [`dpc_prototype/dpc_prototype_validation_results.json`](dpc_prototype/dpc_prototype_validation_results.json).
 
-#### 1G. Empirical Validation of Hybrid DPC + Accessibility Prototype (`RUN-HYBRID-20261109-V1`)
+#### 1G. Empirical Validation of Hybrid DPC + Accessibility Prototype (`RUN-HYBRID-20261109-V2`)
 
 To test whether the enterprise Device Owner suspension mechanism could be combined with a custom "Open Clean Web Version" redirection screen, an isolated hybrid prototype was implemented and validated on disposable emulator `emulator-5556` (`disposable_dpc_avd`, API 33):
 
-1. **Hybrid Architecture**:
-   - The target package (`com.instagram.android [Test Fixture Package]`) is suspended via Device Owner (`setPackagesSuspended([com.instagram.android], true)`).
-   - When the user taps the app icon or dispatches an intent, Android's `ActivityTaskManagerService` intercepts the launch and raises `ActionDisabledByAdminDialog` (`com.android.settings.enterprise.ActionDisabledByAdminDialog`).
-   - A dedicated test-only `HybridAccessibilityService` listens for `TYPE_WINDOW_STATE_CHANGED`. Upon detecting `ActionDisabledByAdminDialog`, it immediately launches `HybridBlockingActivity` with `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_NO_ANIMATION`.
-   - `HybridBlockingActivity` displays Anti-Brainrot's custom mindful interruption UI: "Instagram Blocked (Mindful Pause)", a primary button "Open Clean Web Version", and a secondary button "Return to Home".
-2. **Empirical Results (`RUN-HYBRID-20261109-V1`)**:
-   - **Path 1: Launcher Attempt** (`NexusLauncherActivity` tap simulated via `am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity`):
-     * Video: [`rec_hybrid_launcher_launch.mp4`](dpc_prototype/videos/rec_hybrid_launcher_launch.mp4) (**3.64s**, 13 frames decoded via `ffmpeg -vsync 0`, **VALID** under $\ge 3.0$s rule).
-     * Foreground Window: Settled on `Window{93989d6 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}`. Target focus: `false`.
-     * Marker Exposure: **0 frames detected** (no magenta fixture marker detected in 10×10 sample grid).
-     * Custom Redirection Screen: **true** (Mindful pause screen with "Open Clean Web Version" displayed).
-   - **Path 2: Non-Launcher Attempt** (direct background/notification intent simulated via `am start -n com.instagram.android/.MainActivity`):
-     * Video: [`rec_hybrid_non_launcher_launch.mp4`](dpc_prototype/videos/rec_hybrid_non_launcher_launch.mp4) (**18.10s**, 26 frames decoded via `ffmpeg -vsync 0`, **VALID** under $\ge 3.0$s rule).
-     * Foreground Window: Settled on `Window{7865745 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}`. Target focus: `false`.
-     * Marker Exposure: **0 frames detected** (no magenta fixture marker detected in 10×10 sample grid).
-     * Custom Redirection Screen: **true** (Mindful pause screen displayed).
-   - **Custom UI Button Interaction**:
-     * Tap at (540, 1050) clicked "Open Clean Web Version", verified by system log: `Open Clean Web Version clicked for com.instagram.android`.
-     * UI updated cleanly to: `Opening Distraction-Free Web Version...` (verified by screenshot: [`screen_hybrid_clean_web_clicked.png`](dpc_prototype/screen_hybrid_clean_web_clicked.png)).
-   - **Restoration**: Calling `setPackagesSuspended(..., false)` restored the fixture package to normal launchability. Full empirical results saved in [`dpc_prototype/hybrid_prototype_validation_results.json`](dpc_prototype/hybrid_prototype_validation_results.json).
-3. **Observed Intermediate UI Artifact**:
-   - Because `HybridAccessibilityService` must observe the window transition event of `ActionDisabledByAdminDialog`, the system admin dialog is displayed momentarily (~100–250ms) before `HybridBlockingActivity` brings itself to the front.
-   - While the target app never opens (0 magenta frames), the user briefly perceives an intermediate system dialog flash before reaching the mindful pause screen.
-4. **Compounded Setup Burden**:
-   - The hybrid approach requires **BOTH** full Device Owner provisioning (factory reset or ADB with zero accounts) **AND** manual Accessibility Service enablement with high-privilege system warnings.
-   - This dual requirement combines the highest onboarding friction of both architectures and cannot be deployed to ordinary consumer Google Play Store users.
+1. **Hybrid Architecture & Scope**:
+   - `DpcReceiver`: Holds Device Owner on the primary device user (User 0 personal profile scope) and suspends target fixture package `com.instagram.android` via `DevicePolicyManager.setPackagesSuspended()`.
+   - `HybridAccessibilityService`: Listens for window state events. When `ActionDisabledByAdminDialog` appears from `com.android.settings`, it records monotonic timestamps via `SystemClock.elapsedRealtime()` and immediately starts `HybridBlockingActivity` with `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS`.
+   - `HybridBlockingActivity`: Test-only blocking screen presenting "Instagram Blocked (Mindful Pause)" with an "Open Clean Web Version" button.
+   - **Target Fixture Scope**: Tested strictly against `com.instagram.android [Test Fixture Package]` (a standalone test fixture APK with a solid magenta `#FF00FF` background). The prototype did **NOT** test official Instagram, Facebook, Snapchat, or YouTube feeds.
+   - **Frame Detector Methodology**: All video frames decoded via `ffmpeg -vsync 0` after purging stale frame directories via `shutil.rmtree`. Analyzed across a 10×10 sample grid (100 sample points) checking for `#FF00FF`. Results strictly reported as **"no magenta fixture marker detected"** for this test fixture.
+
+2. **Empirical Results Across Real Launch Vectors (`RUN-HYBRID-20261109-V2`)**:
+   - **Vector 1: Real Launcher Icon Tap (UI Automator Recorded UI Action)**:
+     * Launch Method: Swiped up all-apps drawer (`540, 1400` to `540, 300`), focused search box (`490, 170`), typed `"Instagram"`, and tapped the badged Instagram launcher icon at `[22,278][229,542]` (tap coordinate `(125, 410)`).
+     * Video Validation: [`rec_hybrid_launcher_icon_tap.mp4`](dpc_prototype/videos/rec_hybrid_launcher_icon_tap.mp4) (**20.40s**, 39 frames decoded, **VALID** under $\ge 3.0$s rule).
+     * Focus Check: Target fixture never gained focus; `mCurrentFocus=Window{ce4f0d5 u0 ...HybridBlockingActivity}`.
+     * Frame Review: **0 exposure frames detected** (**no magenta fixture marker detected**).
+     * Custom Screen: `HybridBlockingActivity` rendered in front.
+     * Measured Monotonic Latency: `DRAW_LATENCY_MS = 3,655 ms` (~3.7s from dialog detection to first blocker draw); `FOCUS_LATENCY_MS = 8,534 ms` (~8.5s to window focus).
+   - **Vector 2: Real Notification Tap (PendingIntent)**:
+     * Launch Method: DPC prototype posted notification with `PendingIntent` targeting `com.instagram.android/.MainActivity`. Expanded notification shade via `cmd statusbar expand-notifications` and tapped notification at `[187,699][882,819]` (tap coordinate `(534, 759)`).
+     * Video Validation: [`rec_hybrid_notification_tap.mp4`](dpc_prototype/videos/rec_hybrid_notification_tap.mp4) (**21.74s**, 33 frames decoded, **VALID** under $\ge 3.0$s rule).
+     * Focus Check: Target fixture never gained focus; `mCurrentFocus=Window{8fd238 u0 ...HybridBlockingActivity}`.
+     * Frame Review: **0 exposure frames detected** (**no magenta fixture marker detected**).
+     * Custom Screen: `HybridBlockingActivity` rendered in front.
+     * Measured Monotonic Latency: `DRAW_LATENCY_MS = 2,428 ms` (~2.4s from dialog detection to first blocker draw); `FOCUS_LATENCY_MS = 3,664 ms` (~3.7s to window focus).
+   - **Vector 3: Launcher-Intent Simulation (`am start`)**:
+     * Launch Method: `am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity`.
+     * Video Validation: [`rec_hybrid_launcher_simulation.mp4`](dpc_prototype/videos/rec_hybrid_launcher_simulation.mp4) (**9.19s**, 21 frames decoded, **VALID** under $\ge 3.0$s rule).
+     * Focus Check: Target fixture never gained focus; `mCurrentFocus=Window{bd4b4a9 u0 ...HybridBlockingActivity}`.
+     * Frame Review: **0 exposure frames detected** (**no magenta fixture marker detected**).
+     * Custom Screen: `HybridBlockingActivity` rendered in front.
+     * Measured Monotonic Latency: `DRAW_LATENCY_MS = 5,835 ms` (~5.8s from dialog detection to first blocker draw); `FOCUS_LATENCY_MS = 8,100 ms` (~8.1s to window focus).
+
+3. **Clean-Web Action & Production Browser Handoff**:
+   - The "Open Clean Web Version" button in `HybridBlockingActivity` was wired directly to `com.antibrainrot.app.MainActivity` with `extra_open_platform="instagram"` (an existing exported entry point requiring **zero modifications to production code**).
+   - Tapping the button at `(540, 1090)` was empirically executed on the emulator. Window focus confirmed: `mCurrentFocus=Window{3bc6458 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}`. Chromium WebView initialized and rendered distraction-free Instagram web route. Verified by screenshot [`screen_hybrid_production_browser_opened.png`](dpc_prototype/screen_hybrid_production_browser_opened.png).
+   - **Documented Boundary**: This verification establishes that the production browser screen appeared in the foreground on the emulator via test-only handoff. It does **NOT** establish that live production browser DOM filtering works; live DOM content filtering requires authenticated user credentials and remains **UNVERIFIED (pending P-8)**.
+
+4. **Measured OS Dialog Latency (Debunking Speculative Timing)**:
+   - Monotonic clock instrumentation (`SystemClock.elapsedRealtime()`) and video frame review confirm that the intermediate `ActionDisabledByAdminDialog` visible duration is **approximately 2.0 to 4.6 seconds** (with draw latencies of 2,428–5,835 ms and focus latencies of 3,664–8,534 ms) on the API 33 software rasterizer (`swiftshader_indirect`).
+   - Prior speculative claims of "immediately" or "~100–250 ms" are debunked by empirical monotonic instrumentation.
+
+5. **Compounded Provisioning Burden & Policy Constraints**:
+   - **Device Owner Scope Required**: The target social media applications are installed in the primary user (User 0 personal profile). Only a Device Owner possesses the authority to suspend personal applications. Profile Owner controls only its managed work profile container (User 10) and cannot suspend personal apps.
+   - **High Setup Friction**: Device Owner provisioning requires either factory-reset QR code enrollment or USB ADB shell commands on a device stripped of all user accounts.
+   - **Dual Privilege Requirement**: The hybrid architecture requires **BOTH** full Device Owner provisioning **AND** manual Accessibility Service enablement with high-privilege system warnings. This high setup burden falls outside ordinary consumer install-and-enable onboarding.
 
 ---
 
@@ -272,8 +289,8 @@ The product options are distinct and carry specific technical and user onboardin
    - *Technical Capability*: Preserves our custom Compose UI ("Open Clean Web Version" mindful redirection).
    - *Limitation*: **Does not meet the strict no-native-app-opening goal**. Because Accessibility is reactive, WindowManager handoff latency (100–300ms on API 33 emulator) allows target window focus transitions and transient fixture draws. Furthermore, while `VpnService` network sinkholing drops incoming media traffic, it **cannot guarantee suppression of cached media or offline SQLite feed records**, and offers no protection if the user disconnects the VPN.
 3. **Option 3: Hybrid DPC plus Accessibility**:
-   - *Technical Capability*: Achieves zero target app opening (0 magenta frames, no target focus) while successfully presenting the custom "Open Clean Web Version" redirection screen.
-   - *Limitation*: Exhibits a brief intermediate OS admin dialog flash (~100–250ms) before the custom screen renders, and imposes a **compounded setup burden** (requires both Device Owner enrollment and manual Accessibility Service activation), making it unviable for ordinary consumer Google Play Store distribution.
+   - *Technical Capability*: Achieves zero target app opening (0 magenta frames, no target focus across launcher icon tap, notification tap, and intent simulation) while successfully presenting the custom "Open Clean Web Version" redirection screen and handing off to the production filtered browser.
+   - *Limitation*: Displays an intermediate OS admin dialog for measured ~2.0 to 4.6 seconds on the emulator before the custom screen renders, and imposes a **compounded setup burden** (requires both Device Owner enrollment and manual Accessibility Service activation), making it unviable for ordinary consumer Google Play Store distribution.
 
 > [!NOTE]
 > The consumer reactive path does not satisfy the strict pre-launch zero-opening product goal. Product management and executive leadership must decide whether to position Anti-Brainrot as a specialized Device Owner tool (accepting high onboarding friction) or reframe the product promise as rapid reactive redirection within consumer Google Play constraints, without weakening the engineering acceptance standard.

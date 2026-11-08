@@ -61,11 +61,16 @@ public class HybridAccessibilityService extends AccessibilityService {
                 return; // Debounce rapid triggers
             }
             lastTriggerTime = now;
-            Log.i(TAG, "ActionDisabledByAdminDialog DETECTED! Launching HybridBlockingActivity...");
+            long dialogDetectedElapsedMs = android.os.SystemClock.elapsedRealtime();
+            long dialogDetectedWallMs = System.currentTimeMillis();
+            Log.i("HYBRID_TIMING", "ACTION_DISABLED_DIALOG_DETECTED: elapsedRealtimeMs=" + dialogDetectedElapsedMs + " wallMs=" + dialogDetectedWallMs);
+            Log.i(TAG, "ActionDisabledByAdminDialog DETECTED at " + dialogDetectedElapsedMs + " ms. Launching HybridBlockingActivity...");
 
             Intent intent = new Intent(this, HybridBlockingActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
             intent.putExtra("target_package", "com.instagram.android");
+            intent.putExtra("dialog_detected_elapsed_ms", dialogDetectedElapsedMs);
+            intent.putExtra("dialog_detected_wall_ms", dialogDetectedWallMs);
             startActivity(intent);
         }
     }

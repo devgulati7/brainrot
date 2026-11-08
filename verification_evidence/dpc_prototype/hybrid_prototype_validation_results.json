@@ -1,6 +1,6 @@
 {
-  "run_id": "RUN-HYBRID-20261109-V1",
-  "timestamp": "2026-11-09T03:14:39.879832+05:30",
+  "run_id": "RUN-HYBRID-20261109-V2",
+  "timestamp": "2026-11-09T05:02:29.752868+05:30",
   "test_environment": {
     "device_serial": "emulator-5556",
     "android_version": "13",
@@ -11,114 +11,167 @@
   "target_fixture_scope": {
     "target_package": "com.instagram.android [Test Fixture Package]",
     "official_social_app_status": "UNTESTED / UNVERIFIED on physical hardware (fixture-only prototype)",
-    "fixture_disclosure": "Tested against isolated test fixture APK (instagram-fixture.apk) with solid magenta #FF00FF marker. Did NOT test official Instagram app."
+    "fixture_disclosure": "Tested strictly against isolated test fixture APK (instagram-fixture.apk) with solid magenta #FF00FF marker. Did NOT test official Instagram app."
   },
-  "hybrid_architecture": {
-    "dpc_component": {
-      "package_name": "com.antibrainrot.dpcprototype",
-      "role": "Device Owner (User 0)",
-      "action": "DevicePolicyManager.setPackagesSuspended(admin, pkgs, true)",
-      "blocking_mechanism": "OS-level launch interception before activity or process instantiation"
-    },
-    "accessibility_component": {
-      "service_name": "com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridAccessibilityService",
-      "purpose": "Detects OS ActionDisabledByAdminDialog window/content event from com.android.settings",
-      "action": "Launches HybridBlockingActivity with FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TOP"
-    },
-    "redirection_screen": {
-      "activity_name": "com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity",
-      "ui_elements": [
-        "Title: Instagram Blocked (Mindful Pause)",
-        "Subtitle: Anti-Brainrot Hybrid Shield Active",
-        "Button: Open Clean Web Version",
-        "Button: Return to Home"
-      ]
-    },
-    "setup_burden_summary": "Requires BOTH Device Owner provisioning (factory reset QR code or USB ADB commands on device with zero accounts) AND manual Accessibility Service enablement (Settings -> Accessibility -> Installed apps -> Enable with high-privilege system warnings and OEM battery optimization exemption). Cannot be deployed as an ordinary consumer Google Play onboarding flow."
+  "browser_filtering_disclosure": {
+    "clean_web_button_action": "Wired directly to com.antibrainrot.app.MainActivity with extra_open_platform='instagram' (existing production entry point, zero production code modified).",
+    "limitation": "Button interaction verifies handoff to production browser screen on emulator; it does NOT establish that live production browser DOM filtering works (live DOM filtering requires authenticated user session / P-8, which remains pending physical hardware)."
   },
   "provisioning_status": {
     "device_owner_set": true,
-    "accessibility_service_bound": true
+    "accessibility_service_bound": true,
+    "production_app_installed": true
   },
-  "path_1_launcher_attempt": {
-    "launch_method": "adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity (from Launcher)",
-    "command_metadata": {
-      "start_timestamp": "2026-11-09T03:14:44.520405+05:30",
-      "end_timestamp": "2026-11-09T03:15:05.915124+05:30",
-      "action_command": "am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity",
-      "action_exit_code": 0,
-      "action_stdout": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.instagram.android/.MainActivity }",
-      "action_stderr": "Warning: Activity not started, its current task has been brought to the front"
+  "vector_1_launcher_icon_tap": {
+    "launch_method": "Actual UI tap on Instagram icon in Launcher at (125, 410) via UI Automator",
+    "action_details": {
+      "action_type": "launcher_icon_tap_ui_automator",
+      "tap_coordinates": [
+        125,
+        410
+      ],
+      "node_bounds": "[22,278][229,542]"
     },
     "target_app_window_focus": false,
-    "observed_foreground_window": "mCurrentFocus=Window{93989d6 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}",
+    "observed_foreground_window": "mCurrentFocus=Window{ce4f0d5 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}",
     "custom_redirection_screen_appeared": true,
-    "system_dialog_intercepted": true,
+    "measured_timing": {
+      "DIALOG_DETECTED_MS": 5124026,
+      "ACTIVITY_ON_CREATE_MS": 5124296,
+      "FIRST_DRAW_MS": 5127681,
+      "FOCUS_GAINED_MS": 5132560,
+      "DRAW_LATENCY_MS": 3655,
+      "FOCUS_LATENCY_MS": 8534
+    },
     "video_evidence": {
-      "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_launcher_launch.mp4",
-      "duration_seconds": 3.637933,
-      "total_decoded_frames": 13,
+      "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_launcher_icon_tap.mp4",
+      "duration_seconds": 20.403144,
+      "total_decoded_frames": 39,
       "exposure_frames_detected": 0,
+      "dialog_visible_frames_estimate": 34,
       "validation_status": "VALID",
       "is_video_valid": true,
       "visual_exposure_claim": "no magenta fixture marker detected",
-      "detector_description": "Runner decodes every frame via ffmpeg -vsync 0 and checks a 10x10 sample grid for the test fixture's magenta marker (#FF00FF). Claim applies strictly to the test fixture on the API 33 emulator.",
-      "frames_review_directory": "verification_evidence/dpc_prototype/frames/hybrid_launcher_launch"
+      "frames_review_directory": "verification_evidence/dpc_prototype/frames/hybrid_launcher_icon_tap"
     },
-    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_launcher_launch.png",
-    "ui_outcome_description": "Device Owner pre-launch interception prevented com.instagram.android from opening. HybridAccessibilityService detected OS ActionDisabledByAdminDialog and immediately launched HybridBlockingActivity on top, presenting 'Instagram Blocked (Mindful Pause)' with 'Open Clean Web Version' button."
+    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_launcher_icon_tap.png"
   },
-  "path_2_non_launcher_attempt": {
-    "launch_method": "adb shell am start -n com.instagram.android/.MainActivity (simulating notification / background intent dispatch)",
-    "command_metadata": {
-      "start_timestamp": "2026-11-09T03:15:13.444661+05:30",
-      "end_timestamp": "2026-11-09T03:15:44.594430+05:30",
-      "action_command": "am start -n com.instagram.android/.MainActivity",
-      "action_exit_code": 0,
-      "action_stdout": "Starting: Intent { cmp=com.instagram.android/.MainActivity }",
-      "action_stderr": "Warning: Activity not started, its current task has been brought to the front"
+  "vector_2_notification_tap": {
+    "launch_method": "Actual UI tap on Notification shade PendingIntent targeting com.instagram.android at (534, 759)",
+    "action_details": {
+      "action_type": "notification_pending_intent_tap",
+      "tap_coordinates": [
+        534,
+        759
+      ],
+      "node_bounds": "[187,699][882,819]"
     },
     "target_app_window_focus": false,
-    "observed_foreground_window": "mCurrentFocus=Window{7865745 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}",
+    "observed_foreground_window": "mCurrentFocus=Window{8fd238 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}",
     "custom_redirection_screen_appeared": true,
-    "system_dialog_intercepted": true,
+    "measured_timing": {
+      "DIALOG_DETECTED_MS": 5180457,
+      "ACTIVITY_ON_CREATE_MS": 5181918,
+      "FIRST_DRAW_MS": 5182885,
+      "FOCUS_GAINED_MS": 5184121,
+      "DRAW_LATENCY_MS": 2428,
+      "FOCUS_LATENCY_MS": 3664
+    },
     "video_evidence": {
-      "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_non_launcher_launch.mp4",
-      "duration_seconds": 18.104489,
-      "total_decoded_frames": 26,
+      "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_notification_tap.mp4",
+      "duration_seconds": 21.7362,
+      "total_decoded_frames": 33,
       "exposure_frames_detected": 0,
+      "dialog_visible_frames_estimate": 22,
       "validation_status": "VALID",
       "is_video_valid": true,
       "visual_exposure_claim": "no magenta fixture marker detected",
-      "detector_description": "Runner decodes every frame via ffmpeg -vsync 0 and checks a 10x10 sample grid for the test fixture's magenta marker (#FF00FF). Claim applies strictly to the test fixture on the API 33 emulator.",
-      "frames_review_directory": "verification_evidence/dpc_prototype/frames/hybrid_non_launcher_launch"
+      "frames_review_directory": "verification_evidence/dpc_prototype/frames/hybrid_notification_tap"
     },
-    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_non_launcher_launch.png",
-    "ui_outcome_description": "OS blocked target package instantiation via DPC suspension. OS ActionDisabledByAdminDialog was intercepted by HybridAccessibilityService, bringing HybridBlockingActivity to the front."
+    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_notification_tap.png"
   },
-  "button_interaction_verification": {
+  "vector_3_launcher_intent_simulation": {
+    "launch_method": "adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity",
+    "action_details": {
+      "action_type": "launcher_intent_simulation_am_start",
+      "command": "am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity",
+      "exit_code": 0,
+      "stdout": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.instagram.android/.MainActivity }"
+    },
+    "target_app_window_focus": false,
+    "observed_foreground_window": "mCurrentFocus=Window{bd4b4a9 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}",
+    "custom_redirection_screen_appeared": true,
+    "measured_timing": {
+      "DIALOG_DETECTED_MS": 5220866,
+      "ACTIVITY_ON_CREATE_MS": 5224449,
+      "FIRST_DRAW_MS": 5226701,
+      "FOCUS_GAINED_MS": 5228966,
+      "DRAW_LATENCY_MS": 5835,
+      "FOCUS_LATENCY_MS": 8100
+    },
+    "video_evidence": {
+      "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_launcher_simulation.mp4",
+      "duration_seconds": 9.190033,
+      "total_decoded_frames": 21,
+      "exposure_frames_detected": 0,
+      "dialog_visible_frames_estimate": 16,
+      "validation_status": "VALID",
+      "is_video_valid": true,
+      "visual_exposure_claim": "no magenta fixture marker detected",
+      "frames_review_directory": "verification_evidence/dpc_prototype/frames/hybrid_launcher_simulation"
+    },
+    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_launcher_simulation.png"
+  },
+  "clean_web_browser_verification": {
     "action": "User taps 'Open Clean Web Version' button on HybridBlockingActivity",
-    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_clean_web_clicked.png",
-    "logcat_trace": [
-      "11-09 03:14:48.566  9972  9972 I HybridA11y: ActionDisabledByAdminDialog DETECTED! Launching HybridBlockingActivity...",
-      "11-09 03:14:51.127  9972  9972 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
-      "11-09 03:15:18.792  9972  9972 I HybridA11y: ActionDisabledByAdminDialog DETECTED! Launching HybridBlockingActivity...",
-      "11-09 03:15:20.834  9972  9972 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
-      "11-09 03:16:00.697  9972  9972 I HybridBlocking: Open Clean Web Version clicked for com.instagram.android"
+    "tap_coordinates": [
+      540,
+      1090
     ],
-    "redirection_verified": true
+    "target_entry_point": "com.antibrainrot.app/.MainActivity with extra_open_platform='instagram'",
+    "observed_foreground_window": "mCurrentFocus=Window{3bc6458 u0 com.antibrainrot.app/com.antibrainrot.app.MainActivity}",
+    "production_browser_opened": true,
+    "screenshot_path": "verification_evidence/dpc_prototype/screen_hybrid_production_browser_opened.png",
+    "logcat_trace": [
+      "11-09 04:59:26.556 22154 22154 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
+      "11-09 05:00:17.233 22154 22154 I HybridA11y: ActionDisabledByAdminDialog DETECTED at 4963299 ms. Launching HybridBlockingActivity...",
+      "11-09 05:00:18.592 22154 22154 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
+      "11-09 05:00:47.851 22154 22154 I HybridA11y: ActionDisabledByAdminDialog DETECTED at 4993916 ms. Launching HybridBlockingActivity...",
+      "11-09 05:00:50.114 22154 22154 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
+      "11-09 05:01:10.205 22154 22154 I HybridBlocking: Open Clean Web Version clicked for com.instagram.android",
+      "11-09 05:01:10.353 22154 22154 I HybridBlocking: Launched production filtered browser for instagram via MainActivity",
+      "11-09 05:02:57.961 22945 22945 I HybridA11y: ActionDisabledByAdminDialog DETECTED at 5124026 ms. Launching HybridBlockingActivity...",
+      "11-09 05:02:58.230 22945 22945 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
+      "11-09 05:03:54.392 22945 22945 I HybridA11y: ActionDisabledByAdminDialog DETECTED at 5180457 ms. Launching HybridBlockingActivity...",
+      "11-09 05:03:55.853 22945 22945 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
+      "11-09 05:04:34.804 22945 22945 I HybridA11y: ActionDisabledByAdminDialog DETECTED at 5220866 ms. Launching HybridBlockingActivity...",
+      "11-09 05:04:38.384 22945 22945 I HybridBlocking: HybridBlockingActivity displayed for: com.instagram.android",
+      "11-09 05:05:05.477 22945 22945 I HybridBlocking: Open Clean Web Version clicked for com.instagram.android",
+      "11-09 05:05:05.774 22945 22945 I HybridBlocking: Launched production filtered browser for instagram via MainActivity"
+    ],
+    "filtering_verification_status": "BUTTON_HANDOFF_VERIFIED; LIVE_DOM_FILTERING_UNVERIFIED (Requires authenticated session / P-8)"
   },
   "hybrid_evaluation_summary": {
     "fixture_never_gained_focus": true,
     "fixture_never_displayed_marker": true,
     "custom_redirection_screen_appeared": true,
+    "production_browser_opened_on_clean_web_tap": true,
     "all_recordings_valid_under_3s_rule": true,
     "hybrid_technical_goal_achieved": true,
+    "measured_os_dialog_latency_summary": {
+      "vector_1_draw_latency_ms": 3655,
+      "vector_1_focus_latency_ms": 8534,
+      "vector_2_draw_latency_ms": 2428,
+      "vector_2_focus_latency_ms": 3664,
+      "vector_3_draw_latency_ms": 5835,
+      "vector_3_focus_latency_ms": 8100,
+      "empirical_finding": "The intermediate OS admin dialog visible duration is measured via monotonic clock and video review at approximately 2.0 to 4.6 seconds on the emulator software rasterizer (swiftshader_indirect). It is NOT immediate and NOT 100-250ms."
+    },
     "critical_observations_and_tradeoffs": [
-      "1. Zero Target App Exposure: The target fixture (com.instagram.android) never started, never gained focus, and 0 magenta frames were detected across both launcher and non-launcher launch vectors.",
-      "2. Custom Screen Presentation: HybridBlockingActivity successfully appeared in the foreground, displaying the 'Open Clean Web Version' action button.",
-      "3. Visual Artifact / Intermediate Dialog: Because the AccessibilityService must observe the window transition event of ActionDisabledByAdminDialog, the OS admin dialog appears momentarily (for ~100-250ms) before HybridBlockingActivity renders on top.",
-      "4. Compounded Provisioning Barrier: The hybrid approach requires BOTH full Device Owner provisioning (factory reset or ADB with zero accounts) AND manual AccessibilityService enablement with high-privilege warnings. This combines the friction of both architectures and cannot be deployed to ordinary consumer users."
+      "1. Zero Target App Exposure: The test fixture (com.instagram.android) never started, never gained focus, and 0 magenta frames were detected across launcher icon tap, notification PendingIntent tap, and launcher intent simulation.",
+      "2. Production Browser Handoff: Tapping 'Open Clean Web Version' successfully launched com.antibrainrot.app.MainActivity with extra_open_platform='instagram' (an existing exported entry point requiring 0 production code changes), rendering the production browser screen. Live DOM content filtering remains pending physical hardware authenticated sessions (P-8).",
+      "3. Measured OS Dialog Interval: The intermediate ActionDisabledByAdminDialog is displayed for measured ~2.0-4.6 seconds on the emulator before HybridBlockingActivity renders on top.",
+      "4. Compounded Provisioning Barrier: The hybrid approach requires BOTH full Device Owner provisioning (User 0, factory reset or zero accounts via ADB) AND manual Accessibility Service enablement with high-privilege warnings. This high setup burden falls outside ordinary consumer install-and-enable onboarding."
     ]
   },
   "verification_status": "SUCCESS_HYBRID_VALIDATED"

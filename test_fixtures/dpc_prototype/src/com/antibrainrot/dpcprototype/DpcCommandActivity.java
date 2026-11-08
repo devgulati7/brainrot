@@ -2,6 +2,10 @@ package com.antibrainrot.dpcprototype;
 
 // TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -104,6 +108,34 @@ public class DpcCommandActivity extends Activity {
                     sb.append("OPERATION: query\n");
                     sb.append("IS_SUSPENDED: ").append(suspended).append("\n");
                     sb.append("IS_HIDDEN: ").append(isHidden).append("\n");
+                } else if ("post_notification".equalsIgnoreCase(action)) {
+                    NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+                    String channelId = "test_hybrid_channel";
+                    NotificationChannel channel = new NotificationChannel(channelId, "Test Notifications", NotificationManager.IMPORTANCE_HIGH);
+                    nm.createNotificationChannel(channel);
+
+                    Intent targetIntent = new Intent();
+                    targetIntent.setComponent(new ComponentName(targetPackage, "com.instagram.android.MainActivity"));
+                    targetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    PendingIntent pi = PendingIntent.getActivity(this, 101, targetIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+                    Notification notification = new Notification.Builder(this, channelId)
+                        .setContentTitle("Instagram Test Notification")
+                        .setContentText("Tap to open suspended Instagram")
+                        .setSmallIcon(android.R.drawable.ic_dialog_info)
+                        .setContentIntent(pi)
+                        .setAutoCancel(true)
+                        .build();
+                    nm.notify(1001, notification);
+                    sb.append("OPERATION: post_notification\n");
+                    sb.append("NOTIFICATION_POSTED: true\n");
+                } else if ("trigger_caller_launch".equalsIgnoreCase(action)) {
+                    Intent targetIntent = new Intent();
+                    targetIntent.setComponent(new ComponentName(targetPackage, "com.instagram.android.MainActivity"));
+                    targetIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(targetIntent);
+                    sb.append("OPERATION: trigger_caller_launch\n");
+                    sb.append("CALLER_LAUNCH_TRIGGERED: true\n");
                 }
             } catch (Exception e) {
                 sb.append("EXCEPTION: ").append(e.getClass().getName()).append(": ").append(e.getMessage()).append("\n");
