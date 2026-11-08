@@ -161,6 +161,9 @@ def capture_screenshot(local_path):
 
 def validate_video_and_decode_frames(video_path, subfolder_name):
     frames_subfolder = os.path.join(FRAMES_DIR, subfolder_name)
+    # Ensure old frames are completely cleared before each decode run
+    if os.path.exists(frames_subfolder):
+        shutil.rmtree(frames_subfolder)
     os.makedirs(frames_subfolder, exist_ok=True)
 
     # 1. ffprobe validation
@@ -231,9 +234,9 @@ def validate_video_and_decode_frames(video_path, subfolder_name):
     else:
         validation_status = "VALID"
         if exposure_frames == 0:
-            exposure_claim = "0_TARGET_FRAMES_DETECTED"
+            exposure_claim = "no magenta fixture marker detected (10x10 sample grid on emulator fixture)"
         else:
-            exposure_claim = f"{exposure_frames}_EXPOSURE_FRAMES_DETECTED"
+            exposure_claim = f"{exposure_frames}_MAGENTA_FRAMES_DETECTED"
 
     return {
         "video_duration_seconds": round(duration, 3),

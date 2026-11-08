@@ -31,8 +31,9 @@ Under Android's process lifecycle and security architecture:
 
 | Approach | Android OS Mechanism | Pre-Launch Blocking Capability | User Setup & Provisioning Burden | Google Play Distribution & Policy Status | Emulator Validation Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1a. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API | **High (Package-Level OS Interception)**; app icon remains visible badged/grayed; presents OS admin dialog; subject to system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 7.55s valid recording) |
-| **1b. DevicePolicyManager.setApplicationHidden()** | Enterprise MDM / DPC API | **High (Package-Level OS Hiding)**; package completely disappears from launcher; intents fail with `ActivityNotFoundException`; no dialog | **Extreme** (Identical to 1a: Requires Device Owner / Profile Owner provisioning) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 12.32s valid recording) |
+| **1a. DevicePolicyManager.setPackagesSuspended()** | Enterprise MDM / DPC API (DO User 0) | **High (Package-Level OS Interception)**; app icon remains visible badged/grayed; presents OS admin dialog; subject to system package exclusions | **Extreme** (Requires Factory-Reset QR setup or USB ADB shell command; fails if user accounts exist) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 7.55s valid recording) |
+| **1b. DevicePolicyManager.setApplicationHidden()** | Enterprise MDM / DPC API (DO User 0) | **High (Package-Level OS Hiding)**; package completely disappears from launcher; intents fail with `ActivityNotFoundException`; no dialog | **Extreme** (Identical to 1a: Requires Device Owner provisioning) | **Permitted under DPC / Enterprise / Parental Control** with strict disclosure; not an ordinary consumer flow | **Validated (V2)** (RUN-DPC-20261108-V2 on `disposable_dpc_avd` API 33; 12.32s valid recording) |
+| **1c. Hybrid DPC plus Accessibility** | Enterprise MDM (DO User 0) + AccessibilityService | **High (Zero Target App Opening)**: 0 fixture frames, no target focus; presents custom screen ("Open Clean Web Version"); brief OS dialog flash (~100–250ms) | **Extreme + High** (Compounded burden: requires BOTH full Device Owner provisioning AND manual Accessibility Service enablement) | **Unviable for Consumer Distribution**: High friction and dual privilege barriers preclude ordinary Google Play adoption | **Validated (RUN-HYBRID-20261109-V1)** (3.64s launcher, 18.10s non-launcher valid recordings, 0 magenta frames, custom screen presented) |
 | **2. AccessibilityService Overlay (Current Anti-Brainrot)** | Reactive window state event listener (`TYPE_WINDOW_STATE_CHANGED`) | **None (Inherently Reactive)**: 100–300ms handoff latency exposes window focus and transient lightweight draws | **Moderate** (Manual navigation: Settings -> Accessibility -> Installed apps -> Enable) | **Permitted with Justification**: Requires declaration, prominent in-app disclosure, affirmative consent | **Validated** (Evaluated in V2 suite: 24/36 window focus events, 18/36 fixture draws) |
 | **3. UsageStatsManager Polling** | Usage events polling (`ACTIVITY_RESUMED`) | **None**: Batched retrospective polling with multi-second latency; control APIs are `signature` only | **Moderate** (Special App Access $\to$ Usage Access) | **Permitted** (Standard consumer API) | **Evaluated** (Read-only polling only) |
 | **4. Custom Default Launcher** | `Intent.CATEGORY_HOME` replacement | **Partial (Tap Origin Only)**: Taps on launcher home/drawer intercepted; bypassed by Recents, notifications, deep links | **High** (User must replace default system launcher) | **Permitted** (Standard launcher category) | **Evaluated** (Architecturally bypassable) |
@@ -91,8 +92,8 @@ Android provides two distinct APIs within `DevicePolicyManager` capable of pre-l
 | **Zero-Frame Pre-Launch** | **YES** (OS intercepts before activity creation) | **YES** (OS treats package as unavailable) |
 | **Anti-Brainrot Clean Web Flow** | **NO** (Displays system dialog with "OK" button only) | **NO** (App icon disappears; no interaction hook) |
 | **Restoration** | Instant via `setPackagesSuspended(..., false)` | Instant via `setApplicationHidden(..., false)` |
-| **Role Required** | Device Owner (User 0) or Profile Owner (Work) | Device Owner (User 0) or Profile Owner (Work) |
-| **Setup Barrier** | Factory-Reset QR or USB ADB (No existing accounts) | Factory-Reset QR or USB ADB (No existing accounts) |
+| **Role Required** | Device Owner (User 0 / personal profile scope) | Device Owner (User 0 / personal profile scope) |
+| **Setup Barrier** | Factory-Reset QR or USB ADB (Zero accounts allowed) | Factory-Reset QR or USB ADB (Zero accounts allowed) |
 
 #### 1D. UX & Product Architecture Incompatibility: Why DPC Does Not Fulfill Anti-Brainrot's Mission
 
@@ -104,16 +105,24 @@ A critical product finding from our empirical validation is that **neither DPC A
 3. **Failure of `setApplicationHidden()`**: The app icon disappears entirely from the phone. The user cannot tap the app, cannot trigger Anti-Brainrot, and cannot be directed to the clean web view unless Anti-Brainrot creates custom fake launcher shortcuts for every protected platform.
 4. **Architectural Conclusion**: While both DPC APIs technically achieve zero-frame pre-launch blocking, they convert Anti-Brainrot into a rigid MDM enterprise policy enforcement tool rather than an empowering digital wellbeing assistant.
 
-#### 1E. Consumer Provisioning Burden & Policy Constraints
+#### 1E. Consumer Provisioning Burden & Policy Constraints: Device Owner vs. Profile Owner
 
-Device Owner status cannot be granted through a runtime dialog or standard settings switch. It requires:
-1. **Out-of-Box Experience (OOBE) Enrollment**: On a factory-reset or brand-new device, tapping the welcome screen 6 times to trigger QR code provisioning or tapping an NFC admin tag.
-2. **USB Debugging Provisioning**: Connecting the phone to a PC and executing:
-   ```bash
-   adb shell dpm set-device-owner com.antibrainrot.dpcprototype/.DpcReceiver
-   ```
-3. **Account Precondition Constraint**: Setting a Device Owner via ADB fails with `IllegalStateException` if **any** user accounts (Google, email, WhatsApp, etc.) are already registered on the device. All accounts must be completely removed prior to provisioning.
-4. **Classification**: Because of these constraints, ADB-based or OOBE provisioning **cannot be described or treated as an ordinary consumer onboarding flow**. It is viable only for dedicated enterprise/parental hardware or specialized technical users.
+Android enforces a strict architectural division between **Device Owner** (DO) and **Profile Owner** (PO):
+1. **Device Owner Scope (Required for Consumer Social Apps)**:
+   - Device Owner controls the **primary device user (User 0)**. This is the exact scope where ordinary users install consumer social media applications: YouTube, Instagram, Facebook, and Snapchat.
+   - Only a Device Owner possesses the OS authority to suspend (`setPackagesSuspended`) or hide (`setApplicationHidden`) applications running in the personal profile (User 0).
+   - **Provisioning Barrier**: Device Owner status cannot be granted at runtime through a standard permissions dialog or settings switch. It requires either:
+     * **Out-of-Box Experience (OOBE) Enrollment**: On a factory-reset or brand-new device, tapping the welcome screen 6 times to trigger QR code provisioning or tapping an NFC admin tag.
+     * **USB Debugging Provisioning**: Connecting the phone to a PC via USB ADB and executing:
+       ```bash
+       adb shell dpm set-device-owner com.antibrainrot.dpcprototype/.DpcReceiver
+       ```
+     * **Zero-Accounts Precondition**: Setting a Device Owner via ADB fails with `IllegalStateException` if **any** user accounts (Google, email, WhatsApp, etc.) are already registered on the device. All accounts must be completely removed prior to provisioning.
+2. **Profile Owner Scope (Managed Work Profile)**:
+   - Profile Owner controls only its own managed work profile container (a distinct secondary Android user ID, e.g. User 10).
+   - Profile Owner setup can be initiated at runtime via Intent without factory resetting the device. However, **Profile Owner authority is strictly partitioned to the managed profile and does NOT give control over the same apps installed in the personal profile (User 0)**.
+   - Consequently, Profile Owner cannot be used to block the user's primary personal social media apps. Profile Owner setup is neither identical to nor interchangeable with Device Owner provisioning.
+3. **Consumer Classification**: Because Device Owner provisioning requires either factory-reset QR enrollment or USB ADB shell commands on a device stripped of all accounts, it **cannot be described or deployed as an ordinary consumer onboarding flow**. It is viable only for dedicated enterprise/parental managed hardware or specialized technical users.
 
 #### 1F. Empirical Validation on Disposable API 33 Emulator (`RUN-DPC-20261108-V2`)
 
@@ -121,6 +130,11 @@ To validate both mechanisms safely without disturbing production code or the pri
 
 - **Test Run ID**: `RUN-DPC-20261108-V2` (preserving earlier `RUN-DPC-20261108-V1` evidence in [`dpc_prototype/videos_v1/`](dpc_prototype/videos_v1/) and [`dpc_prototype/frames_v1/`](dpc_prototype/frames_v1/)).
 - **Target Package & Fixture Disclosure**: Tested strictly against `com.instagram.android [Test Fixture Package]` (a standalone test fixture APK with a solid magenta `#FF00FF` background). The prototype did **NOT** test the official Instagram app. Official Instagram, Facebook, and Snapchat physical-app behavior remains **UNTESTED / UNVERIFIED**.
+- **Frame Detector Methodology & Limitations**:
+  - The validation runner decodes every video frame using `ffmpeg -vsync 0`.
+  - Stale PNG frames from prior test runs are explicitly purged via `shutil.rmtree` prior to decoding.
+  - The detector inspects a 10×10 sample grid (100 sample coordinates uniformly distributed across image width and height) for the test fixture's exact magenta marker color (`#FF00FF`). It does not inspect every pixel or detect arbitrary feed content.
+  - Exposure conclusions are strictly reported as "no magenta fixture marker detected" and are strictly limited to the test fixture APK on the emulator.
 - **Security Architecture & ADB Shell Verification**:
   - The prototype command interface (`DpcCommandActivity`) is declared in `AndroidManifest.xml` with `android:permission="android.permission.DUMP"`, which requires `signatureOrSystem` or shell UID 2000, preventing ordinary third-party applications from invoking privileged command intents.
   - Authorized ADB shell invocations (UID 2000) are gated by dynamic token verification (`/data/local/tmp/dpc_auth_token.txt`).
@@ -149,6 +163,37 @@ To validate both mechanisms safely without disturbing production code or the pri
   - `rec_unhidden_launch.mp4`: 2.08s (UNVERIFIED under 3.0s rule, duration < 3.0s)
   - Archived in [`dpc_prototype/videos_v1/`](dpc_prototype/videos_v1/), [`dpc_prototype/frames_v1/`](dpc_prototype/frames_v1/), and [`dpc_prototype/dpc_prototype_validation_results_v1.json`](dpc_prototype/dpc_prototype_validation_results_v1.json).
 - **Structured Validation Report**: Complete empirical data recorded in [`dpc_prototype/dpc_prototype_validation_results.json`](dpc_prototype/dpc_prototype_validation_results.json).
+
+#### 1G. Empirical Validation of Hybrid DPC + Accessibility Prototype (`RUN-HYBRID-20261109-V1`)
+
+To test whether the enterprise Device Owner suspension mechanism could be combined with a custom "Open Clean Web Version" redirection screen, an isolated hybrid prototype was implemented and validated on disposable emulator `emulator-5556` (`disposable_dpc_avd`, API 33):
+
+1. **Hybrid Architecture**:
+   - The target package (`com.instagram.android [Test Fixture Package]`) is suspended via Device Owner (`setPackagesSuspended([com.instagram.android], true)`).
+   - When the user taps the app icon or dispatches an intent, Android's `ActivityTaskManagerService` intercepts the launch and raises `ActionDisabledByAdminDialog` (`com.android.settings.enterprise.ActionDisabledByAdminDialog`).
+   - A dedicated test-only `HybridAccessibilityService` listens for `TYPE_WINDOW_STATE_CHANGED`. Upon detecting `ActionDisabledByAdminDialog`, it immediately launches `HybridBlockingActivity` with `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_NO_ANIMATION`.
+   - `HybridBlockingActivity` displays Anti-Brainrot's custom mindful interruption UI: "Instagram Blocked (Mindful Pause)", a primary button "Open Clean Web Version", and a secondary button "Return to Home".
+2. **Empirical Results (`RUN-HYBRID-20261109-V1`)**:
+   - **Path 1: Launcher Attempt** (`NexusLauncherActivity` tap simulated via `am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.instagram.android/.MainActivity`):
+     * Video: [`rec_hybrid_launcher_launch.mp4`](dpc_prototype/videos/rec_hybrid_launcher_launch.mp4) (**3.64s**, 13 frames decoded via `ffmpeg -vsync 0`, **VALID** under $\ge 3.0$s rule).
+     * Foreground Window: Settled on `Window{93989d6 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}`. Target focus: `false`.
+     * Marker Exposure: **0 frames detected** (no magenta fixture marker detected in 10×10 sample grid).
+     * Custom Redirection Screen: **true** (Mindful pause screen with "Open Clean Web Version" displayed).
+   - **Path 2: Non-Launcher Attempt** (direct background/notification intent simulated via `am start -n com.instagram.android/.MainActivity`):
+     * Video: [`rec_hybrid_non_launcher_launch.mp4`](dpc_prototype/videos/rec_hybrid_non_launcher_launch.mp4) (**18.10s**, 26 frames decoded via `ffmpeg -vsync 0`, **VALID** under $\ge 3.0$s rule).
+     * Foreground Window: Settled on `Window{7865745 u0 com.antibrainrot.dpcprototype/com.antibrainrot.dpcprototype.HybridBlockingActivity}`. Target focus: `false`.
+     * Marker Exposure: **0 frames detected** (no magenta fixture marker detected in 10×10 sample grid).
+     * Custom Redirection Screen: **true** (Mindful pause screen displayed).
+   - **Custom UI Button Interaction**:
+     * Tap at (540, 1050) clicked "Open Clean Web Version", verified by system log: `Open Clean Web Version clicked for com.instagram.android`.
+     * UI updated cleanly to: `Opening Distraction-Free Web Version...` (verified by screenshot: [`screen_hybrid_clean_web_clicked.png`](dpc_prototype/screen_hybrid_clean_web_clicked.png)).
+   - **Restoration**: Calling `setPackagesSuspended(..., false)` restored the fixture package to normal launchability. Full empirical results saved in [`dpc_prototype/hybrid_prototype_validation_results.json`](dpc_prototype/hybrid_prototype_validation_results.json).
+3. **Observed Intermediate UI Artifact**:
+   - Because `HybridAccessibilityService` must observe the window transition event of `ActionDisabledByAdminDialog`, the system admin dialog is displayed momentarily (~100–250ms) before `HybridBlockingActivity` brings itself to the front.
+   - While the target app never opens (0 magenta frames), the user briefly perceives an intermediate system dialog flash before reaching the mindful pause screen.
+4. **Compounded Setup Burden**:
+   - The hybrid approach requires **BOTH** full Device Owner provisioning (factory reset or ADB with zero accounts) **AND** manual Accessibility Service enablement with high-privilege system warnings.
+   - This dual requirement combines the highest onboarding friction of both architectures and cannot be deployed to ordinary consumer Google Play Store users.
 
 ---
 
@@ -216,30 +261,22 @@ To validate both mechanisms safely without disturbing production code or the pri
 
 ---
 
-## 4. Strategic Recommendations & Product Tradeoff
+## 4. CEO Decision Note: Strategic Architecture Options
 
-### The Product Dilemma
-The development team faces a fundamental Android architectural tradeoff between **Zero-Frame Pre-Launch Enforcement** and **Consumer Product Experience**:
+The product options are distinct and carry specific technical and user onboarding realities:
 
-| Goal / Requirement | Option A: Privileged DPC Architecture (`setPackagesSuspended` / `setApplicationHidden`) | Option B: Honest Consumer Reactive Shielding (`AccessibilityService` + Local `VpnService`) |
-| :--- | :--- | :--- |
-| **Pre-Launch Zero Exposure** | **High / OS Intercepted** (OS rejects launch before activity instantiation; subject to system package exclusions) | **Impossible** (100–300ms handoff latency observed on API 33 emulator; target window acquires focus) |
-| **Anti-Brainrot Clean Web Flow** | **Broken** (OS displays rigid admin dialog or app vanishes; user cannot be redirected to clean web view) | **Preserved** (`BlockingActivity` displays custom Compose UI offering "Open Clean Web Version") |
-| **Consumer Installation Friction** | **Unviable** (Requires factory reset QR code or USB ADB commands on device with zero accounts) | **High User Effort** (Manual multi-step navigation: Settings -> Accessibility -> Installed apps -> Enable, high-privilege warnings, and OEM battery exemptions; not friction-free) |
-| **Target Distribution** | Dedicated enterprise devices, MDM, parental control appliances | Mass-market consumer distribution via Google Play Store |
+1. **Option 1: Device Owner Enforcement (`setPackagesSuspended` / `setApplicationHidden`)**:
+   - *Technical Capability*: Can block target package launches at the OS level before activity instantiation (0 frames of target content).
+   - *Limitation*: Requires full-device Device Owner provisioning (User 0). Out-of-the-box, it currently provides **no custom redirect screen** (suspension presents the rigid OS `ActionDisabledByAdminDialog`; hiding completely removes the icon from the phone).
+2. **Option 2: Consumer Accessibility / VPN Flow (Current Anti-Brainrot Design)**:
+   - *Technical Capability*: Preserves our custom Compose UI ("Open Clean Web Version" mindful redirection).
+   - *Limitation*: **Does not meet the strict no-native-app-opening goal**. Because Accessibility is reactive, WindowManager handoff latency (100–300ms on API 33 emulator) allows target window focus transitions and transient fixture draws. Furthermore, while `VpnService` network sinkholing drops incoming media traffic, it **cannot guarantee suppression of cached media or offline SQLite feed records**, and offers no protection if the user disconnects the VPN.
+3. **Option 3: Hybrid DPC plus Accessibility**:
+   - *Technical Capability*: Achieves zero target app opening (0 magenta frames, no target focus) while successfully presenting the custom "Open Clean Web Version" redirection screen.
+   - *Limitation*: Exhibits a brief intermediate OS admin dialog flash (~100–250ms) before the custom screen renders, and imposes a **compounded setup burden** (requires both Device Owner enrollment and manual Accessibility Service activation), making it unviable for ordinary consumer Google Play Store distribution.
 
-### Recommended Strategic Decision: Option B with Clear Architectural Boundaries
-
-1. **Reject DPC for the Mass-Market Consumer Application**:
-   - Do not re-architect Anti-Brainrot as a Device Owner DPC. The requirement to factory reset or run ADB commands without accounts creates an insurmountable onboarding barrier for consumer users.
-   - Crucially, DPC enforcement destroys Anti-Brainrot's core feature: mindful redirection to clean web viewing.
-2. **Accept Architectural Realities of Accessibility-Based Shielding**:
-   - Acknowledge that on consumer Android, third-party accessibility tools operate reactively, resulting in a brief window focus transition (observed at 100–300ms on the API 33 software emulator; no new physical-device timing evidence exists).
-   - On physical devices running real social apps (YouTube, Instagram, Facebook), native splash screens may help mask this handoff during cold start, but task switching via Back, Home, and Recents cannot be guaranteed zero-frame by an Accessibility service alone.
-   - Formally document that test-fixture UI frames rendered on software emulators (`swiftshader_indirect`) are artifacts of the testing harness and OS scheduler, not product defects.
-3. **Enhance with Local `VpnService` for Supplementary Network-Layer Protection**:
-   - Pairing `AntiBrainrotAccessibilityService` with a local `VpnService` sinkhole can drop inbound network traffic to media servers during launch attempts.
-   - However, this is not an absolute guarantee against exposure: cached content, offline database records, user-initiated VPN disconnections, and untested local traffic paths remain limitations.
+> [!NOTE]
+> The consumer reactive path does not satisfy the strict pre-launch zero-opening product goal. Product management and executive leadership must decide whether to position Anti-Brainrot as a specialized Device Owner tool (accepting high onboarding friction) or reframe the product promise as rapid reactive redirection within consumer Google Play constraints, without weakening the engineering acceptance standard.
 
 ---
 

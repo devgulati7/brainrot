@@ -118,7 +118,6 @@ public class DpcCommandActivity extends Activity {
     private void emitResult(String resultStr) {
         Log.i(TAG, "[DPC_RESULT_START]\n" + resultStr + "[DPC_RESULT_END]");
 
-        // Write to external files dir accessible by shell
         try {
             File externalDir = getExternalFilesDir(null);
             if (externalDir != null) {

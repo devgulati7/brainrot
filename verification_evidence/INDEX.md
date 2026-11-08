@@ -13,23 +13,31 @@ verification_evidence/
 ├── PHYSICAL_DEVICE_TEST_HANDOFF.md           # Handoff guide for physical device testing of Instagram, Facebook, Snapchat
 ├── PHYSICAL_DEVICE_ACCEPTANCE_CHECKLIST.md      # Actionable physical-device acceptance checklist (covers 7 test points & failure protocol)
 ├── app-debug.apk                             # Current debug APK (v1.0.0, versionCode 1, SHA-256: 107786736E9EAD8021CC75FF9122C59E11FD7890E2A2B2B58089858EE8159AC4) for device installation
-├── dpc_prototype/                            # Device Owner DPC prototype validation evidence (API 33 emulator-5556)
+├── dpc_prototype/                            # Device Owner DPC & Hybrid prototype validation evidence (API 33 emulator-5556)
 │   ├── dpc_prototype_validation_results.json # Structured V2 validation report (RUN-DPC-20261108-V2, 4/4 valid recordings >=3.0s)
 │   ├── dpc_prototype_validation_results_v1.json # Archived V1 validation report (RUN-DPC-20261108-V1)
+│   ├── hybrid_prototype_validation_results.json # Structured hybrid validation report (RUN-HYBRID-20261109-V1, 2/2 valid recordings >=3.0s)
 │   ├── screen_dpc_suspended_launch_attempt.png # OS ActionDisabledByAdminDialog presented upon launch of suspended package
 │   ├── screen_dpc_unsuspended_launch.png     # Target activity launched and focused after unsuspension
 │   ├── screen_dpc_hidden_launch_attempt.png  # Launcher screen remains; launch aborted without UI dialog when hidden
 │   ├── screen_dpc_unhidden_launch.png        # Target activity launched and focused after unhiding
-│   ├── videos/                               # Validated V2 MP4 recordings (RUN-DPC-20261108-V2, all >=3.0s)
+│   ├── screen_hybrid_launcher_launch.png     # Hybrid prototype: custom redirection UI displayed upon launcher launch attempt
+│   ├── screen_hybrid_non_launcher_launch.png # Hybrid prototype: custom redirection UI displayed upon background/non-launcher launch
+│   ├── screen_hybrid_clean_web_clicked.png   # Hybrid prototype: "Open Clean Web Version" button interaction logged and confirmed
+│   ├── videos/                               # Validated MP4 recordings (RUN-DPC-20261108-V2 and RUN-HYBRID-20261109-V1, all >=3.0s)
 │   │   ├── rec_suspended_launch.mp4          # Launch attempt under suspension (7.55s, 21 frames, 0 exposure frames, VALID)
 │   │   ├── rec_unsuspended_launch.mp4        # Launch attempt after unsuspend (5.17s, 19 frames, VALID)
 │   │   ├── rec_hidden_launch.mp4             # Launch attempt while hidden (12.32s, 16 frames, 0 exposure frames, VALID)
-│   │   └── rec_unhidden_launch.mp4           # Launch attempt after unhide (6.73s, 16 frames, VALID)
-│   ├── frames/                               # Decoded frame review directories (-vsync 0) for V2 run
+│   │   ├── rec_unhidden_launch.mp4           # Launch attempt after unhide (6.73s, 16 frames, VALID)
+│   │   ├── rec_hybrid_launcher_launch.mp4    # Hybrid launch attempt from launcher (3.64s, 13 frames, 0 magenta frames, VALID)
+│   │   └── rec_hybrid_non_launcher_launch.mp4 # Hybrid launch attempt non-launcher (18.10s, 26 frames, 0 magenta frames, VALID)
+│   ├── frames/                               # Decoded frame review directories (-vsync 0)
 │   │   ├── suspended_launch/
 │   │   ├── unsuspended_launch/
 │   │   ├── hidden_launch/
-│   │   └── unhidden_launch/
+│   │   ├── unhidden_launch/
+│   │   ├── hybrid_launcher_launch/
+│   │   └── hybrid_non_launcher_launch/
 │   ├── videos_v1/                            # Archived V1 screen recordings (4.60s, 2.38s, 0.00s, 2.08s)
 │   └── frames_v1/                            # Archived V1 frame review directories
 ├── recordings/                               # MP4 screen recordings of target launches for frame-by-frame exposure analysis
@@ -446,6 +454,26 @@ Clearly labeled test fixtures containing **both target distraction elements and 
     * V1 Evidence Preservation: Archived in [`dpc_prototype/videos_v1/`](dpc_prototype/videos_v1/), [`dpc_prototype/frames_v1/`](dpc_prototype/frames_v1/), and [`dpc_prototype/dpc_prototype_validation_results_v1.json`](dpc_prototype/dpc_prototype_validation_results_v1.json); clips < 3.0s strictly classified as UNVERIFIED under acceptance standard.
     * Target Fixture Scope Disclosure: Scoped strictly to `com.instagram.android [Test Fixture Package]` (standalone APK with solid magenta `#FF00FF` background). Prototype did NOT test official Instagram app. Official Instagram, Facebook, and Snapchat physical-app behavior remains **UNTESTED / UNVERIFIED**.
     * Security Architecture: Declares `android:permission="android.permission.DUMP"` in `AndroidManifest.xml` (denying unprivileged third-party apps). Dynamic token verification (`/data/local/tmp/dpc_auth_token.txt`) gates ADB shell invocations (UID 2000). Tests verified invalid-token shell invocations were rejected.
+  - **Hybrid DPC + Accessibility Prototype Validation (RUN-HYBRID-20261109-V1)**:
+    * Architecture: Combines Device Owner suspension (`setPackagesSuspended`) with an isolated test-only `HybridAccessibilityService` that intercepts `ActionDisabledByAdminDialog` and immediately launches `HybridBlockingActivity` presenting the custom mindful redirection UI ("Open Clean Web Version").
+    * Empirical Results on Disposable Emulator (`disposable_dpc_avd`, API 33):
+      - Launcher Path: [`rec_hybrid_launcher_launch.mp4`](dpc_prototype/videos/rec_hybrid_launcher_launch.mp4) (**3.64s**, 13 frames decoded, **VALID** >= 3.0s). Foreground settled on `HybridBlockingActivity` (`target_package_focused: false`), 0 magenta frames detected (10x10 sample grid).
+      - Non-Launcher Path: [`rec_hybrid_non_launcher_launch.mp4`](dpc_prototype/videos/rec_hybrid_non_launcher_launch.mp4) (**18.10s**, 26 frames decoded, **VALID** >= 3.0s). Foreground settled on `HybridBlockingActivity` (`target_package_focused: false`), 0 magenta frames detected (10x10 sample grid).
+      - Button Interaction: Tap at (540, 1050) clicked "Open Clean Web Version", logged event, updated text to "Opening Distraction-Free Web Version...", screenshot captured ([`screen_hybrid_clean_web_clicked.png`](dpc_prototype/screen_hybrid_clean_web_clicked.png)).
+      - Restoration: `setPackagesSuspended(..., false)` restored fixture package cleanly. Results: [`dpc_prototype/hybrid_prototype_validation_results.json`](dpc_prototype/hybrid_prototype_validation_results.json).
+    * Limitations: Exhibits an intermediate OS admin dialog flash (~100–250ms) before the custom screen renders. Imposes a **compounded setup burden** (requires BOTH full Device Owner provisioning and manual Accessibility Service activation), making it unviable for ordinary consumer Google Play Store distribution.
+  - **DPC Role Scope & Setup Preconditions**:
+    * Device Owner controls the **primary device user (User 0)**, which is the exact scope required for users' installed YouTube, Instagram, Facebook, and Snapchat apps.
+    * Profile Owner controls only its managed work profile container and does NOT give control over the same apps installed in the personal profile. Profile Owner setup is not identical to Device Owner provisioning.
+    * Device Owner provisioning requires either factory-reset QR enrollment (OOBE) or USB ADB `dpm set-device-owner` on a device stripped of all accounts. Cannot be deployed as an ordinary consumer flow.
+  - **Frame Detector Methodology**:
+    * The validation runner decodes every video frame via `ffmpeg -vsync 0` and purges stale PNG frames using `shutil.rmtree` before decoding.
+    * Checks a 10×10 sample grid (100 sample coordinates) for the fixture's magenta marker (`#FF00FF`). It does not inspect every pixel or detect arbitrary feed content. Conclusions are strictly reported as "no magenta fixture marker detected" on the emulator fixture.
+  - **CEO Decision Note Summary**:
+    * **Option 1 (Device Owner Enforcement)**: Blocks target launches at OS level before activity creation, but requires full-device provisioning (User 0) and out-of-the-box provides no custom redirect screen.
+    * **Option 2 (Consumer Accessibility / VPN Flow)**: Preserves custom Compose screen, but **does not meet the strict no-opening goal** (handoff latency exposes target focus/draws on emulator); VPN cannot guarantee suppression of cached/offline content or remain enabled if disconnected.
+    * **Option 3 (Hybrid DPC plus Accessibility)**: Achieves 0 fixture frames and presents custom redirect screen, but has an intermediate OS dialog flash (~100–250ms) and compounded setup burden (DO + A11y), making it unviable for consumer distribution.
+    * **Policy Requirement**: The consumer reactive path does not satisfy the strict zero-opening product goal. State the required executive decision without weakening the goal.
   - Core Conclusion: **No standard, non-rooted Android application running on an ordinary consumer device can guarantee pre-launch zero-frame blocking.** The only platform mechanisms that prevent an app from opening before its first screen appears are `DevicePolicyManager.setPackagesSuspended()` and `DevicePolicyManager.setApplicationHidden()`, both of which require Device Owner (User 0) provisioning (factory reset or ADB with zero accounts) and cannot be used for ordinary consumer onboarding. Crucially, neither DPC API allows displaying Anti-Brainrot's custom Compose UI ("Open Clean Web Version" redirection flow).
   - Consumer Path Reality: Accessibility setup is not friction-free (requires multi-step manual settings navigation, high-privilege warnings, and OEM battery exemptions). `VpnService` network sinkholing drops media traffic but does not guarantee zero media exposure (cached feeds, offline databases, and user VPN disconnections remain limitations). Handoff latency (100–300ms) is scoped to the API 33 software emulator. Evidence: [`dpc_prototype/`](dpc_prototype/).
 

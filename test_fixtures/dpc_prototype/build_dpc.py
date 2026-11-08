@@ -20,7 +20,7 @@ def create_files():
     os.makedirs(os.path.join(DPC_DIR, "res", "xml"), exist_ok=True)
     os.makedirs(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype"), exist_ok=True)
 
-    # 1. Manifest with privileged permission protection
+    # 1. Manifest with privileged permission protection & hybrid components
     manifest = """<?xml version="1.0" encoding="utf-8"?>
 <!-- TEST-ONLY DPC PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -51,6 +51,25 @@ def create_files():
                 <action android:name="android.intent.action.MAIN" />
             </intent-filter>
         </activity>
+
+        <!-- Test-only hybrid blocking activity with Open Clean Web Version action -->
+        <activity
+            android:name=".HybridBlockingActivity"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:exported="true" />
+
+        <!-- Test-only hybrid accessibility service that detects ActionDisabledByAdminDialog -->
+        <service
+            android:name=".HybridAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
     </application>
 </manifest>
 """
@@ -66,7 +85,18 @@ def create_files():
     with open(os.path.join(DPC_DIR, "res", "xml", "device_admin.xml"), "w", encoding="utf-8") as f:
         f.write(device_admin)
 
-    # 3. DpcReceiver.java
+    # 3. accessibility_service_config.xml
+    a11y_config = """<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="0" />
+"""
+    with open(os.path.join(DPC_DIR, "res", "xml", "accessibility_service_config.xml"), "w", encoding="utf-8") as f:
+        f.write(a11y_config)
+
+    # 4. DpcReceiver.java
     dpc_receiver = """package com.antibrainrot.dpcprototype;
 
 // TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
@@ -88,7 +118,7 @@ public class DpcReceiver extends DeviceAdminReceiver {
     with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "DpcReceiver.java"), "w", encoding="utf-8") as f:
         f.write(dpc_receiver)
 
-    # 4. DpcCommandActivity.java
+    # 5. DpcCommandActivity.java
     dpc_activity = """package com.antibrainrot.dpcprototype;
 
 // TEST-ONLY PROTOTYPE: STRICTLY FOR EXPERIMENTAL VALIDATION. NOT FOR PRODUCTION USE.
@@ -209,7 +239,6 @@ public class DpcCommandActivity extends Activity {
     private void emitResult(String resultStr) {
         Log.i(TAG, "[DPC_RESULT_START]\\n" + resultStr + "[DPC_RESULT_END]");
 
-        // Write to external files dir accessible by shell
         try {
             File externalDir = getExternalFilesDir(null);
             if (externalDir != null) {
@@ -226,6 +255,187 @@ public class DpcCommandActivity extends Activity {
 """
     with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "DpcCommandActivity.java"), "w", encoding="utf-8") as f:
         f.write(dpc_activity)
+
+    # 6. HybridAccessibilityService.java
+    hybrid_a11y = """package com.antibrainrot.dpcprototype;
+
+import android.accessibilityservice.AccessibilityService;
+import android.content.Intent;
+import android.util.Log;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.List;
+
+public class HybridAccessibilityService extends AccessibilityService {
+    private static final String TAG = "HybridA11y";
+    private long lastTriggerTime = 0;
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+        if (event == null) return;
+        int eventType = event.getEventType();
+        if (eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
+            eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+            return;
+        }
+
+        CharSequence pkgName = event.getPackageName();
+        CharSequence className = event.getClassName();
+
+        boolean isSettings = pkgName != null && pkgName.toString().contains("settings");
+        boolean isAdminDialog = false;
+
+        if (className != null && className.toString().contains("ActionDisabledByAdminDialog")) {
+            isAdminDialog = true;
+        }
+
+        if (isSettings && !isAdminDialog) {
+            List<CharSequence> texts = event.getText();
+            if (texts != null) {
+                for (CharSequence text : texts) {
+                    if (text != null) {
+                        String t = text.toString().toLowerCase();
+                        if (t.contains("disabled by admin") || t.contains("can't open app") || t.contains("action disabled")) {
+                            isAdminDialog = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (isSettings && !isAdminDialog) {
+            AccessibilityNodeInfo root = getRootInActiveWindow();
+            if (root != null) {
+                List<AccessibilityNodeInfo> nodes = root.findAccessibilityNodeInfosByText("disabled");
+                if (nodes != null && !nodes.isEmpty()) {
+                    isAdminDialog = true;
+                }
+            }
+        }
+
+        if (isAdminDialog) {
+            long now = System.currentTimeMillis();
+            if (now - lastTriggerTime < 1500) {
+                return; // Debounce rapid triggers
+            }
+            lastTriggerTime = now;
+            Log.i(TAG, "ActionDisabledByAdminDialog DETECTED! Launching HybridBlockingActivity...");
+
+            Intent intent = new Intent(this, HybridBlockingActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+            intent.putExtra("target_package", "com.instagram.android");
+            startActivity(intent);
+        }
+    }
+
+    @Override
+    public void onInterrupt() {
+        Log.i(TAG, "HybridAccessibilityService interrupted");
+    }
+}
+"""
+    with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "HybridAccessibilityService.java"), "w", encoding="utf-8") as f:
+        f.write(hybrid_a11y)
+
+    # 7. HybridBlockingActivity.java
+    hybrid_blocking = """package com.antibrainrot.dpcprototype;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+public class HybridBlockingActivity extends Activity {
+    private static final String TAG = "HybridBlocking";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        final String targetPkg = getIntent() != null ? getIntent().getStringExtra("target_package") : "com.instagram.android";
+        Log.i(TAG, "HybridBlockingActivity displayed for: " + targetPkg);
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setBackgroundColor(0xFF1E1E2C);
+        layout.setGravity(Gravity.CENTER);
+        layout.setPadding(48, 48, 48, 48);
+
+        TextView title = new TextView(this);
+        title.setText("Instagram Blocked (Mindful Pause)");
+        title.setTextSize(22);
+        title.setTextColor(0xFFFFFFFF);
+        title.setGravity(Gravity.CENTER);
+        layout.addView(title);
+
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Anti-Brainrot Hybrid Shield Active\\nTake a deep breath before opening clean web.");
+        subtitle.setTextSize(16);
+        subtitle.setTextColor(0xFFCCCCCC);
+        subtitle.setGravity(Gravity.CENTER);
+        subtitle.setPadding(0, 24, 0, 48);
+        layout.addView(subtitle);
+
+        final TextView status = new TextView(this);
+        status.setText("Status: Redirection Shield In Front");
+        status.setTextSize(14);
+        status.setTextColor(0xFF4AE290);
+        status.setGravity(Gravity.CENTER);
+        status.setPadding(0, 0, 0, 36);
+        layout.addView(status);
+
+        Button btnCleanWeb = new Button(this);
+        btnCleanWeb.setText("Open Clean Web Version");
+        btnCleanWeb.setBackgroundColor(0xFF4A90E2);
+        btnCleanWeb.setTextColor(0xFFFFFFFF);
+        btnCleanWeb.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Log.i(TAG, "Open Clean Web Version clicked for " + targetPkg);
+                status.setText("Redirecting to Clean Web: https://www.instagram.com");
+            }
+        });
+        layout.addView(btnCleanWeb);
+
+        Button btnReturnHome = new Button(this);
+        btnReturnHome.setText("Return to Home");
+        btnReturnHome.setBackgroundColor(0xFF333344);
+        btnReturnHome.setTextColor(0xFFFFFFFF);
+        btnReturnHome.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Log.i(TAG, "Return to Home clicked");
+                Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+                homeIntent.addCategory(Intent.CATEGORY_HOME);
+                homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(homeIntent);
+                finishAndRemoveTask();
+            }
+        });
+        layout.addView(btnReturnHome);
+
+        setContentView(layout);
+    }
+
+    @Override
+    public void onBackPressed() {
+        Log.i(TAG, "Back pressed in HybridBlockingActivity");
+        Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+        homeIntent.addCategory(Intent.CATEGORY_HOME);
+        homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(homeIntent);
+        finishAndRemoveTask();
+    }
+}
+"""
+    with open(os.path.join(DPC_DIR, "src", "com", "antibrainrot", "dpcprototype", "HybridBlockingActivity.java"), "w", encoding="utf-8") as f:
+        f.write(hybrid_blocking)
 
 def build():
     create_files()
@@ -263,7 +473,9 @@ def build():
 
     java_files = [
         os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "DpcReceiver.java"),
-        os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "DpcCommandActivity.java")
+        os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "DpcCommandActivity.java"),
+        os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "HybridAccessibilityService.java"),
+        os.path.join(out_dir, "src", "com", "antibrainrot", "dpcprototype", "HybridBlockingActivity.java")
     ]
     cmd_javac = [
         JAVAC,
