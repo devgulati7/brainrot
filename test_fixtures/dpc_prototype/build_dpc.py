@@ -2,6 +2,7 @@ import os
 import subprocess
 import zipfile
 import shutil
+import time
 
 SDK = r"C:\Users\Hp\AppData\Local\Android\Sdk"
 BUILD_TOOLS = os.path.join(SDK, "build-tools", "30.0.3")
@@ -523,11 +524,13 @@ public class HybridBlockingActivity extends Activity {
                 FileWriter fw = new FileWriter(timingFile);
                 fw.write("DIALOG_DETECTED_MS: " + dialogDetectedElapsedMs + "\\n");
                 fw.write("ACTIVITY_ON_CREATE_MS: " + activityOnCreateMs + "\\n");
-                fw.write("FIRST_DRAW_MS: " + firstDrawMs + "\\n");
+                fw.write("PRE_DRAW_MS: " + preDrawMs + "\\n");
                 fw.write("FOCUS_GAINED_MS: " + focusGainedMs + "\\n");
-                long drawLatency = (firstDrawMs > 0 && dialogDetectedElapsedMs > 0) ? (firstDrawMs - dialogDetectedElapsedMs) : -1;
+                long onCreateLatency = (activityOnCreateMs > 0 && dialogDetectedElapsedMs > 0) ? (activityOnCreateMs - dialogDetectedElapsedMs) : -1;
+                long preDrawLatency = (preDrawMs > 0 && dialogDetectedElapsedMs > 0) ? (preDrawMs - dialogDetectedElapsedMs) : -1;
                 long focusLatency = (focusGainedMs > 0 && dialogDetectedElapsedMs > 0) ? (focusGainedMs - dialogDetectedElapsedMs) : -1;
-                fw.write("DRAW_LATENCY_MS: " + drawLatency + "\\n");
+                fw.write("ON_CREATE_LATENCY_MS: " + onCreateLatency + "\\n");
+                fw.write("PRE_DRAW_LATENCY_MS: " + preDrawLatency + "\\n");
                 fw.write("FOCUS_LATENCY_MS: " + focusLatency + "\\n");
                 fw.close();
             }
@@ -645,11 +648,17 @@ def build():
     subprocess.run(cmd_sign, check=True)
 
     # Clean intermediate build files
+    time.sleep(0.5)
     for p in [classes_dir, dex_dir, compiled_res_zip, base_apk, unaligned_apk, final_apk + ".idsig"]:
-        if os.path.isdir(p):
-            shutil.rmtree(p)
-        elif os.path.isfile(p):
-            os.remove(p)
+        for attempt in range(5):
+            try:
+                if os.path.isdir(p):
+                    shutil.rmtree(p, ignore_errors=True)
+                elif os.path.isfile(p):
+                    os.remove(p)
+                break
+            except Exception:
+                time.sleep(0.5)
 
     print(f"Successfully generated {final_apk}")
 

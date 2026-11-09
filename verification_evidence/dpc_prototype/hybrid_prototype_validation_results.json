@@ -42,9 +42,7 @@
       "FOCUS_GAINED_MS": 5132560,
       "ON_CREATE_LATENCY_MS": 270,
       "PRE_DRAW_LATENCY_MS": 3655,
-      "FOCUS_LATENCY_MS": 8534,
-      "FIRST_DRAW_MS": 5127681,
-      "DRAW_LATENCY_MS": 3655
+      "FOCUS_LATENCY_MS": 8534
     },
     "video_evidence": {
       "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_launcher_icon_tap.mp4",
@@ -79,9 +77,7 @@
       "FOCUS_GAINED_MS": 5184121,
       "ON_CREATE_LATENCY_MS": 1461,
       "PRE_DRAW_LATENCY_MS": 2428,
-      "FOCUS_LATENCY_MS": 3664,
-      "FIRST_DRAW_MS": 5182885,
-      "DRAW_LATENCY_MS": 2428
+      "FOCUS_LATENCY_MS": 3664
     },
     "video_evidence": {
       "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_notification_tap.mp4",
@@ -114,9 +110,7 @@
       "FOCUS_GAINED_MS": 5228966,
       "ON_CREATE_LATENCY_MS": 3583,
       "PRE_DRAW_LATENCY_MS": 5835,
-      "FOCUS_LATENCY_MS": 8100,
-      "FIRST_DRAW_MS": 5226701,
-      "DRAW_LATENCY_MS": 5835
+      "FOCUS_LATENCY_MS": 8100
     },
     "video_evidence": {
       "video_path": "verification_evidence/dpc_prototype/videos/rec_hybrid_launcher_simulation.mp4",

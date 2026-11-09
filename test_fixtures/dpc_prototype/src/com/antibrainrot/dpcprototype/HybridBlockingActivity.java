@@ -151,9 +151,6 @@ public class HybridBlockingActivity extends Activity {
                 fw.write("ON_CREATE_LATENCY_MS: " + onCreateLatency + "\n");
                 fw.write("PRE_DRAW_LATENCY_MS: " + preDrawLatency + "\n");
                 fw.write("FOCUS_LATENCY_MS: " + focusLatency + "\n");
-                // Compatibility aliases
-                fw.write("FIRST_DRAW_MS: " + preDrawMs + "\n");
-                fw.write("DRAW_LATENCY_MS: " + preDrawLatency + "\n");
                 fw.close();
             }
         } catch (IOException e) {

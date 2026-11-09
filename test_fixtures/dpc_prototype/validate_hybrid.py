@@ -584,17 +584,17 @@ def main():
         "measured_timing_metrics_summary": {
             "vector_1_launcher_icon_tap": {
                 "event_to_activity_create_ms": res_launcher_tap["measured_timing"].get("ON_CREATE_LATENCY_MS", "N/A"),
-                "event_to_pre_draw_callback_ms": res_launcher_tap["measured_timing"].get("PRE_DRAW_LATENCY_MS", res_launcher_tap["measured_timing"].get("DRAW_LATENCY_MS", "N/A")),
+                "event_to_pre_draw_callback_ms": res_launcher_tap["measured_timing"].get("PRE_DRAW_LATENCY_MS", "N/A"),
                 "event_to_window_focus_ms": res_launcher_tap["measured_timing"].get("FOCUS_LATENCY_MS", "N/A")
             },
             "vector_2_notification_tap": {
                 "event_to_activity_create_ms": res_notif_tap["measured_timing"].get("ON_CREATE_LATENCY_MS", "N/A"),
-                "event_to_pre_draw_callback_ms": res_notif_tap["measured_timing"].get("PRE_DRAW_LATENCY_MS", res_notif_tap["measured_timing"].get("DRAW_LATENCY_MS", "N/A")),
+                "event_to_pre_draw_callback_ms": res_notif_tap["measured_timing"].get("PRE_DRAW_LATENCY_MS", "N/A"),
                 "event_to_window_focus_ms": res_notif_tap["measured_timing"].get("FOCUS_LATENCY_MS", "N/A")
             },
             "vector_3_launcher_simulation": {
                 "event_to_activity_create_ms": res_sim["measured_timing"].get("ON_CREATE_LATENCY_MS", "N/A"),
-                "event_to_pre_draw_callback_ms": res_sim["measured_timing"].get("PRE_DRAW_LATENCY_MS", res_sim["measured_timing"].get("DRAW_LATENCY_MS", "N/A")),
+                "event_to_pre_draw_callback_ms": res_sim["measured_timing"].get("PRE_DRAW_LATENCY_MS", "N/A"),
                 "event_to_window_focus_ms": res_sim["measured_timing"].get("FOCUS_LATENCY_MS", "N/A")
             },
             "empirical_timing_determination": "Monotonic timestamps record the transition progression: accessibility-event delivery -> activity creation (270-3,583 ms) -> OnPreDrawListener pre-draw callback (2,428-5,835 ms) -> window focus change (3,664-8,534 ms) on the API 33 software rasterizer. Pre-draw occurs before physical frame presentation. Because the screenrecord video has variable framerate and lacks timestamped per-frame presentation metadata sufficient to resolve the exact physical display interval, the exact visual dialog-visible duration is reported as unknown. Only the instrumented monotonic clock timings are claimed."
