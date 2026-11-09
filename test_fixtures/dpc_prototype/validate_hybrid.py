@@ -581,19 +581,28 @@ def main():
         "production_browser_opened_on_clean_web_tap": is_prod_browser_in_front,
         "all_recordings_valid_under_3s_rule": all_videos_valid,
         "hybrid_technical_goal_achieved": hybrid_met_goal,
-        "measured_os_dialog_latency_summary": {
-            "vector_1_draw_latency_ms": res_launcher_tap["measured_timing"].get("DRAW_LATENCY_MS", "N/A"),
-            "vector_1_focus_latency_ms": res_launcher_tap["measured_timing"].get("FOCUS_LATENCY_MS", "N/A"),
-            "vector_2_draw_latency_ms": res_notif_tap["measured_timing"].get("DRAW_LATENCY_MS", "N/A"),
-            "vector_2_focus_latency_ms": res_notif_tap["measured_timing"].get("FOCUS_LATENCY_MS", "N/A"),
-            "vector_3_draw_latency_ms": res_sim["measured_timing"].get("DRAW_LATENCY_MS", "N/A"),
-            "vector_3_focus_latency_ms": res_sim["measured_timing"].get("FOCUS_LATENCY_MS", "N/A"),
-            "empirical_finding": "The intermediate OS admin dialog visible duration is measured via monotonic clock and video review at approximately 2.0 to 4.6 seconds on the emulator software rasterizer (swiftshader_indirect). It is NOT immediate and NOT 100-250ms."
+        "measured_timing_metrics_summary": {
+            "vector_1_launcher_icon_tap": {
+                "event_to_activity_create_ms": res_launcher_tap["measured_timing"].get("ON_CREATE_LATENCY_MS", "N/A"),
+                "event_to_pre_draw_callback_ms": res_launcher_tap["measured_timing"].get("PRE_DRAW_LATENCY_MS", res_launcher_tap["measured_timing"].get("DRAW_LATENCY_MS", "N/A")),
+                "event_to_window_focus_ms": res_launcher_tap["measured_timing"].get("FOCUS_LATENCY_MS", "N/A")
+            },
+            "vector_2_notification_tap": {
+                "event_to_activity_create_ms": res_notif_tap["measured_timing"].get("ON_CREATE_LATENCY_MS", "N/A"),
+                "event_to_pre_draw_callback_ms": res_notif_tap["measured_timing"].get("PRE_DRAW_LATENCY_MS", res_notif_tap["measured_timing"].get("DRAW_LATENCY_MS", "N/A")),
+                "event_to_window_focus_ms": res_notif_tap["measured_timing"].get("FOCUS_LATENCY_MS", "N/A")
+            },
+            "vector_3_launcher_simulation": {
+                "event_to_activity_create_ms": res_sim["measured_timing"].get("ON_CREATE_LATENCY_MS", "N/A"),
+                "event_to_pre_draw_callback_ms": res_sim["measured_timing"].get("PRE_DRAW_LATENCY_MS", res_sim["measured_timing"].get("DRAW_LATENCY_MS", "N/A")),
+                "event_to_window_focus_ms": res_sim["measured_timing"].get("FOCUS_LATENCY_MS", "N/A")
+            },
+            "empirical_timing_determination": "Monotonic timestamps record the transition progression: accessibility-event delivery -> activity creation (270-3,583 ms) -> OnPreDrawListener pre-draw callback (2,428-5,835 ms) -> window focus change (3,664-8,534 ms) on the API 33 software rasterizer. Pre-draw occurs before physical frame presentation. Because the screenrecord video has variable framerate and lacks timestamped per-frame presentation metadata sufficient to resolve the exact physical display interval, the exact visual dialog-visible duration is reported as unknown. Only the instrumented monotonic clock timings are claimed."
         },
         "critical_observations_and_tradeoffs": [
             "1. Zero Target App Exposure: The test fixture (com.instagram.android) never started, never gained focus, and 0 magenta frames were detected across launcher icon tap, notification PendingIntent tap, and launcher intent simulation.",
             "2. Production Browser Handoff: Tapping 'Open Clean Web Version' successfully launched com.antibrainrot.app.MainActivity with extra_open_platform='instagram' (an existing exported entry point requiring 0 production code changes), rendering the production browser screen. Live DOM content filtering remains pending physical hardware authenticated sessions (P-8).",
-            "3. Measured OS Dialog Interval: The intermediate ActionDisabledByAdminDialog is displayed for measured ~2.0-4.6 seconds on the emulator before HybridBlockingActivity renders on top.",
+            "3. Transition Timing Bounds: The intermediate ActionDisabledByAdminDialog triggers the pre-draw callback in 2,428-5,835 ms and window focus in 3,664-8,534 ms on the emulator software rasterizer. Because OnPreDrawListener executes before frame presentation and screenrecord does not supply high-rate frame presentation timestamps, the exact visual dialog display duration cannot be proven from video alone and is reported as unknown.",
             "4. Compounded Provisioning Barrier: The hybrid approach requires BOTH full Device Owner provisioning (User 0, factory reset or zero accounts via ADB) AND manual Accessibility Service enablement with high-privilege warnings. This high setup burden falls outside ordinary consumer install-and-enable onboarding."
         ]
     }

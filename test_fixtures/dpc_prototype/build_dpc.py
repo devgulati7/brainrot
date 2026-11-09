@@ -400,7 +400,7 @@ public class HybridBlockingActivity extends Activity {
     private static final String TAG = "HybridBlocking";
     private long dialogDetectedElapsedMs = 0;
     private long activityOnCreateMs = 0;
-    private long firstDrawMs = 0;
+    private long preDrawMs = 0;
     private long focusGainedMs = 0;
 
     @Override
@@ -489,14 +489,14 @@ public class HybridBlockingActivity extends Activity {
         setContentView(layout);
 
         layout.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-            private boolean drawn = false;
+            private boolean preDrawReported = false;
             @Override
             public boolean onPreDraw() {
-                if (!drawn) {
-                    drawn = true;
-                    firstDrawMs = SystemClock.elapsedRealtime();
-                    long transitionMs = dialogDetectedElapsedMs > 0 ? (firstDrawMs - dialogDetectedElapsedMs) : -1;
-                    Log.i("HYBRID_TIMING", "BLOCKER_FIRST_FRAME_DRAWN: elapsedRealtimeMs=" + firstDrawMs + " transitionLatencyMs=" + transitionMs);
+                if (!preDrawReported) {
+                    preDrawReported = true;
+                    preDrawMs = SystemClock.elapsedRealtime();
+                    long preDrawLatencyMs = dialogDetectedElapsedMs > 0 ? (preDrawMs - dialogDetectedElapsedMs) : -1;
+                    Log.i("HYBRID_TIMING", "BLOCKER_PRE_DRAW_CALLBACK: elapsedRealtimeMs=" + preDrawMs + " preDrawLatencyMs=" + preDrawLatencyMs);
                     saveTiming();
                 }
                 return true;
