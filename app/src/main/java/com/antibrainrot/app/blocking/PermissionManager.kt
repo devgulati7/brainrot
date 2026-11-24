@@ -25,10 +25,14 @@ object PermissionManager {
     }
 
     fun isAccessibilityServiceEnabled(context: Context, serviceClass: Class<*>): Boolean {
+        if (isAccessibilityServiceRunning()) return true
         val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return false
         val enabledServices = am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
         val expectedId = "${context.packageName}/${serviceClass.name}"
-        return enabledServices.any { it.id.equals(expectedId, ignoreCase = true) }
+        return enabledServices.any {
+            it.id.equals(expectedId, ignoreCase = true) ||
+            it.id.contains(serviceClass.simpleName, ignoreCase = true)
+        }
     }
 
     fun getAccessibilitySettingsIntent(): Intent {
