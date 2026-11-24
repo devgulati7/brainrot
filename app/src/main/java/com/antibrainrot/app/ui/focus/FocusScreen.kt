@@ -45,18 +45,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.antibrainrot.app.ui.theme.BlueBorder
 import com.antibrainrot.app.ui.theme.BlueContainer
-import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.InkSecondary
+import com.antibrainrot.app.ui.theme.BrandSky
+import com.antibrainrot.app.ui.theme.CanvasSlate
 import com.antibrainrot.app.ui.theme.LineDivider
-import com.antibrainrot.app.ui.theme.OnPrimaryBlue
-import com.antibrainrot.app.ui.theme.PrimaryBlue
-import com.antibrainrot.app.ui.theme.RustMuted
+import com.antibrainrot.app.ui.theme.Slate400
+import com.antibrainrot.app.ui.theme.Slate500
+import com.antibrainrot.app.ui.theme.Slate700
+import com.antibrainrot.app.ui.theme.Slate900
+import com.antibrainrot.app.ui.theme.StatusGreenBg
+import com.antibrainrot.app.ui.theme.StatusGreenBorder
+import com.antibrainrot.app.ui.theme.StatusGreenText
+import com.antibrainrot.app.ui.theme.StatusRedBg
+import com.antibrainrot.app.ui.theme.StatusRedBorder
+import com.antibrainrot.app.ui.theme.StatusRedText
 import com.antibrainrot.app.ui.theme.SurfaceClean
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,10 +81,10 @@ fun FocusScreen(
                     Text(
                         text = "Focus Session",
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 17.sp
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900
                     )
                 },
                 navigationIcon = {
@@ -85,29 +92,29 @@ fun FocusScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Back",
-                            tint = InkPrimary
+                            tint = Slate900
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasWarm)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasSlate)
             )
         },
-        containerColor = CanvasWarm
+        containerColor = CanvasSlate
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            // Focus Circle Display
+            // Focus Circle Display (Minimal, restrained, crisp typography)
             Box(
                 modifier = Modifier
-                    .size(180.dp)
+                    .size(190.dp)
                     .background(
                         color = if (state.isFocusActive) BlueContainer else SurfaceClean,
                         shape = CircleShape
@@ -123,10 +130,10 @@ fun FocusScreen(
                     Icon(
                         imageVector = if (state.isFocusActive) Icons.Default.Shield else Icons.Default.HourglassBottom,
                         contentDescription = null,
-                        tint = if (state.isFocusActive) PrimaryBlue else InkSecondary,
-                        modifier = Modifier.size(24.dp)
+                        tint = if (state.isFocusActive) BrandSky else Slate500,
+                        modifier = Modifier.size(26.dp)
                     )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = if (state.isFocusActive) {
                             val totalSeconds = state.remainingMillis / 1000
@@ -137,42 +144,74 @@ fun FocusScreen(
                             "${state.selectedDurationMinutes}:00"
                         },
                         style = MaterialTheme.typography.displayMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 34.sp
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 36.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900
                     )
-                    Spacer(modifier = Modifier.height(3.dp))
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = if (state.isFocusActive) "Focus session active" else "Ready to focus",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                        color = if (state.isFocusActive) PrimaryBlue else InkSecondary
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        ),
+                        color = if (state.isFocusActive) BrandSky else Slate500
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             // Duration selector buttons or Active session card
             if (!state.isFocusActive) {
-                Text(
-                    text = "Select Session Duration",
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp
-                    ),
-                    color = InkPrimary
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                    val durations = listOf(15, 25, 45, 60)
-                    if (maxWidth < 340.dp) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = "Select Session Duration",
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp
+                        ),
+                        color = Slate900
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                        val durations = listOf(15, 25, 45, 60)
+                        if (maxWidth < 340.dp) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    durations.take(2).forEach { mins ->
+                                        DurationChoiceChip(
+                                            mins = mins,
+                                            isSelected = state.selectedDurationMinutes == mins,
+                                            onSelect = { viewModel.setDuration(mins) },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    durations.drop(2).forEach { mins ->
+                                        DurationChoiceChip(
+                                            mins = mins,
+                                            isSelected = state.selectedDurationMinutes == mins,
+                                            onSelect = { viewModel.setDuration(mins) },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                durations.take(2).forEach { mins ->
+                                durations.forEach { mins ->
                                     DurationChoiceChip(
                                         mins = mins,
                                         isSelected = state.selectedDurationMinutes == mins,
@@ -180,33 +219,6 @@ fun FocusScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                 }
-                            }
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                durations.drop(2).forEach { mins ->
-                                    DurationChoiceChip(
-                                        mins = mins,
-                                        isSelected = state.selectedDurationMinutes == mins,
-                                        onSelect = { viewModel.setDuration(mins) },
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                }
-                            }
-                        }
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            durations.forEach { mins ->
-                                DurationChoiceChip(
-                                    mins = mins,
-                                    isSelected = state.selectedDurationMinutes == mins,
-                                    onSelect = { viewModel.setDuration(mins) },
-                                    modifier = Modifier.weight(1f)
-                                )
                             }
                         }
                     }
@@ -215,74 +227,76 @@ fun FocusScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, BlueBorder, RoundedCornerShape(12.dp)),
+                        .border(1.dp, LineDivider, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
                     Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier = Modifier.padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = PrimaryBlue,
-                                modifier = Modifier.size(15.dp)
+                                tint = StatusGreenText,
+                                modifier = Modifier.size(16.dp)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = "Covered distraction apps redirected",
-                                color = InkPrimary,
-                                fontSize = 12.5.sp
+                                color = Slate700,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Medium
                             )
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = PrimaryBlue,
-                                modifier = Modifier.size(15.dp)
+                                tint = StatusGreenText,
+                                modifier = Modifier.size(16.dp)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(10.dp))
                             Text(
                                 text = "Shorts, Reels, and algorithmic feeds filtered",
-                                color = InkPrimary,
-                                fontSize = 12.5.sp
+                                color = Slate700,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Medium
                             )
                         }
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-            // Action Button (Touch height >= 48.dp)
+            // Action Button (52dp height, 16dp radius, ergonomic touch target)
             if (state.isFocusActive) {
                 OutlinedButton(
                     onClick = { viewModel.stopSession() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
-                    shape = RoundedCornerShape(10.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
+                        .height(52.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, StatusRedBorder),
                     colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = SurfaceClean,
-                        contentColor = InkPrimary
+                        containerColor = StatusRedBg,
+                        contentColor = StatusRedText
                     )
                 ) {
                     Icon(
                         imageVector = Icons.Default.Stop,
                         contentDescription = null,
-                        tint = RustMuted,
-                        modifier = Modifier.size(16.dp)
+                        tint = StatusRedText,
+                        modifier = Modifier.size(18.dp)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "End Focus Session",
-                        color = InkPrimary,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 13.5.sp
+                        color = StatusRedText,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
                     )
                 }
             } else {
@@ -290,25 +304,25 @@ fun FocusScreen(
                     onClick = { viewModel.startSession() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp),
+                        .height(52.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = PrimaryBlue,
-                        contentColor = OnPrimaryBlue
+                        containerColor = BrandSky,
+                        contentColor = Color.White
                     ),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.PlayArrow,
                         contentDescription = null,
-                        tint = OnPrimaryBlue,
-                        modifier = Modifier.size(16.dp)
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "Start Focus Session",
-                        color = OnPrimaryBlue,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.5.sp
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
                     )
                 }
             }
@@ -325,22 +339,22 @@ private fun DurationChoiceChip(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(14.dp))
             .background(if (isSelected) BlueContainer else SurfaceClean)
             .border(
-                width = 1.dp,
-                color = if (isSelected) PrimaryBlue else LineDivider,
-                shape = RoundedCornerShape(10.dp)
+                width = if (isSelected) 1.5.dp else 1.dp,
+                color = if (isSelected) BrandSky else LineDivider,
+                shape = RoundedCornerShape(14.dp)
             )
             .clickable(onClick = onSelect)
-            .padding(vertical = 11.dp),
+            .padding(vertical = 13.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = "${mins}m",
-            color = if (isSelected) PrimaryBlue else InkSecondary,
-            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-            fontSize = 13.sp
+            color = if (isSelected) BrandSky else Slate700,
+            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+            fontSize = 14.sp
         )
     }
 }

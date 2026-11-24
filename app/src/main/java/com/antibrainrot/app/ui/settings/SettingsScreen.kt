@@ -68,19 +68,22 @@ import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
 import com.antibrainrot.app.ui.theme.BlueBorder
 import com.antibrainrot.app.ui.theme.BlueContainer
-import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.EvergreenPrimary
-import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.InkSecondary
-import com.antibrainrot.app.ui.theme.InkTertiary
+import com.antibrainrot.app.ui.theme.BrandSky
+import com.antibrainrot.app.ui.theme.CanvasSlate
 import com.antibrainrot.app.ui.theme.LineDivider
-import com.antibrainrot.app.ui.theme.OchreAlert
-import com.antibrainrot.app.ui.theme.OchreTint
-import com.antibrainrot.app.ui.theme.PrimaryBlue
-import com.antibrainrot.app.ui.theme.RustMuted
-import com.antibrainrot.app.ui.theme.RustTint
-import com.antibrainrot.app.ui.theme.SageLine
-import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.Slate400
+import com.antibrainrot.app.ui.theme.Slate500
+import com.antibrainrot.app.ui.theme.Slate700
+import com.antibrainrot.app.ui.theme.Slate900
+import com.antibrainrot.app.ui.theme.StatusAmberBg
+import com.antibrainrot.app.ui.theme.StatusAmberBorder
+import com.antibrainrot.app.ui.theme.StatusAmberText
+import com.antibrainrot.app.ui.theme.StatusGreenBg
+import com.antibrainrot.app.ui.theme.StatusGreenBorder
+import com.antibrainrot.app.ui.theme.StatusGreenText
+import com.antibrainrot.app.ui.theme.StatusRedBg
+import com.antibrainrot.app.ui.theme.StatusRedBorder
+import com.antibrainrot.app.ui.theme.StatusRedText
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
@@ -97,21 +100,26 @@ private val COVERED_PLATFORMS = listOf(
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     onNavigateBack: () -> Unit,
-    onNavigateToPermissions: () -> Unit = {}
+    onNavigateToPermissions: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    var showClearDialog by remember { mutableStateOf(false) }
 
     var isA11yActive by remember {
         mutableStateOf(PermissionManager.isAccessibilityServiceEnabled(context, AntiBrainrotAccessibilityService::class.java))
     }
+    var hasUsageStats by remember {
+        mutableStateOf(PermissionManager.hasUsageStatsPermission(context))
+    }
+    var showClearDialog by remember { mutableStateOf(false) }
 
+    // Re-check permissions when returning from system settings screens
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 isA11yActive = PermissionManager.isAccessibilityServiceEnabled(context, AntiBrainrotAccessibilityService::class.java)
+                hasUsageStats = PermissionManager.hasUsageStatsPermission(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -127,10 +135,10 @@ fun SettingsScreen(
                     Text(
                         text = "Settings",
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 17.sp
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900
                     )
                 },
                 navigationIcon = {
@@ -138,26 +146,23 @@ fun SettingsScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Back",
-                            tint = InkPrimary
+                            tint = Slate900
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasWarm)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasSlate)
             )
         },
-        containerColor = CanvasWarm
+        containerColor = CanvasSlate
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-
-            // ==========================================
-            // GROUP 1: App Redirection
-            // ==========================================
+            // SECTION 1: NATIVE APP REDIRECTION (Master Switch + Covered Apps)
             item {
                 SettingsSectionHeader(
                     title = "App Redirection",
@@ -169,12 +174,12 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                        .border(1.dp, LineDivider, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        // Master Switch
+                    Column(modifier = Modifier.padding(18.dp)) {
+                        // Master Redirection Switch
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -184,16 +189,16 @@ fun SettingsScreen(
                                 Text(
                                     text = "Redirect Distraction Apps",
                                     style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 14.5.sp
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 15.sp
                                     ),
-                                    color = InkPrimary
+                                    color = Slate900
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = "Opens covered apps through your clean web experience",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                                    color = InkSecondary
+                                    color = Slate700
                                 )
                             }
                             Switch(
@@ -201,46 +206,31 @@ fun SettingsScreen(
                                 onCheckedChange = { viewModel.toggleGlobalAppBlocking(it) },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = if (isA11yActive) PrimaryBlue else OchreAlert,
-                                    uncheckedThumbColor = InkTertiary,
+                                    checkedTrackColor = BrandSky,
+                                    uncheckedThumbColor = Slate400,
                                     uncheckedTrackColor = SurfaceSubtle
                                 )
                             )
                         }
 
-                        Divider(modifier = Modifier.padding(vertical = 11.dp), color = LineDivider)
+                        Divider(modifier = Modifier.padding(vertical = 12.dp), color = LineDivider)
 
                         // Covered Apps Header
                         Text(
                             text = "Covered Apps",
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 11.5.sp
                             ),
-                            color = InkSecondary
+                            color = Slate500
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         val isBlockingEnabled = state.preferences.isAppBlockingEnabled
-                        val badgeText = when {
-                            !isBlockingEnabled -> "Paused"
-                            isA11yActive -> "Protected"
-                            else -> "Setup needed"
-                        }
-                        val badgeTextColor = when {
-                            !isBlockingEnabled -> InkSecondary
-                            isA11yActive -> PrimaryBlue
-                            else -> OchreAlert
-                        }
-                        val badgeBgColor = when {
-                            !isBlockingEnabled -> SurfaceSubtle
-                            isA11yActive -> BlueContainer
-                            else -> OchreTint
-                        }
-                        val badgeBorderColor = when {
-                            !isBlockingEnabled -> LineDivider
-                            isA11yActive -> BlueBorder
-                            else -> LineDivider
+                        val badgeInfo = when {
+                            !isBlockingEnabled -> SettingsBadgeInfo("Paused", Slate500, SurfaceSubtle, LineDivider, Slate400)
+                            isA11yActive -> SettingsBadgeInfo("Protected", StatusGreenText, StatusGreenBg, StatusGreenBorder, StatusGreenText)
+                            else -> SettingsBadgeInfo("Setup needed", StatusAmberText, StatusAmberBg, StatusAmberBorder, StatusAmberText)
                         }
 
                         COVERED_PLATFORMS.forEach { platformId ->
@@ -248,58 +238,73 @@ fun SettingsScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 4.5.dp),
+                                    .padding(vertical = 6.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Box(
                                         modifier = Modifier
-                                            .size(24.dp)
-                                            .background(SurfaceSubtle, CircleShape),
+                                            .size(30.dp)
+                                            .background(BlueContainer, CircleShape)
+                                            .border(1.dp, BlueBorder, CircleShape),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
                                             text = meta.displayName.take(1),
                                             style = MaterialTheme.typography.labelSmall.copy(
                                                 fontWeight = FontWeight.Bold,
-                                                fontSize = 11.sp
+                                                fontSize = 12.sp
                                             ),
-                                            color = InkPrimary
+                                            color = BrandSky
                                         )
                                     }
-                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Spacer(modifier = Modifier.width(10.dp))
                                     Text(
                                         text = meta.displayName,
                                         style = MaterialTheme.typography.bodyMedium.copy(
-                                            fontWeight = FontWeight.Medium,
-                                            fontSize = 13.5.sp
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontSize = 14.sp
                                         ),
-                                        color = InkPrimary
+                                        color = Slate900
                                     )
                                 }
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = badgeBgColor,
-                                    border = androidx.compose.foundation.BorderStroke(1.dp, badgeBorderColor)
+                                    shape = RoundedCornerShape(9999.dp),
+                                    color = badgeInfo.bgColor,
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, badgeInfo.borderColor)
                                 ) {
-                                    Text(
-                                        text = badgeText,
-                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                                        color = badgeTextColor
-                                    )
+                                    Row(
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.5.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(6.dp)
+                                                .background(badgeInfo.dotColor, CircleShape)
+                                        )
+                                        Text(
+                                            text = badgeInfo.label,
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                fontSize = 10.5.sp,
+                                                fontWeight = FontWeight.Bold
+                                            ),
+                                            color = badgeInfo.textColor
+                                        )
+                                    }
                                 }
                             }
                         }
 
-                        Divider(modifier = Modifier.padding(vertical = 11.dp), color = LineDivider)
+                        Divider(modifier = Modifier.padding(vertical = 12.dp), color = LineDivider)
 
-                        // Permission Status Link
+                        // Accessibility Permission Row
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable(onClick = onNavigateToPermissions),
+                                .clickable(onClick = onNavigateToPermissions)
+                                .padding(vertical = 4.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -307,31 +312,29 @@ fun SettingsScreen(
                                 Text(
                                     text = "Accessibility Permission",
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontWeight = FontWeight.Medium,
+                                        fontWeight = FontWeight.SemiBold,
                                         fontSize = 13.5.sp
                                     ),
-                                    color = InkPrimary
+                                    color = Slate900
                                 )
                                 Text(
-                                    text = if (isA11yActive) "Active • Real-time detection operational" else "Action needed • Tap to open guided setup",
+                                    text = if (isA11yActive) "Enabled · Ready to detect and redirect" else "Action needed · Tap to open guided setup",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                                    color = if (isA11yActive) PrimaryBlue else OchreAlert
+                                    color = if (isA11yActive) StatusGreenText else StatusAmberText
                                 )
                             }
                             Icon(
                                 imageVector = Icons.Default.ArrowForward,
-                                contentDescription = "Setup",
-                                tint = InkTertiary,
-                                modifier = Modifier.size(15.dp)
+                                contentDescription = null,
+                                tint = if (isA11yActive) Slate500 else StatusAmberText,
+                                modifier = Modifier.size(16.dp)
                             )
                         }
                     }
                 }
             }
 
-            // ==========================================
-            // GROUP 2: Filtered Browsing
-            // ==========================================
+            // SECTION 2: FILTERED IN-APP BROWSING
             item {
                 SettingsSectionHeader(
                     title = "Filtered Browsing",
@@ -343,11 +346,11 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                        .border(1.dp, LineDivider, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
+                    Column(modifier = Modifier.padding(18.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -357,16 +360,16 @@ fun SettingsScreen(
                                 Text(
                                     text = "Global Feed Filtering",
                                     style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.SemiBold,
+                                        fontWeight = FontWeight.Bold,
                                         fontSize = 14.5.sp
                                     ),
-                                    color = InkPrimary
+                                    color = Slate900
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = "Strip infinite feeds and algorithmic reels",
                                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                                    color = InkSecondary
+                                    color = Slate700
                                 )
                             }
                             Switch(
@@ -374,34 +377,32 @@ fun SettingsScreen(
                                 onCheckedChange = { viewModel.toggleGlobalFiltering(it) },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = EvergreenPrimary,
-                                    uncheckedThumbColor = InkTertiary,
+                                    checkedTrackColor = BrandSky,
+                                    uncheckedThumbColor = Slate400,
                                     uncheckedTrackColor = SurfaceSubtle
                                 )
                             )
                         }
 
-                        Divider(modifier = Modifier.padding(vertical = 11.dp), color = LineDivider)
+                        Divider(modifier = Modifier.padding(vertical = 12.dp), color = LineDivider)
 
                         Text(
                             text = "Platform Filter Rules",
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 fontSize = 11.5.sp
                             ),
-                            color = InkSecondary
+                            color = Slate500
                         )
                         Spacer(modifier = Modifier.height(6.dp))
 
                         COVERED_PLATFORMS.forEach { platformId ->
                             val meta = PlatformMeta.forId(platformId)
-                            val config = state.configs[platformId]
-                            val isEnabled = config?.filteringEnabled ?: true
-
+                            val isFilterEnabled = state.configs[platformId]?.filteringEnabled ?: true
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 4.dp),
+                                    .padding(vertical = 6.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -409,25 +410,24 @@ fun SettingsScreen(
                                     Text(
                                         text = meta.displayName,
                                         style = MaterialTheme.typography.bodyMedium.copy(
-                                            fontWeight = FontWeight.Medium,
+                                            fontWeight = FontWeight.SemiBold,
                                             fontSize = 13.5.sp
                                         ),
-                                        color = InkPrimary
+                                        color = Slate900
                                     )
                                     Text(
-                                        text = "Filter out ${meta.shortFormFeedName}",
-                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                                        color = InkSecondary
+                                        text = "Filter out ${meta.displayName} ${if (platformId == PlatformId.YOUTUBE) "Shorts" else "Reels"}",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                                        color = Slate500
                                     )
                                 }
                                 Switch(
-                                    checked = isEnabled,
+                                    checked = isFilterEnabled,
                                     onCheckedChange = { viewModel.togglePlatformFiltering(platformId, it) },
-                                    enabled = state.preferences.isGlobalFilteringEnabled,
                                     colors = SwitchDefaults.colors(
                                         checkedThumbColor = Color.White,
-                                        checkedTrackColor = EvergreenPrimary,
-                                        uncheckedThumbColor = InkTertiary,
+                                        checkedTrackColor = BrandSky,
+                                        uncheckedThumbColor = Slate400,
                                         uncheckedTrackColor = SurfaceSubtle
                                     )
                                 )
@@ -437,13 +437,11 @@ fun SettingsScreen(
                 }
             }
 
-            // ==========================================
-            // GROUP 3: Your Data & Privacy
-            // ==========================================
+            // SECTION 3: FOCUS & WELLBEING (Secondary)
             item {
                 SettingsSectionHeader(
-                    title = "Your Data & Privacy",
-                    subtitle = "100% on-device local storage and privacy commitments"
+                    title = "Focus & Wellbeing",
+                    subtitle = "Session defaults and device usage records (Independent of redirection)"
                 )
             }
 
@@ -451,165 +449,83 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                        .border(1.dp, LineDivider, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(26.dp)
-                                    .background(SageTint, CircleShape),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Security,
-                                    contentDescription = null,
-                                    tint = EvergreenPrimary,
-                                    modifier = Modifier.size(15.dp)
+                    Column(modifier = Modifier.padding(18.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Default Focus Duration",
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 13.5.sp
+                                    ),
+                                    color = Slate900
+                                )
+                                Text(
+                                    text = "${state.preferences.focusSessionDurationMinutes} minutes per session",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                                    color = Slate500
                                 )
                             }
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = "100% On-Device & Private",
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 14.5.sp
-                                ),
-                                color = InkPrimary
+                            Icon(
+                                imageVector = Icons.Default.HourglassBottom,
+                                contentDescription = null,
+                                tint = BrandSky,
+                                modifier = Modifier.size(18.dp)
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text(
-                            text = "Anti-Brainrot does not transmit your passwords, account credentials, browsing history, or page contents to any remote server. All filtering and detection happens strictly inside your local device.",
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 12.5.sp,
-                                lineHeight = 18.sp
-                            ),
-                            color = InkSecondary
+                        Slider(
+                            value = state.preferences.focusSessionDurationMinutes.toFloat(),
+                            onValueChange = { viewModel.setFocusDuration(it.toInt()) },
+                            valueRange = 5f..120f,
+                            steps = 22,
+                            modifier = Modifier.padding(top = 8.dp),
+                            colors = SliderDefaults.colors(
+                                thumbColor = BrandSky,
+                                activeTrackColor = BrandSky,
+                                inactiveTrackColor = LineDivider
+                            )
                         )
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Divider(modifier = Modifier.padding(vertical = 12.dp), color = LineDivider)
 
-                        OutlinedButton(
-                            onClick = { showClearDialog = true },
-                            modifier = Modifier.fillMaxWidth().height(40.dp),
-                            shape = RoundedCornerShape(10.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { showClearDialog = true }
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Clear Local Usage History",
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 13.5.sp
+                                    ),
+                                    color = StatusRedText
+                                )
+                                Text(
+                                    text = "Resets local minutes and distraction records",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                                    color = Slate500
+                                )
+                            }
                             Icon(
                                 imageVector = Icons.Default.Delete,
                                 contentDescription = null,
-                                tint = InkSecondary,
-                                modifier = Modifier.size(14.dp)
+                                tint = StatusRedText,
+                                modifier = Modifier.size(16.dp)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "Clear Stored Local Usage History",
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 12.5.sp
-                                ),
-                                color = InkPrimary
-                            )
-                        }
-                    }
-                }
-            }
-
-            // ==========================================
-            // GROUP 4: Diagnostic Limits (Awareness)
-            // ==========================================
-            item {
-                SettingsSectionHeader(
-                    title = "Awareness Thresholds",
-                    subtitle = "Diagnostic limits for personal awareness — does not affect app redirection"
-                )
-            }
-
-            item {
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(26.dp)
-                                    .background(SurfaceSubtle, CircleShape),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.HourglassBottom,
-                                    contentDescription = null,
-                                    tint = InkSecondary,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Column {
-                                Text(
-                                    text = "Daily Platform Thresholds",
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 14.5.sp
-                                    ),
-                                    color = InkPrimary
-                                )
-                                Text(
-                                    text = "Diagnostic limits for personal awareness only",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                                    color = InkSecondary
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        COVERED_PLATFORMS.forEach { platformId ->
-                            val meta = PlatformMeta.forId(platformId)
-                            val config = state.configs[platformId]
-                            val limit = config?.dailyLimitMinutes ?: 45
-
-                            Column(modifier = Modifier.padding(vertical = 3.dp)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Text(
-                                        text = meta.displayName,
-                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
-                                        color = InkPrimary
-                                    )
-                                    Text(
-                                        text = "$limit min/day",
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontSize = 12.sp
-                                        ),
-                                        color = EvergreenPrimary
-                                    )
-                                }
-                                Slider(
-                                    value = limit.toFloat(),
-                                    onValueChange = { viewModel.updatePlatformDailyLimit(platformId, it.toInt()) },
-                                    valueRange = 15f..180f,
-                                    steps = 10,
-                                    colors = SliderDefaults.colors(
-                                        thumbColor = EvergreenPrimary,
-                                        activeTrackColor = EvergreenPrimary,
-                                        inactiveTrackColor = LineDivider
-                                    )
-                                )
-                            }
                         }
                     }
                 }
@@ -622,15 +538,15 @@ fun SettingsScreen(
                 title = {
                     Text(
                         text = "Clear Local Usage History",
-                        fontWeight = FontWeight.SemiBold,
-                        color = InkPrimary
+                        fontWeight = FontWeight.Bold,
+                        color = Slate900
                     )
                 },
                 text = {
                     Text(
                         text = "Clear locally recorded usage minutes and interception logs? Website login cookies and your redirection preferences will NOT be affected.",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
-                        color = InkSecondary
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.5.sp),
+                        color = Slate700
                     )
                 },
                 confirmButton = {
@@ -639,22 +555,22 @@ fun SettingsScreen(
                             viewModel.clearLocalStatistics()
                             showClearDialog = false
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = RustTint),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
-                        shape = RoundedCornerShape(8.dp)
+                        colors = ButtonDefaults.buttonColors(containerColor = StatusRedBg),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, StatusRedBorder),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Clear History", color = RustMuted, fontWeight = FontWeight.SemiBold)
+                        Text("Clear History", color = StatusRedText, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showClearDialog = false }) {
-                        Text("Cancel", color = InkSecondary)
+                        Text("Cancel", color = Slate700)
                     }
                 },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(20.dp),
                 containerColor = SurfaceClean,
-                titleContentColor = InkPrimary,
-                textContentColor = InkSecondary
+                titleContentColor = Slate900,
+                textContentColor = Slate700
             )
         }
     }
@@ -665,20 +581,28 @@ private fun SettingsSectionHeader(
     title: String,
     subtitle: String
 ) {
-    Column(modifier = Modifier.padding(top = 2.dp)) {
+    Column(modifier = Modifier.padding(top = 4.dp)) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium.copy(
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 14.5.sp
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp
             ),
-            color = InkPrimary
+            color = Slate900
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = subtitle,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-            color = InkSecondary
+            style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+            color = Slate500
         )
     }
 }
+
+private data class SettingsBadgeInfo(
+    val label: String,
+    val textColor: Color,
+    val bgColor: Color,
+    val borderColor: Color,
+    val dotColor: Color
+)

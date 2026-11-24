@@ -53,14 +53,17 @@ import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.domain.model.PlatformMeta
 import com.antibrainrot.app.ui.theme.BlueBorder
 import com.antibrainrot.app.ui.theme.BlueContainer
-import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.InkSecondary
-import com.antibrainrot.app.ui.theme.InkTertiary
+import com.antibrainrot.app.ui.theme.BrandSky
+import com.antibrainrot.app.ui.theme.CanvasSlate
 import com.antibrainrot.app.ui.theme.LineDivider
-import com.antibrainrot.app.ui.theme.PrimaryBlue
-import com.antibrainrot.app.ui.theme.RustMuted
-import com.antibrainrot.app.ui.theme.RustTint
+import com.antibrainrot.app.ui.theme.Slate400
+import com.antibrainrot.app.ui.theme.Slate500
+import com.antibrainrot.app.ui.theme.Slate700
+import com.antibrainrot.app.ui.theme.Slate900
+import com.antibrainrot.app.ui.theme.StatusGreenText
+import com.antibrainrot.app.ui.theme.StatusRedBg
+import com.antibrainrot.app.ui.theme.StatusRedBorder
+import com.antibrainrot.app.ui.theme.StatusRedText
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 import java.text.SimpleDateFormat
@@ -94,10 +97,10 @@ fun StatisticsScreen(
                     Text(
                         text = "Usage & Distractions",
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 17.sp
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900
                     )
                 },
                 navigationIcon = {
@@ -105,7 +108,7 @@ fun StatisticsScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Back",
-                            tint = InkPrimary
+                            tint = Slate900
                         )
                     }
                 },
@@ -114,85 +117,108 @@ fun StatisticsScreen(
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Clear Statistics",
-                            tint = InkSecondary,
+                            tint = Slate500,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasWarm)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = CanvasSlate)
             )
         },
-        containerColor = CanvasWarm
+        containerColor = CanvasSlate
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Summary Card (Restrained, grounded, no fake charts)
+            // Today's Summary Bento Card (20dp corner radius, 1px #E2E8F0 border, 2-column mobile layout)
             item {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(12.dp)),
+                        .border(1.dp, LineDivider, RoundedCornerShape(20.dp)),
                     colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
+                    Column(modifier = Modifier.padding(18.dp)) {
                         Text(
                             text = "Today's Summary",
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.5.sp
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp
                             ),
-                            color = InkPrimary
+                            color = Slate900
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(14.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
+                            // Column 1: Filtered Web Usage
                             Column(
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .background(CanvasSlate, RoundedCornerShape(14.dp))
+                                    .border(1.dp, LineDivider, RoundedCornerShape(14.dp))
+                                    .padding(14.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Filtered web usage",
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontSize = 12.sp,
-                                        lineHeight = 16.sp
+                                    text = "FILTERED USAGE",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold
                                     ),
-                                    color = InkSecondary,
-                                    maxLines = 2
+                                    color = Slate500
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(6.dp))
                                 val totalMin = filteredDailyUsages.sumOf { it.usageMinutes }
                                 Text(
                                     text = "$totalMin min",
-                                    fontSize = 22.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = InkPrimary
+                                    fontSize = 28.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Slate900
+                                )
+                                Spacer(modifier = Modifier.height(3.dp))
+                                Text(
+                                    text = "across 4 apps",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                                    color = Slate400
                                 )
                             }
+
+                            // Column 2: Distractions Shielded
                             Column(
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .background(CanvasSlate, RoundedCornerShape(14.dp))
+                                    .border(1.dp, LineDivider, RoundedCornerShape(14.dp))
+                                    .padding(14.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Distractions shielded",
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontSize = 12.sp,
-                                        lineHeight = 16.sp
+                                    text = "SHIELDED",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold
                                     ),
-                                    color = InkSecondary,
-                                    maxLines = 2
+                                    color = Slate500
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = "${state.totalBlockedAttempts}",
-                                    fontSize = 22.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = PrimaryBlue
+                                    fontSize = 28.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = StatusGreenText
+                                )
+                                Spacer(modifier = Modifier.height(3.dp))
+                                Text(
+                                    text = "distractions averted",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                                    color = Slate400
                                 )
                             }
                         }
@@ -200,15 +226,16 @@ fun StatisticsScreen(
                 }
             }
 
-            // Platform Breakdowns
+            // Platform Breakdowns Section
             item {
                 Text(
                     text = "Usage Breakdown by Platform",
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.5.sp
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
                     ),
-                    color = InkPrimary
+                    color = Slate900,
+                    modifier = Modifier.padding(top = 4.dp)
                 )
             }
 
@@ -217,61 +244,65 @@ fun StatisticsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(10.dp)),
+                        .border(1.dp, LineDivider, RoundedCornerShape(16.dp)),
                     colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(24.dp)
-                                    .background(SurfaceSubtle, CircleShape),
+                                    .size(32.dp)
+                                    .background(BlueContainer, CircleShape)
+                                    .border(1.dp, BlueBorder, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
                                     text = meta.displayName.take(1),
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 11.sp
+                                        fontSize = 12.sp
                                     ),
-                                    color = InkPrimary
+                                    color = BrandSky
                                 )
                             }
                             Column {
                                 Text(
                                     text = meta.displayName,
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 13.5.sp,
-                                    color = InkPrimary
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 14.5.sp,
+                                    color = Slate900
                                 )
                                 Text(
                                     text = "${usage.usageMinutes} of ${usage.dailyLimitMinutes} min used",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                                    color = InkSecondary
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                                    color = Slate500
                                 )
                             }
                         }
                         if (usage.blockedCount > 0) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = RoundedCornerShape(9999.dp),
                                 color = BlueContainer,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, BlueBorder)
                             ) {
                                 Text(
-                                    text = "${usage.blockedCount} shielded",
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp),
-                                    color = PrimaryBlue
+                                    text = "${usage.blockedCount} SHIELDED",
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.5.dp),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 10.5.sp,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = BrandSky
                                 )
                             }
                         }
@@ -285,10 +316,11 @@ fun StatisticsScreen(
                     Text(
                         text = "Recent Activity",
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.5.sp
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900,
+                        modifier = Modifier.padding(top = 4.dp)
                     )
                 }
 
@@ -300,41 +332,42 @@ fun StatisticsScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, LineDivider, RoundedCornerShape(10.dp)),
+                            .border(1.dp, LineDivider, RoundedCornerShape(16.dp)),
                         colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
+                                .padding(horizontal = 14.dp, vertical = 11.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(24.dp)
-                                    .background(BlueContainer, CircleShape),
+                                    .size(30.dp)
+                                    .background(BlueContainer, CircleShape)
+                                    .border(1.dp, BlueBorder, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Shield,
                                     contentDescription = null,
-                                    tint = PrimaryBlue,
-                                    modifier = Modifier.size(13.dp)
+                                    tint = BrandSky,
+                                    modifier = Modifier.size(15.dp)
                                 )
                             }
-                            Spacer(modifier = Modifier.width(10.dp))
+                            Spacer(modifier = Modifier.width(12.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = "${meta.displayName}: ${attempt.reason}",
-                                    color = InkPrimary,
-                                    fontSize = 12.5.sp,
+                                    color = Slate900,
+                                    fontSize = 13.5.sp,
                                     fontWeight = FontWeight.Medium
                                 )
                                 Text(
                                     text = formattedTime,
-                                    color = InkTertiary,
-                                    fontSize = 11.sp
+                                    color = Slate500,
+                                    fontSize = 11.5.sp
                                 )
                             }
                         }
@@ -347,28 +380,28 @@ fun StatisticsScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, LineDivider, RoundedCornerShape(10.dp)),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceSubtle),
-                    shape = RoundedCornerShape(10.dp)
+                        .border(1.dp, LineDivider, RoundedCornerShape(16.dp)),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceClean),
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Row(
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(14.dp),
                         verticalAlignment = Alignment.Top
                     ) {
                         Icon(
                             imageVector = Icons.Default.Info,
                             contentDescription = null,
-                            tint = InkSecondary,
-                            modifier = Modifier.size(16.dp)
+                            tint = Slate500,
+                            modifier = Modifier.size(17.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = "Measurement Scope: In-app filtered browser time is measured locally with exact session precision. Original native app usage is measured if system Usage Access permission is granted. Background audio and Picture-in-Picture (PiP) cannot be distinguished by standard Android APIs.",
                             style = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 11.5.sp,
-                                lineHeight = 16.5.sp
+                                fontSize = 12.sp,
+                                lineHeight = 17.5.sp
                             ),
-                            color = InkSecondary
+                            color = Slate700
                         )
                     }
                 }
@@ -381,15 +414,15 @@ fun StatisticsScreen(
                 title = {
                     Text(
                         text = "Clear Statistics",
-                        fontWeight = FontWeight.SemiBold,
-                        color = InkPrimary
+                        fontWeight = FontWeight.Bold,
+                        color = Slate900
                     )
                 },
                 text = {
                     Text(
                         text = "This clears your local usage logs and interception history. Your website logins and cookies will NOT be deleted.",
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
-                        color = InkSecondary
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.5.sp),
+                        color = Slate700
                     )
                 },
                 confirmButton = {
@@ -398,22 +431,22 @@ fun StatisticsScreen(
                             viewModel.clearStatistics()
                             showClearDialog = false
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = RustTint),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
-                        shape = RoundedCornerShape(8.dp)
+                        colors = ButtonDefaults.buttonColors(containerColor = StatusRedBg),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, StatusRedBorder),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Clear Logs", color = RustMuted, fontWeight = FontWeight.SemiBold)
+                        Text("Clear Logs", color = StatusRedText, fontWeight = FontWeight.Bold)
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = { showClearDialog = false }) {
-                        Text("Cancel", color = InkSecondary)
+                        Text("Cancel", color = Slate700)
                     }
                 },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(20.dp),
                 containerColor = SurfaceClean,
-                titleContentColor = InkPrimary,
-                textContentColor = InkSecondary
+                titleContentColor = Slate900,
+                textContentColor = Slate700
             )
         }
     }

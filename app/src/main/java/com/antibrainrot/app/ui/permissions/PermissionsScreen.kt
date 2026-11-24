@@ -30,7 +30,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -55,12 +55,19 @@ import com.antibrainrot.app.blocking.AntiBrainrotAccessibilityService
 import com.antibrainrot.app.blocking.PermissionManager
 import com.antibrainrot.app.ui.theme.BlueBorder
 import com.antibrainrot.app.ui.theme.BlueContainer
-import com.antibrainrot.app.ui.theme.CanvasWarm
-import com.antibrainrot.app.ui.theme.InkPrimary
-import com.antibrainrot.app.ui.theme.InkSecondary
+import com.antibrainrot.app.ui.theme.BrandSky
+import com.antibrainrot.app.ui.theme.CanvasSlate
 import com.antibrainrot.app.ui.theme.LineDivider
-import com.antibrainrot.app.ui.theme.OnPrimaryBlue
-import com.antibrainrot.app.ui.theme.PrimaryBlue
+import com.antibrainrot.app.ui.theme.Slate400
+import com.antibrainrot.app.ui.theme.Slate500
+import com.antibrainrot.app.ui.theme.Slate700
+import com.antibrainrot.app.ui.theme.Slate900
+import com.antibrainrot.app.ui.theme.StatusAmberBg
+import com.antibrainrot.app.ui.theme.StatusAmberBorder
+import com.antibrainrot.app.ui.theme.StatusAmberText
+import com.antibrainrot.app.ui.theme.StatusGreenBg
+import com.antibrainrot.app.ui.theme.StatusGreenBorder
+import com.antibrainrot.app.ui.theme.StatusGreenText
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
@@ -100,10 +107,10 @@ fun PermissionsScreen(
                     Text(
                         text = "Protection Setup",
                         style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 16.sp
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 18.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900
                     )
                 },
                 navigationIcon = {
@@ -111,44 +118,44 @@ fun PermissionsScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
                             contentDescription = "Back",
-                            tint = InkPrimary
+                            tint = Slate900
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = CanvasWarm
+                    containerColor = CanvasSlate
                 )
             )
         },
-        containerColor = CanvasWarm
+        containerColor = CanvasSlate
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Intro message (open layout, clear and grounded)
+            // Intro message (Clear hierarchy, 24sp bold title, Slate 700 body)
             item {
-                Column(modifier = Modifier.padding(bottom = 2.dp)) {
+                Column(modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)) {
                     Text(
                         text = "Set your boundary",
                         style = MaterialTheme.typography.headlineMedium.copy(
-                            fontWeight = FontWeight.Normal,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 24.sp,
                             lineHeight = 30.sp
                         ),
-                        color = InkPrimary
+                        color = Slate900
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Anti-Brainrot redirects selected apps to their clean, short-form-free web versions so you stay in control of your attention.",
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = 13.5.sp,
-                            lineHeight = 19.sp
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp
                         ),
-                        color = InkSecondary
+                        color = Slate700
                     )
                 }
             }
@@ -160,7 +167,8 @@ fun PermissionsScreen(
                     title = "App Redirection",
                     subtitle = "Required to detect and redirect apps",
                     isCompleted = isA11yActive,
-                    badgeText = if (isA11yActive) "Active" else "Step 1 of 2",
+                    badgeText = if (isA11yActive) "ACTIVE" else "STEP 1 OF 2",
+                    isBadgePending = !isA11yActive,
                     whyText = "When you tap an app like Instagram or YouTube, this service seamlessly opens its clean web version instead.",
                     whatItEnablesText = "Real-time redirection without deleting or disabling your apps.",
                     privacyText = "Detects only the foreground app package name to trigger redirection. All processing stays strictly on-device—no screen content or personal data is collected or transmitted.",
@@ -179,7 +187,8 @@ fun PermissionsScreen(
                     title = "Time Insights",
                     subtitle = "Optional awareness metrics",
                     isCompleted = hasUsageStats,
-                    badgeText = if (hasUsageStats) "Active" else "Optional",
+                    badgeText = if (hasUsageStats) "ACTIVE" else "OPTIONAL",
+                    isBadgePending = false,
                     whyText = "Records daily time spent across platforms so you can see your focus trends and celebrate your progress.",
                     whatItEnablesText = "Daily usage statistics and time-saved insights.",
                     privacyText = "Calculated strictly on-device using Android's system usage stats.",
@@ -197,61 +206,64 @@ fun PermissionsScreen(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, BlueBorder, RoundedCornerShape(12.dp)),
+                            .border(1.dp, BlueBorder, RoundedCornerShape(20.dp)),
                         colors = CardDefaults.cardColors(containerColor = BlueContainer),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(20.dp)
                     ) {
                         Column(
-                            modifier = Modifier.padding(16.dp),
+                            modifier = Modifier.padding(20.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(36.dp)
-                                    .background(PrimaryBlue.copy(alpha = 0.12f), CircleShape),
+                                    .size(44.dp)
+                                    .background(SurfaceClean, CircleShape)
+                                    .border(1.dp, BlueBorder, CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CheckCircle,
                                     contentDescription = null,
-                                    tint = PrimaryBlue,
-                                    modifier = Modifier.size(18.dp)
+                                    tint = BrandSky,
+                                    modifier = Modifier.size(22.dp)
                                 )
                             }
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
                             Text(
                                 text = "Protection is Ready",
                                 style = MaterialTheme.typography.titleMedium.copy(
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 15.sp
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 17.sp
                                 ),
-                                color = InkPrimary
+                                color = Slate900
                             )
-                            Spacer(modifier = Modifier.height(3.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = "Your boundaries are active. YouTube, Instagram, Facebook, and Snapchat will now open through your filtered experience.",
                                 style = MaterialTheme.typography.bodySmall.copy(
-                                    fontSize = 12.5.sp,
-                                    lineHeight = 18.sp
+                                    fontSize = 13.sp,
+                                    lineHeight = 19.sp
                                 ),
-                                color = InkSecondary,
+                                color = Slate700,
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
                             Button(
                                 onClick = onNavigateBack,
-                                modifier = Modifier.fillMaxWidth().height(48.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(52.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = PrimaryBlue,
-                                    contentColor = OnPrimaryBlue
+                                    containerColor = BrandSky,
+                                    contentColor = Color.White
                                 ),
-                                shape = RoundedCornerShape(10.dp)
+                                shape = RoundedCornerShape(16.dp)
                             ) {
                                 Text(
                                     text = "Return to Home",
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 13.5.sp,
-                                    color = OnPrimaryBlue
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = Color.White
                                 )
                             }
                         }
@@ -269,6 +281,7 @@ private fun PermissionStepCard(
     subtitle: String,
     isCompleted: Boolean,
     badgeText: String,
+    isBadgePending: Boolean,
     whyText: String,
     whatItEnablesText: String,
     privacyText: String,
@@ -276,21 +289,22 @@ private fun PermissionStepCard(
     instructionsText: String,
     onActionClick: () -> Unit
 ) {
+    // Bento card: 20dp corner radius, pure white #FFFFFF, 1px solid #E2E8F0, 18dp padding
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .border(
                 width = 1.dp,
-                color = if (isCompleted) BlueBorder else LineDivider,
-                shape = RoundedCornerShape(12.dp)
+                color = LineDivider,
+                shape = RoundedCornerShape(20.dp)
             ),
         colors = CardDefaults.cardColors(
             containerColor = SurfaceClean
         ),
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(20.dp)
     ) {
         Column(
-            modifier = Modifier.padding(14.dp)
+            modifier = Modifier.padding(18.dp)
         ) {
             // Header Row
             Row(
@@ -300,13 +314,18 @@ private fun PermissionStepCard(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(28.dp)
                             .background(
-                                color = if (isCompleted) PrimaryBlue else SurfaceSubtle,
+                                color = if (isCompleted) StatusGreenBg else SurfaceSubtle,
+                                shape = CircleShape
+                            )
+                            .border(
+                                width = 1.dp,
+                                color = if (isCompleted) StatusGreenBorder else LineDivider,
                                 shape = CircleShape
                             ),
                         contentAlignment = Alignment.Center
@@ -315,14 +334,17 @@ private fun PermissionStepCard(
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = null,
-                                tint = OnPrimaryBlue,
-                                modifier = Modifier.size(13.dp)
+                                tint = StatusGreenText,
+                                modifier = Modifier.size(15.dp)
                             )
                         } else {
                             Text(
                                 text = stepNumber,
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                color = InkPrimary
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.5.sp
+                                ),
+                                color = Slate700
                             )
                         }
                     }
@@ -331,115 +353,159 @@ private fun PermissionStepCard(
                             text = title,
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.5.sp
+                                fontSize = 16.sp
                             ),
-                            color = InkPrimary
+                            color = Slate900
                         )
                         Text(
                             text = subtitle,
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
-                            color = InkSecondary
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = 12.sp
+                            ),
+                            color = Slate500
                         )
                     }
                 }
 
+                // Capsule Pill Badge with 6px Dot
+                val (badgeBg, badgeBorder, badgeTextColor, dotColor) = when {
+                    isCompleted -> StepBadgeColors(StatusGreenBg, StatusGreenBorder, StatusGreenText, StatusGreenText)
+                    isBadgePending -> StepBadgeColors(StatusAmberBg, StatusAmberBorder, StatusAmberText, StatusAmberText)
+                    else -> StepBadgeColors(SurfaceSubtle, LineDivider, Slate500, Slate400)
+                }
+
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
-                    color = if (isCompleted) BlueContainer else SurfaceSubtle,
-                    border = androidx.compose.foundation.BorderStroke(
-                        1.dp,
-                        if (isCompleted) BlueBorder else LineDivider
-                    )
+                    shape = RoundedCornerShape(9999.dp),
+                    color = badgeBg,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, badgeBorder)
                 ) {
-                    Text(
-                        text = badgeText,
-                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.5.dp),
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                        color = if (isCompleted) PrimaryBlue else InkSecondary
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .background(dotColor, CircleShape)
+                        )
+                        Text(
+                            text = badgeText,
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = badgeTextColor
+                        )
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            // Explanation Section
+            // Explanation Bento Box
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(SurfaceSubtle, RoundedCornerShape(8.dp))
-                    .border(1.dp, LineDivider, RoundedCornerShape(8.dp))
-                    .padding(11.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .background(CanvasSlate, RoundedCornerShape(14.dp))
+                    .border(1.dp, LineDivider, RoundedCornerShape(14.dp))
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 ExplanationBullet(
-                    label = "Why it's needed",
+                    label = "WHY IT'S NEEDED",
                     description = whyText
                 )
                 ExplanationBullet(
-                    label = "What it enables",
+                    label = "WHAT IT ENABLES",
                     description = whatItEnablesText
                 )
                 ExplanationBullet(
-                    label = "Privacy promise",
+                    label = "PRIVACY PROMISE",
                     description = privacyText,
                     isHighlight = true
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             if (!isCompleted) {
-                Text(
-                    text = instructionsText,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = InkSecondary,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
+                // Settings Breadcrumb guide
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(SurfaceSubtle, RoundedCornerShape(10.dp))
+                        .border(1.dp, LineDivider, RoundedCornerShape(10.dp))
+                        .padding(horizontal = 12.dp, vertical = 9.dp)
+                ) {
+                    Text(
+                        text = instructionsText,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Medium
+                        ),
+                        color = Slate500
+                    )
+                }
 
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Primary CTA (52dp height, 16dp radius, Sky 600, 15sp Bold white text, 8dp gap)
                 Button(
                     onClick = onActionClick,
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = PrimaryBlue,
-                        contentColor = OnPrimaryBlue
+                        containerColor = BrandSky,
+                        contentColor = Color.White
                     ),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(16.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Default.OpenInNew,
                         contentDescription = null,
-                        tint = OnPrimaryBlue,
-                        modifier = Modifier.size(15.dp)
+                        tint = Color.White,
+                        modifier = Modifier.size(17.dp)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = actionButtonText,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp,
-                        color = OnPrimaryBlue
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        color = Color.White
                     )
                 }
             } else {
-                OutlinedButton(
+                // Completed State Container (52dp height, 16dp radius, clean status green tint)
+                Surface(
                     onClick = onActionClick,
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
-                    shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    color = StatusGreenBg,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, StatusGreenBorder)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = null,
-                        tint = PrimaryBlue,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = actionButtonText,
-                        color = InkPrimary,
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.Medium
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Check,
+                            contentDescription = null,
+                            tint = StatusGreenText,
+                            modifier = Modifier.size(17.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = actionButtonText,
+                            color = StatusGreenText,
+                            fontSize = 14.5.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }
@@ -457,18 +523,25 @@ private fun ExplanationBullet(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.Bold
             ),
-            color = if (isHighlight) PrimaryBlue else InkPrimary
+            color = if (isHighlight) BrandSky else Slate500
         )
-        Spacer(modifier = Modifier.height(1.dp))
+        Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = description,
             style = MaterialTheme.typography.bodySmall.copy(
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+                fontSize = 13.sp,
+                lineHeight = 18.5.sp
             ),
-            color = InkSecondary
+            color = Slate700
         )
     }
 }
+
+private data class StepBadgeColors(
+    val bg: Color,
+    val border: Color,
+    val text: Color,
+    val dot: Color
+)
