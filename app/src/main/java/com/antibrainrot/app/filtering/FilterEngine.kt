@@ -23,8 +23,22 @@ class FilterEngine {
         return adapters[platformId] ?: adapters.getValue(PlatformId.YOUTUBE)
     }
 
-    fun evaluateNavigation(platformId: PlatformId, url: String, filteringEnabled: Boolean): FilterResult {
+    fun evaluateNavigation(
+        platformId: PlatformId,
+        url: String,
+        filteringEnabled: Boolean,
+        allowedDirectUrl: String? = null
+    ): FilterResult {
         val cleanUrl = url.trim()
+
+        // If this exact single direct URL was explicitly allowed (e.g. shared direct reel)
+        if (allowedDirectUrl != null) {
+            val normClean = cleanUrl.trimEnd('/')
+            val normAllowed = allowedDirectUrl.trim().trimEnd('/')
+            if (normClean.equals(normAllowed, ignoreCase = true)) {
+                return FilterResult.Allowed
+            }
+        }
 
         // Check for internal blocked redirect
         if (cleanUrl.startsWith("https://antibrainrot.local/blocked") || cleanUrl.contains("antibrainrot-blocked")) {

@@ -245,6 +245,11 @@ fun BrowserScreen(
                                     post {
                                         viewModel.onFilteringApplied(count)
                                     }
+                                },
+                                onBlockedRouteReceived = { feedName, _ ->
+                                    post {
+                                        viewModel.onRouteBlocked(feedName, viewModel.meta.startUrl)
+                                    }
                                 }
                             )
                             try {
@@ -282,6 +287,7 @@ fun BrowserScreen(
                             filterEngine = filterEngine,
                             getRules = { viewModel.rules },
                             isFilteringEnabled = { viewModel.uiState.value.isFilteringEnabled },
+                            allowedDirectUrl = viewModel.initialRequestedUrl,
                             callbacks = object : BrowserCallbacks {
                                 override fun onLoadingChanged(isLoading: Boolean, progress: Int) {
                                     viewModel.onLoadingChanged(isLoading, progress)
@@ -343,6 +349,9 @@ fun BrowserScreen(
                     onReturnToDashboard = {
                         viewModel.recordSessionEnd()
                         onNavigateBack()
+                    },
+                    onPlayMatiksClicked = {
+                        viewModel.dismissBlockedRoute()
                     }
                 )
             }
@@ -417,12 +426,31 @@ fun BrowserScreen(
 fun BlockedRouteShield(
     feedName: String,
     onReturnToFeed: () -> Unit,
-    onReturnToDashboard: () -> Unit
+    onReturnToDashboard: () -> Unit,
+    onPlayMatiksClicked: () -> Unit = {}
 ) {
+    val context = LocalContext.current
+    val onPlayMatiks: () -> Unit = {
+        val pm = context.packageManager
+        val launchIntent = (pm.getLaunchIntentForPackage("com.matiks.app")
+            ?: Intent(Intent.ACTION_MAIN).apply {
+                setClassName("com.matiks.app", "com.matiks.app.MainActivityDefault")
+                addCategory(Intent.CATEGORY_LAUNCHER)
+            }).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+            }
+        try {
+            context.startActivity(launchIntent)
+            onPlayMatiksClicked()
+        } catch (e: Exception) {
+            Log.e("BlockedRouteShield", "Failed to launch Matiks app", e)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(InkPrimary.copy(alpha = 0.45f))
+            .background(InkPrimary.copy(alpha = 0.55f))
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -460,7 +488,7 @@ fun BlockedRouteShield(
                         .padding(horizontal = 9.dp, vertical = 2.5.dp)
                 ) {
                     Text(
-                        text = "Distraction Feed Shielded",
+                        text = "Next Reel Blocked",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
                         color = EvergreenPrimary
                     )
@@ -469,9 +497,9 @@ fun BlockedRouteShield(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "Feed Intercepted",
+                    text = "Reels are blocked",
                     style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.Normal,
+                        fontWeight = FontWeight.SemiBold,
                         fontSize = 20.sp
                     ),
                     color = InkPrimary
@@ -480,7 +508,7 @@ fun BlockedRouteShield(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "$feedName feed was filtered out to protect your attention. You can return to the platform home to browse normal posts, search, and videos intentionally.",
+                    text = "You watched your shared Reel. Endless scrolling to subsequent Reels is blocked to protect your focus.",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontSize = 13.sp,
                         lineHeight = 18.sp
@@ -491,18 +519,33 @@ fun BlockedRouteShield(
 
                 Spacer(modifier = Modifier.height(18.dp))
 
+                // Prominent Primary Button: Play Matiks instead
                 Button(
-                    onClick = onReturnToFeed,
+                    onClick = onPlayMatiks,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(42.dp),
+                        .height(46.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = EvergreenPrimary,
                         contentColor = OnEvergreen
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Return to Platform Feed", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = OnEvergreen)
+                    Text("Play Matiks instead", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = OnEvergreen)
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                OutlinedButton(
+                    onClick = onReturnToFeed,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(42.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
+                ) {
+                    Text("Return to Platform Feed", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = InkPrimary)
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -514,9 +557,9 @@ fun BlockedRouteShield(
                         .height(40.dp),
                     shape = RoundedCornerShape(10.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkSecondary)
                 ) {
-                    Text("Back to Dashboard", color = InkPrimary, fontSize = 12.5.sp)
+                    Text("Back to Dashboard", color = InkSecondary, fontSize = 12.5.sp)
                 }
             }
         }

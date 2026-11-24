@@ -17,7 +17,8 @@ class FilteringBridgeHandler(
     val allowedOrigins: Set<String>,
     private val minIntervalMs: Long = 250L,
     private val timeProvider: () -> Long = { System.currentTimeMillis() },
-    private val onValidCountReceived: (Int) -> Unit
+    private val onValidCountReceived: (Int) -> Unit,
+    private val onBlockedRouteReceived: ((feedName: String, reason: String) -> Unit)? = null
 ) {
     private var lastProcessedTimestamp: Long = 0L
 
@@ -56,6 +57,23 @@ class FilteringBridgeHandler(
         if (normalized == null || !allowedOrigins.contains(normalized)) {
             Log.w(TAG, "Rejected message: origin '$sourceOrigin' is not in allowed origins: $allowedOrigins")
             return false
+        }
+
+        // Check for blockedRoute event (e.g. next-reel swipe/advance)
+        if (messageData != null && messageData.contains("blockedRoute")) {
+            val feedName = try {
+                JSONObject(messageData).optString("feedName", "Instagram Reels")
+            } catch (e: Exception) {
+                "Instagram Reels"
+            }
+            val reason = try {
+                JSONObject(messageData).optString("reason", "next_reel")
+            } catch (e: Exception) {
+                "next_reel"
+            }
+            Log.w(TAG, "Accepted blocked route signal: $feedName ($reason) from $normalized")
+            onBlockedRouteReceived?.invoke(feedName, reason)
+            return true
         }
 
         // 3. Payload validation: integer in [0..1000]

@@ -61,7 +61,7 @@ object DefaultRules {
                 ruleId = "ig_dom_reels_tab",
                 platformId = PlatformId.INSTAGRAM,
                 ruleType = RuleType.DOM_SELECTOR,
-                ruleValue = "a[href*='/reels/'], a[href*='/reel/'], a[href^='/reels/'], svg[aria-label*='Reels' i], svg[aria-label*='reels' i]",
+                ruleValue = "a[href*='/reels/'], a[href^='/reels/'], svg[aria-label*='Reels' i], svg[aria-label*='reels' i]",
                 description = "Hides Reels navigation icon and links"
             )
         )
@@ -70,7 +70,7 @@ object DefaultRules {
                 ruleId = "ig_dom_feed_cards",
                 platformId = PlatformId.INSTAGRAM,
                 ruleType = RuleType.DOM_SELECTOR,
-                ruleValue = "div[data-page-type='reels'], div[data-page-type='reel'], a[href*='/reels/'], a[href*='/reel/']",
+                ruleValue = "div[data-page-type='reels'], a[href*='/reels/']",
                 description = "Hides Reels cards in search explore and feed"
             )
         )

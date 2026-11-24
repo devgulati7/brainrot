@@ -49,6 +49,7 @@ class BrowserViewModel(
 ) : ViewModel() {
 
     val meta: PlatformMeta = PlatformMeta.forId(platformId)
+    val initialRequestedUrl: String? = initialUrl
 
     private val _uiState = MutableStateFlow(
         BrowserUiState(

@@ -53,10 +53,39 @@ object FilterScripts {
                     } catch(e) {}
                 }
 
+                function isDirectReelPage() {
+                    const path = (window.location.pathname || '').trim();
+                    // Strictly match direct single reel viewing URL: /reel/<shortcode>/ or /reels/<shortcode>/
+                    return /^\/reels?\/[A-Za-z0-9_-]+\/?$/i.test(path);
+                }
+
                 // 2. Client-side Route Filter
                 const blockedPatterns = $regexArrayJson.map(p => new RegExp(p, 'i'));
                 function checkRoute() {
                     const currentUrl = window.location.href;
+
+                    // Allow initial direct single Reel URL on Instagram; block subsequent reels
+                    if ('${platformId.id}' === 'instagram') {
+                        if (isDirectReelPage()) {
+                            if (!window.__antiBrainrotAllowedReelPath) {
+                                window.__antiBrainrotAllowedReelPath = window.location.pathname;
+                            }
+                            if (window.location.pathname === window.__antiBrainrotAllowedReelPath) {
+                                return false; // Allowed initial reel!
+                            } else {
+                                console.warn('[AntiBrainrot] Subsequent Reel URL blocked:', currentUrl);
+                                triggerNextReelBlock('url_changed_to_subsequent_reel');
+                                return true;
+                            }
+                        } else {
+                            // Ensure scrolling is unlocked on normal Instagram pages (profile, search, messaging, feed)
+                            try {
+                                document.documentElement.style.removeProperty('overflow');
+                                document.body.style.removeProperty('overflow');
+                            } catch(e) {}
+                        }
+                    }
+
                     for (let i = 0; i < blockedPatterns.length; i++) {
                         if (blockedPatterns[i].test(currentUrl)) {
                             console.warn('[AntiBrainrot] Blocked route detected:', currentUrl);
@@ -191,7 +220,7 @@ object FilterScripts {
                             });
                         } else if (currentPlatform === 'instagram') {
                             // Instagram Reels tab and explore cards
-                            document.querySelectorAll('a[href*="/reels/"], a[href*="/reel/"], svg[aria-label*="Reels" i], svg[aria-label*="reels" i], [data-page-type="reels"]').forEach(function(el) {
+                            document.querySelectorAll('a[href*="/reels/"], svg[aria-label*="Reels" i], svg[aria-label*="reels" i], [data-page-type="reels"]').forEach(function(el) {
                                 el.style.setProperty('display', 'none', 'important');
                                 el.setAttribute('data-antibrainrot-hidden', 'true');
                                 const parent = el.closest('div[role="listitem"], [role="tab"], li');
@@ -224,6 +253,79 @@ object FilterScripts {
                         }
                         console.log('[AntiBrainrotCount] ' + window.__antiBrainrotHiddenCount);
                     } catch(e) {}
+                }
+
+                // Instagram Single Reel Allowance & Next-Reel Blocking
+                function triggerNextReelBlock(triggerSource) {
+                    if (window.__antiBrainrotNextReelBlocked) return;
+                    window.__antiBrainrotNextReelBlocked = true;
+                    console.warn('[AntiBrainrot] Next Reel advance blocked (' + triggerSource + ')');
+
+                    // Instantly pause, freeze & blank out all videos so next Reel content is NEVER visible
+                    try {
+                        document.querySelectorAll('video').forEach(function(v) {
+                            try { v.pause(); v.style.setProperty('display', 'none', 'important'); v.src = ''; } catch(e) {}
+                        });
+                        document.documentElement.style.setProperty('overflow', 'hidden', 'important');
+                        document.body.style.setProperty('overflow', 'hidden', 'important');
+                    } catch(e) {}
+
+                    // Notify native Android bridge
+                    if (window.AntiBrainrotBridge && typeof window.AntiBrainrotBridge.postMessage === 'function') {
+                        try {
+                            window.AntiBrainrotBridge.postMessage(JSON.stringify({
+                                type: 'blockedRoute',
+                                feedName: 'Instagram Reels',
+                                reason: 'next_reel'
+                            }));
+                        } catch(e) {}
+                    }
+
+                    // Fallback URL redirection
+                    setTimeout(function() {
+                        window.location.replace('https://antibrainrot.local/blocked?reason=next_reel&platform=instagram');
+                    }, 50);
+                }
+
+                if ('${platformId.id}' === 'instagram' && !window.__antiBrainrotReelHandlerInstalled) {
+                    window.__antiBrainrotReelHandlerInstalled = true;
+
+                    // 1. Gesture detection: vertical upward swipe ONLY on direct Reel viewing pages
+                    // that attempts to advance to the next reel
+                    let touchStartY = 0;
+                    let touchStartX = 0;
+
+                    window.addEventListener('touchstart', function(e) {
+                        if (!isDirectReelPage()) return;
+                        if (e.touches && e.touches.length > 0) {
+                            touchStartY = e.touches[0].clientY;
+                            touchStartX = e.touches[0].clientX;
+                        }
+                    }, { passive: true, capture: true });
+
+                    window.addEventListener('touchmove', function(e) {
+                        if (!isDirectReelPage()) return;
+                        if (e.touches && e.touches.length > 0) {
+                            const deltaY = touchStartY - e.touches[0].clientY;
+                            const deltaX = Math.abs(touchStartX - e.touches[0].clientX);
+                            // If user is swiping up to scroll/advance to the next reel:
+                            if (deltaY > 35 && deltaY > deltaX * 1.5) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                triggerNextReelBlock('swipe_up_detected');
+                            }
+                        }
+                    }, { passive: false, capture: true });
+
+                    // 2. Mouse wheel / trackpad scroll down ONLY on direct Reel viewing pages
+                    window.addEventListener('wheel', function(e) {
+                        if (!isDirectReelPage()) return;
+                        if (e.deltaY > 20) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            triggerNextReelBlock('wheel_scroll_detected');
+                        }
+                    }, { passive: false, capture: true });
                 }
 
                 // Apply initial sweep

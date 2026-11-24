@@ -40,15 +40,16 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_OPEN_URL = "extra_open_url"
     }
 
-    private val openPlatformState = mutableStateOf<Pair<String, String?>?>(null)
+    private val openPlatformState = mutableStateOf<Triple<String, String?, Long>?>(null)
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         setIntent(intent)
         val platform = intent?.getStringExtra(EXTRA_OPEN_PLATFORM)
         val url = intent?.getStringExtra(EXTRA_OPEN_URL)
+        android.util.Log.d("MainActivity", "onNewIntent: platform=$platform, url=$url")
         if (!platform.isNullOrBlank()) {
-            openPlatformState.value = platform to url
+            openPlatformState.value = Triple(platform, url, System.currentTimeMillis())
         }
     }
 
@@ -59,7 +60,7 @@ class MainActivity : ComponentActivity() {
         val targetPlatformFromIntent = intent.getStringExtra(EXTRA_OPEN_PLATFORM)
         val targetUrlFromIntent = intent.getStringExtra(EXTRA_OPEN_URL)
         if (!targetPlatformFromIntent.isNullOrBlank()) {
-            openPlatformState.value = targetPlatformFromIntent to targetUrlFromIntent
+            openPlatformState.value = Triple(targetPlatformFromIntent, targetUrlFromIntent, System.currentTimeMillis())
         }
 
         setContent {
@@ -71,8 +72,7 @@ class MainActivity : ComponentActivity() {
                     val navTarget by openPlatformState
                     AppNavigation(
                         app = app,
-                        initialPlatformToOpen = navTarget?.first,
-                        initialUrlToOpen = navTarget?.second
+                        navTarget = navTarget
                     )
                 }
             }
@@ -83,14 +83,16 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppNavigation(
     app: AntiBrainrotApp,
-    initialPlatformToOpen: String?,
-    initialUrlToOpen: String? = null
+    navTarget: Triple<String, String?, Long>? = null
 ) {
     val navController = rememberNavController()
 
-    LaunchedEffect(initialPlatformToOpen, initialUrlToOpen) {
-        if (!initialPlatformToOpen.isNullOrBlank()) {
-            navController.navigate(Screen.Browser.createRoute(initialPlatformToOpen, initialUrlToOpen))
+    LaunchedEffect(navTarget) {
+        val target = navTarget ?: return@LaunchedEffect
+        android.util.Log.d("MainActivity", "Navigating to browser for platform=${target.first}, url=${target.second}")
+        navController.navigate(Screen.Browser.createRoute(target.first, target.second)) {
+            popUpTo(Screen.Dashboard.route) { inclusive = false }
+            launchSingleTop = false
         }
     }
 
@@ -139,7 +141,7 @@ fun AppNavigation(
             val browserViewModel = remember(platformId, targetUrl) {
                 BrowserViewModel(
                     platformId = platformId,
-                    initialUrl = targetUrl,
+                    initialUrl = if (targetUrl.isNullOrBlank()) null else targetUrl,
                     platformRepository = app.platformRepository,
                     filterRuleRepository = app.filterRuleRepository,
                     usageRepository = app.usageRepository,

@@ -31,7 +31,8 @@ class SafeWebViewClient(
     private val filterEngine: FilterEngine,
     private val getRules: () -> List<FilterRule>,
     private val isFilteringEnabled: () -> Boolean,
-    private val callbacks: BrowserCallbacks
+    private val callbacks: BrowserCallbacks,
+    private val allowedDirectUrl: String? = null
 ) : WebViewClient() {
 
     override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
@@ -49,7 +50,8 @@ class SafeWebViewClient(
         val evaluation = filterEngine.evaluateNavigation(
             platformId = platformId,
             url = url,
-            filteringEnabled = isFilteringEnabled()
+            filteringEnabled = isFilteringEnabled(),
+            allowedDirectUrl = allowedDirectUrl
         )
 
         when (evaluation) {
@@ -78,7 +80,8 @@ class SafeWebViewClient(
             val evaluation = filterEngine.evaluateNavigation(
                 platformId = platformId,
                 url = url,
-                filteringEnabled = isFilteringEnabled()
+                filteringEnabled = isFilteringEnabled(),
+                allowedDirectUrl = allowedDirectUrl
             )
             when (evaluation) {
                 is FilterResult.BlockedRoute -> {

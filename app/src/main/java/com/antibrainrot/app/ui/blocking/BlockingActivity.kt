@@ -2,6 +2,8 @@ package com.antibrainrot.app.ui.blocking
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
@@ -186,7 +188,7 @@ fun BlockingShieldContent(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "A Mindful Pause",
+                    text = if (platformId == PlatformId.INSTAGRAM) "Instagram is blocked" else "${meta.displayName} is blocked",
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.Normal,
                         fontSize = 22.sp
@@ -217,38 +219,49 @@ fun BlockingShieldContent(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Primary Action Button: Continue in Filtered Browser
+                val context = LocalContext.current
+                val onPlayMatiks: () -> Unit = {
+                    val pm = context.packageManager
+                    val launchIntent = (pm.getLaunchIntentForPackage("com.matiks.app")
+                        ?: Intent(Intent.ACTION_MAIN).apply {
+                            setClassName("com.matiks.app", "com.matiks.app.MainActivityDefault")
+                            addCategory(Intent.CATEGORY_LAUNCHER)
+                        }).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+                        }
+                    try {
+                        context.startActivity(launchIntent)
+                        (context as? android.app.Activity)?.finish()
+                    } catch (e: Exception) {
+                        Log.e("BlockingActivity", "Failed to launch Matiks app", e)
+                    }
+                }
+
+                // Prominent Primary Action Button: Play a 1-minute Matiks duel instead
                 Button(
-                    onClick = onOpenFilteredWeb,
+                    onClick = onPlayMatiks,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp),
+                        .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = EvergreenPrimary,
                         contentColor = OnEvergreen
                     ),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.OpenInBrowser,
-                        contentDescription = null,
-                        tint = OnEvergreen,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(7.dp))
                     Text(
-                        text = "Continue in Filtered Browser",
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.5.sp,
+                        text = "Play a 1-minute Matiks duel instead",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
                         color = OnEvergreen
                     )
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Secondary Action Button: Go Back / Exit
+                // Secondary Action Button: Continue in Filtered Browser
                 OutlinedButton(
-                    onClick = onClose,
+                    onClick = onOpenFilteredWeb,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(42.dp),
@@ -258,11 +271,40 @@ fun BlockingShieldContent(
                         contentColor = InkPrimary
                     )
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.OpenInBrowser,
+                        contentDescription = null,
+                        tint = InkPrimary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(7.dp))
                     Text(
-                        text = "Go Back",
+                        text = "Continue in Filtered Browser",
                         fontWeight = FontWeight.Medium,
                         fontSize = 13.sp,
                         color = InkPrimary
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Tertiary Action Button: Exit to Home
+                OutlinedButton(
+                    onClick = onClose,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(40.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = InkSecondary
+                    )
+                ) {
+                    Text(
+                        text = "Exit to Home",
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 12.5.sp,
+                        color = InkSecondary
                     )
                 }
 
