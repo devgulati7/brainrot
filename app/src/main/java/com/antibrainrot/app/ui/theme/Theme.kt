@@ -6,7 +6,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val Typography = Typography()
+val Typography = AppTypography
 
 private val RefinedColorScheme = lightColorScheme(
     primary = PrimaryBlue,

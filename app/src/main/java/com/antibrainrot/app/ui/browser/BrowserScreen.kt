@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,6 +42,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -54,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -73,6 +76,9 @@ import com.antibrainrot.app.browser.SafeWebViewClient
 import com.antibrainrot.app.domain.model.PlatformOrigins
 import com.antibrainrot.app.filtering.FilterEngine
 import com.antibrainrot.app.security.WebViewSecurityConfig
+import com.antibrainrot.app.ui.theme.BlueBorder
+import com.antibrainrot.app.ui.theme.BlueContainer
+import com.antibrainrot.app.ui.theme.BrandSky
 import com.antibrainrot.app.ui.theme.CanvasWarm
 import com.antibrainrot.app.ui.theme.EvergreenPrimary
 import com.antibrainrot.app.ui.theme.InkPrimary
@@ -82,6 +88,8 @@ import com.antibrainrot.app.ui.theme.LineDivider
 import com.antibrainrot.app.ui.theme.OnEvergreen
 import com.antibrainrot.app.ui.theme.SageLine
 import com.antibrainrot.app.ui.theme.SageTint
+import com.antibrainrot.app.ui.theme.Slate700
+import com.antibrainrot.app.ui.theme.Slate900
 import com.antibrainrot.app.ui.theme.SurfaceClean
 import com.antibrainrot.app.ui.theme.SurfaceSubtle
 
@@ -450,15 +458,17 @@ fun BlockedRouteShield(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(InkPrimary.copy(alpha = 0.55f))
-            .padding(24.dp),
+            .background(Slate900.copy(alpha = 0.55f))
+            .padding(20.dp),
         contentAlignment = Alignment.Center
     ) {
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, LineDivider, RoundedCornerShape(20.dp)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
             colors = CardDefaults.cardColors(containerColor = SurfaceClean),
-            shape = RoundedCornerShape(14.dp),
-            border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider)
+            shape = RoundedCornerShape(20.dp)
         ) {
             Column(
                 modifier = Modifier.padding(22.dp),
@@ -466,43 +476,54 @@ fun BlockedRouteShield(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(50.dp)
-                        .background(SageTint, CircleShape)
-                        .border(1.dp, SageLine, CircleShape),
+                        .size(52.dp)
+                        .background(BlueContainer, CircleShape)
+                        .border(1.dp, BlueBorder, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Shield,
                         contentDescription = null,
-                        tint = EvergreenPrimary,
-                        modifier = Modifier.size(24.dp)
+                        tint = BrandSky,
+                        modifier = Modifier.size(26.dp)
                     )
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Box(
-                    modifier = Modifier
-                        .background(SageTint, RoundedCornerShape(6.dp))
-                        .border(1.dp, SageLine, RoundedCornerShape(6.dp))
-                        .padding(horizontal = 9.dp, vertical = 2.5.dp)
+                Surface(
+                    shape = RoundedCornerShape(9999.dp),
+                    color = BlueContainer,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, BlueBorder)
                 ) {
-                    Text(
-                        text = "Next Reel Blocked",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-                        color = EvergreenPrimary
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .background(BrandSky, CircleShape)
+                        )
+                        Text(
+                            text = "Next Reel Blocked",
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold),
+                            color = BrandSky
+                        )
+                    }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 Text(
                     text = "Reels are blocked",
                     style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 20.sp
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 22.sp
                     ),
-                    color = InkPrimary
+                    color = Slate900,
+                    textAlign = TextAlign.Center
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
@@ -510,28 +531,45 @@ fun BlockedRouteShield(
                 Text(
                     text = "You watched your shared Reel. Endless scrolling to subsequent Reels is blocked to protect your focus.",
                     style = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = 13.sp,
-                        lineHeight = 18.sp
+                        fontSize = 13.5.sp,
+                        lineHeight = 19.sp
                     ),
                     textAlign = TextAlign.Center,
-                    color = InkSecondary
+                    color = Slate700
                 )
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                // Prominent Primary Button: Play Matiks instead
+                // Primary Button: Open Matiks (52dp height, 16dp radius, Sky 600)
                 Button(
                     onClick = onPlayMatiks,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp),
+                        .heightIn(min = 52.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = EvergreenPrimary,
-                        contentColor = OnEvergreen
+                        containerColor = BrandSky,
+                        contentColor = Color.White
                     ),
-                    shape = RoundedCornerShape(10.dp)
+                    shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("Play Matiks instead", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = OnEvergreen)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = "Open Matiks",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp,
+                            color = Color.White
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "Choose a 1-minute duel or math challenge",
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Normal,
+                            color = Color.White.copy(alpha = 0.9f)
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -540,12 +578,20 @@ fun BlockedRouteShield(
                     onClick = onReturnToFeed,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(42.dp),
-                    shape = RoundedCornerShape(10.dp),
+                        .height(48.dp),
+                    shape = RoundedCornerShape(16.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkPrimary)
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = SurfaceClean,
+                        contentColor = Slate900
+                    )
                 ) {
-                    Text("Return to Platform Feed", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = InkPrimary)
+                    Text(
+                        text = "Return to Platform Feed",
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.5.sp,
+                        color = Slate900
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -554,12 +600,20 @@ fun BlockedRouteShield(
                     onClick = onReturnToDashboard,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(40.dp),
-                    shape = RoundedCornerShape(10.dp),
+                        .height(44.dp),
+                    shape = RoundedCornerShape(16.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, LineDivider),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = InkSecondary)
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = SurfaceClean,
+                        contentColor = Slate700
+                    )
                 ) {
-                    Text("Back to Dashboard", color = InkSecondary, fontSize = 12.5.sp)
+                    Text(
+                        text = "Back to Dashboard",
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 13.sp,
+                        color = Slate700
+                    )
                 }
             }
         }

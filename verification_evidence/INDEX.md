@@ -10,14 +10,14 @@ This folder contains all primary logs, unit test XML outputs, device database ex
 verification_evidence/
 ├── INDEX.md                                  # This file: maps claims and test scenarios to evidence files
 ├── physical_device_instagram_demo_report.md  # Physical device verification report for Instagram blocking & Matiks flows on Nothing Phone (1)
-├── instagram_matiks_demo_25s_muted.mp4       # Validated clean muted 37s demo video (Flows 1 & 2)
-├── instagram_matiks_demo_raw.mp4             # Raw physical screen recording pulled directly from device
+├── instagram_matiks_demo_25s_muted.mp4       # Validated clean muted 28.8s demo video (Flows 1 & 2)
+├── instagram_matiks_demo_raw.mp4             # Raw physical screen recording (5.5MB) pulled directly from device
 ├── demo_frames/                              # 5 key validation frames extracted from demo video
-│   ├── 01_native_blocked.png                 # Native Instagram blocked screen with "Play a 1-minute Matiks duel instead"
+│   ├── 01_native_blocked.png                 # Native Instagram blocked screen with modernized 54dp "Open Matiks" button
 │   ├── 02_matiks_from_native.png             # Matiks app launch from native block screen
 │   ├── 03_shared_reel_playing.png            # Direct single Reel playing in in-app filtered browser
-│   ├── 04_next_reel_blocked.png              # "Reels are blocked" overlay with "Play Matiks instead" button
-│   └── 05_matiks_from_browser.png            # Settled Matiks app home dashboard from browser block button
+│   ├── 04_next_reel_blocked.png              # "Reels are blocked" overlay with modernized 54dp "Open Matiks" button
+│   └── 05_matiks_from_browser.png            # Settled Matiks app home dashboard (Challenges, Duels, Arena) from browser block button
 ├── technical_feasibility_pre_launch_app_blocking.md # Technical feasibility report on Android pre-launch app blocking
 ├── PHYSICAL_DEVICE_TEST_HANDOFF.md           # Handoff guide for physical device testing of Instagram, Facebook, Snapchat
 ├── PHYSICAL_DEVICE_ACCEPTANCE_CHECKLIST.md      # Actionable physical-device acceptance checklist (covers 7 test points & failure protocol)
@@ -155,7 +155,16 @@ verification_evidence/
 │   ├── screen_exposure_snapchat_iter_10.png        # Snapchat warm launch iteration 10: BlockingActivity visible
 │   ├── screen_exposure_youtube_iter_1.png          # YouTube cold launch iteration 1: BlockingActivity visible
 │   ├── screen_exposure_youtube_iter_10.png         # YouTube warm launch iteration 10: BlockingActivity visible
-│   # Diagnostic & UI Screens
+│   # Modernized UI Screenshots (Physical Handset: Nothing Phone 1)
+│   ├── dashboard.png                               # Modernized Dashboard with Plus Jakarta Sans & 54dp CTA
+│   ├── statistics.png                              # Modernized Statistics & Usage Insights screen
+│   ├── settings.png                                # Modernized Settings & Platform Toggles screen
+│   ├── focus.png                                   # Modernized Focus Session timer screen
+│   ├── permissions.png                             # Modernized Permissions Setup screen
+│   ├── browser.png                                 # Modernized In-App Filtered Browser view
+│   ├── native_instagram_blocked.png                # Modernized Native Instagram Block screen (54dp "Open Matiks" CTA)
+│   ├── reel_blocked.png                            # Modernized In-App Reel Block Shield (54dp "Open Matiks" CTA)
+│   # Diagnostic & Legacy Screens
 │   ├── screen_a11y_inactive_detected.png           # A11y OFF: Settings detects "Not enabled (Optional)"
 │   ├── 01_dashboard.png                            # Initial Dashboard launch
 │   ├── 02_statistics.png                           # Statistics screen
@@ -190,14 +199,24 @@ verification_evidence/
 **Automated Demo Driver:** [`run_full_demo.py`](file:///d:/Documents/GitHub/whatever/brainrot/run_full_demo.py) (uses dynamic XML UI Automator node targeting; zero hardcoded button coordinates)
 
 ### Core Deliverables & Recordings
-* **Clean Demo Video (Muted, 25–37s)**: [`instagram_matiks_demo_25s_muted.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/instagram_matiks_demo_25s_muted.mp4) (900x2000, 37.05s, 1042 frames, H.264, no audio)
-* **Raw Hardware Screen Recording**: [`instagram_matiks_demo_raw.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/instagram_matiks_demo_raw.mp4) (Original device recording pulled directly from `/sdcard/`)
+* **Clean Demo Video (Muted, ~25s)**: [`instagram_matiks_demo_25s_muted.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/instagram_matiks_demo_25s_muted.mp4) (900x2000, 28.8s, 726 frames, H.264, no audio)
+* **Raw Hardware Screen Recording**: [`instagram_matiks_demo_raw.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/instagram_matiks_demo_raw.mp4) (Original device recording pulled directly from `/sdcard/`, 5.5MB)
 * **Extracted Verification Frames (`demo_frames/`)**:
-  1. [`01_native_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/01_native_blocked.png) — Flow 1: Anti-Brainrot "Instagram is blocked" shield with prominent "Play a 1-minute Matiks duel instead" button.
+  1. [`01_native_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/01_native_blocked.png) — Flow 1: Modernized Anti-Brainrot "Instagram is blocked" shield with 54dp "Open Matiks" button.
   2. [`02_matiks_from_native.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/02_matiks_from_native.png) — Flow 1: Matiks app splash and launch sequence into foreground after button tap.
   3. [`03_shared_reel_playing.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/03_shared_reel_playing.png) — Flow 2: In-app filtered browser cleanly playing the single shared direct Reel (`DfhCob9NQ6F`) with active filtering indicator.
-  4. [`04_next_reel_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/04_next_reel_blocked.png) — Flow 2: Upward swipe gesture instantly freezes/blanks video and presents "Reels are blocked" overlay with "Play Matiks instead" button; 0 frames of subsequent Reels exposed.
-  5. [`05_matiks_from_browser.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/05_matiks_from_browser.png) — Flow 2: Matiks app (`com.matiks.app`) settled in foreground with Daily Challenges and Duels loaded after tapping browser block button.
+  4. [`04_next_reel_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/04_next_reel_blocked.png) — Flow 2: Upward swipe gesture instantly freezes/blanks video and presents modernized "Reels are blocked" overlay with 54dp "Open Matiks" button; 0 frames of subsequent Reels exposed.
+  5. [`05_matiks_from_browser.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/05_matiks_from_browser.png) — Flow 2: Matiks app (`com.matiks.app`) settled in foreground with Daily Challenges, Duels, and Arena loaded after tapping browser block button.
+
+### Fresh Modernized Screenshots (`screenshots/`)
+* [`dashboard.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/dashboard.png) — Modernized Dashboard (Plus Jakarta Sans, Bento cards, 54dp CTA).
+* [`statistics.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/statistics.png) — Modernized Statistics & Usage screen.
+* [`settings.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/settings.png) — Modernized Settings & Platform Toggles screen.
+* [`focus.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/focus.png) — Modernized Focus Session timer screen.
+* [`permissions.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/permissions.png) — Modernized Permissions Setup screen.
+* [`browser.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/browser.png) — Modernized In-App Filtered Browser view.
+* [`native_instagram_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/native_instagram_blocked.png) — Modernized Native Instagram Block screen (54dp "Open Matiks" CTA).
+* [`reel_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/reel_blocked.png) — Modernized In-App Reel Block Shield (54dp "Open Matiks" CTA).
 
 ### Non-Reel Route Scrollability Verification
 * In `FilterScripts.kt`, gesture and swipe blocking is strictly scoped to direct Reel viewing pages via `isDirectReelPage()` (`/^\/reels?\/[A-Za-z0-9_-]+\/?$/i`).

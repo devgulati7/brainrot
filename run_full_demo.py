@@ -43,7 +43,7 @@ def find_node(tree, text_predicate):
                 return (x1 + x2) // 2, (y1 + y2) // 2, bounds_str, text or desc
     return None
 
-def wait_for_node(text_predicate, max_timeout=8.0, step=0.5, desc="target node"):
+def wait_for_node(text_predicate, max_timeout=8.0, step=0.4, desc="target node"):
     start = time.time()
     while time.time() - start < max_timeout:
         try:
@@ -93,44 +93,46 @@ def main():
 
     # 5. Start screen recording
     print("Starting screen recording on device...")
+    rec_start = time.time()
     rec_proc = subprocess.Popen([
         ADB, "-s", DEVICE_SERIAL, "shell",
         "screenrecord", "--size", "900x2000", "--bit-rate", "8M", "/sdcard/instagram_matiks_demo_raw.mp4"
     ])
-    time.sleep(2.0)  # Setup stabilization
-    start_time = time.time()
+    time.sleep(1.5)  # Let recorder initialize
 
     # --- FLOW 1: Native Instagram App Blocking ---
     print("\n[Flow 1] Launching official Instagram app...")
     adb_shell(["am", "start", "-n", "com.instagram.android/com.instagram.android.activity.MainTabActivity"])
     
-    target1 = wait_for_node(lambda t: "play a 1-minute matiks duel instead" in t.lower(), max_timeout=8.0, desc="'Play a 1-minute Matiks duel instead' button")
+    target1 = wait_for_node(lambda t: "open matiks" in t.lower(), max_timeout=8.0, desc="'Open Matiks' button")
     cx1, cy1, b1, l1 = target1
     print(f"Located '{l1}' at ({cx1}, {cy1}) bounds {b1}.")
-    print("Holding 3.5s on 'Instagram is blocked' screen...")
-    time.sleep(3.5)
-    f1_block_time = time.time() - start_time
+    print("Holding 2.5s on 'Instagram is blocked' screen...")
+    time.sleep(1.5)
+    f1_block_timestamp = time.time() - rec_start
+    time.sleep(1.0)
 
     print(f"Dynamically tapping '{l1}' at ({cx1}, {cy1})...")
     adb_shell(["input", "tap", str(cx1), str(cy1)])
 
     # Poll until Matiks is focused
     matiks_focused = False
-    for _ in range(12):
-        time.sleep(0.5)
+    for _ in range(15):
+        time.sleep(0.3)
         if "com.matiks.app" in get_focus():
             matiks_focused = True
             break
     if not matiks_focused:
         raise RuntimeError("Flow 1: Matiks did not gain focus after button tap!")
-    print("Matiks focused! Holding 4.0s for Matiks to fully settle...")
-    time.sleep(4.0)
-    f1_matiks_time = time.time() - start_time
+    print("Matiks focused! Holding 2.5s for Matiks to settle...")
+    time.sleep(1.5)
+    f1_matiks_timestamp = time.time() - rec_start
+    time.sleep(1.0)
 
     # Return home
     print("Returning home between flows...")
     adb_shell(["input", "keyevent", "3"])
-    time.sleep(1.5)
+    time.sleep(1.0)
 
     # --- FLOW 2: In-App Browser Single Reel & Next-Reel Blocking ---
     print("\n[Flow 2] Opening direct Reel in Anti-Brainrot browser...")
@@ -138,43 +140,47 @@ def main():
                "--es", "extra_open_platform", "instagram",
                "--es", "extra_open_url", REEL_URL])
     
-    print("Waiting 4.0s for shared Reel to load and play...")
-    time.sleep(4.0)
-    f2_reel_time = time.time() - start_time
+    print("Waiting 3.0s for shared Reel to load and play...")
+    time.sleep(2.0)
+    f2_reel_timestamp = time.time() - rec_start
+    time.sleep(1.0)
 
     print("Swiping up to advance to next Reel (540, 1600 -> 540, 600)...")
     adb_shell(["input", "swipe", "540", "1600", "540", "600", "250"])
     
-    target2 = wait_for_node(lambda t: "play matiks instead" in t.lower(), max_timeout=8.0, desc="'Play Matiks instead' button")
+    target2 = wait_for_node(lambda t: "open matiks" in t.lower(), max_timeout=8.0, desc="'Open Matiks' button")
     cx2, cy2, b2, l2 = target2
     print(f"Located '{l2}' at ({cx2}, {cy2}) bounds {b2}.")
-    print("Holding 3.5s on 'Reels are blocked' screen...")
-    time.sleep(3.5)
-    f2_block_time = time.time() - start_time
+    print("Holding 2.5s on 'Reels are blocked' screen...")
+    time.sleep(1.5)
+    f2_block_timestamp = time.time() - rec_start
+    time.sleep(1.0)
 
     print(f"Dynamically tapping '{l2}' at ({cx2}, {cy2})...")
     adb_shell(["input", "tap", str(cx2), str(cy2)])
 
     # Poll until Matiks is focused
     matiks_browser_focused = False
-    for _ in range(12):
-        time.sleep(0.5)
-        if "com.matiks.app" in get_focus():
+    for _ in range(15):
+        time.sleep(0.3)
+        focus_curr = get_focus()
+        if "com.matiks.app" in focus_curr:
             matiks_browser_focused = True
             break
     if not matiks_browser_focused:
         raise RuntimeError("Flow 2: Matiks did not gain focus after browser block tap!")
-    print("Matiks focused from browser! Holding 5.0s for Matiks to fully render...")
-    time.sleep(5.0)
-    f2_matiks_time = time.time() - start_time
+    print(f"Matiks focused from browser ({focus_curr})! Holding 3.0s for Matiks to render...")
+    time.sleep(2.0)
+    f2_matiks_timestamp = time.time() - rec_start
+    time.sleep(1.0)
 
-    total_duration = time.time() - start_time
+    total_duration = time.time() - rec_start
     print(f"\nAll flows executed successfully in {total_duration:.1f}s.")
 
     # Stop recording gracefully
     print("Stopping recording...")
     adb_shell(["pkill", "-2", "screenrecord"])
-    time.sleep(3.0)
+    time.sleep(2.5)
     rec_proc.terminate()
     try:
         rec_proc.wait(timeout=5)
@@ -221,11 +227,11 @@ def main():
     # Extract verification frames
     print("\nExtracting 5 verification frames from the video...")
     keyframes = [
-        ("01_native_blocked.png", f1_block_time - 1.0),
-        ("02_matiks_from_native.png", f1_matiks_time - 1.0),
-        ("03_shared_reel_playing.png", f2_reel_time - 1.0),
-        ("04_next_reel_blocked.png", f2_block_time - 1.0),
-        ("05_matiks_from_browser.png", f2_matiks_time - 1.0),
+        ("01_native_blocked.png", f1_block_timestamp),
+        ("02_matiks_from_native.png", f1_matiks_timestamp),
+        ("03_shared_reel_playing.png", f2_reel_timestamp),
+        ("04_next_reel_blocked.png", f2_block_timestamp),
+        ("05_matiks_from_browser.png", f2_matiks_timestamp),
     ]
 
     for fname, timestamp in keyframes:
