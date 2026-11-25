@@ -295,6 +295,11 @@ The product options are distinct and carry specific technical and user onboardin
 
 > [!NOTE]
 > The consumer reactive path does not satisfy the strict pre-launch zero-opening product goal. Product management and executive leadership must decide whether to position Anti-Brainrot as a specialized Device Owner tool (accepting high onboarding friction) or reframe the product promise as rapid reactive redirection within consumer Google Play constraints, without weakening the engineering acceptance standard.
+>
+> **Physical Device Audit Reconciliation & Decision Memo (2026-11-25)**:
+> Subsequent physical hardware audits on the Nothing Phone (1) (Android 15 API 35, Commit `8687a62`) confirmed that the reactive consumer Accessibility path achieves **100% feed and camera content shielding (0% exposure)**, but visibly renders the target app splash screen (~0.50s on YouTube, ~0.77s on Snapchat; ~0.9s–~1.1s latency).
+> For the comprehensive decision evaluation comparing consumer Accessibility against Device Owner app suspension, see:
+> **[`DECISION_MEMO_PRE_LAUNCH_BLOCKING.md`](DECISION_MEMO_PRE_LAUNCH_BLOCKING.md)**.
 
 ---
 

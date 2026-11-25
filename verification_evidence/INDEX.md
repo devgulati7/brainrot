@@ -9,6 +9,8 @@ This folder contains all primary logs, unit test XML outputs, device database ex
 ```
 verification_evidence/
 ├── INDEX.md                                  # This file: maps claims and test scenarios to evidence files
+├── DECISION_MEMO_PRE_LAUNCH_BLOCKING.md     # Architecture decision memo: Consumer Accessibility vs. Device Owner app suspension
+├── technical_feasibility_pre_launch_app_blocking.md # Technical feasibility report on Android pre-launch app blocking capabilities
 ├── physical_device_multiplatform_verification_report.md # Physical device verification report for YouTube, Facebook & Snapchat on Nothing Phone (1)
 ├── physical_device_instagram_demo_report.md  # Physical device verification report for Instagram blocking & Matiks flows on Nothing Phone (1)
 ├── device_evidence/
@@ -501,8 +503,9 @@ Clearly labeled test fixtures containing **both target distraction elements and 
   - Strict full-frame `-vsync 0` review of extended recordings from that run (`reproduction_evidence/`) revealed 8–15 frames of fixture UI exposure during Home/Recents returns (`rep_vector_c_facebook.mp4`, `rep_vector_c_instagram.mp4`).
   - Consequently, visual exposure protection for that suite is classified as **UNVERIFIED / METHOD DISCREPANCY**.
 
-* **Technical Feasibility Report: Pre-Launch App Blocking & DPC Prototype Validation**:
-  - Full Report: [`technical_feasibility_pre_launch_app_blocking.md`](technical_feasibility_pre_launch_app_blocking.md)
+* **Technical Feasibility Report & Strategic Decision Memo: Pre-Launch App Blocking**:
+  - Strategic Decision Memo: [`DECISION_MEMO_PRE_LAUNCH_BLOCKING.md`](DECISION_MEMO_PRE_LAUNCH_BLOCKING.md) (Compares Consumer Accessibility vs. Device Owner App Suspension for product leadership)
+  - Full Technical Feasibility Report: [`technical_feasibility_pre_launch_app_blocking.md`](technical_feasibility_pre_launch_app_blocking.md)
   - Evaluates official Android APIs ([`DevicePolicyManager.setPackagesSuspended`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setPackagesSuspended(android.content.ComponentName,%20java.lang.String[],%20boolean)), [`DevicePolicyManager.setApplicationHidden`](https://developer.android.com/reference/android/app/admin/DevicePolicyManager#setApplicationHidden(android.content.ComponentName,%20java.lang.String,%20boolean)), `AccessibilityService`, `UsageStatsManager`, `Intent.CATEGORY_HOME` Launchers, `VpnService`, and Shizuku).
   - **Empirical DPC Validation (`RUN-DPC-20261108-V2`)**:
     * Executed on disposable emulator (`emulator-5556`, Android 13 API 33, `disposable_dpc_avd`); primary emulator `emulator-5554` kept untouched.
