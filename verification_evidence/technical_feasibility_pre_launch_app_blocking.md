@@ -298,6 +298,8 @@ The product options are distinct and carry specific technical and user onboardin
 >
 > **Physical Device Audit Reconciliation & Decision Memo (2026-11-25)**:
 > Subsequent physical hardware audits on the Nothing Phone (1) (Android 15 API 35, Commit `8687a62`) confirmed that in reviewed launch recordings for YouTube and Snapchat, no feed, recommendation, story, or camera viewport content was observed before `BlockingActivity`, but target app splash screens were visibly rendered (~0.50s on YouTube, ~0.77s on Snapchat; ~0.9s–~1.1s latency). Facebook remains untested on hardware.
+> These observations reflect our tested implementation on this specific device and do not alone prove behavior across all Android versions, devices, or architectures.
+> Furthermore, while Android documents that `setPackagesSuspended()` prevents suspended packages from starting activities (and zero fixture frames were observed in our Android 13 emulator test), official apps and physical hardware/OEM behavior under Device Owner suspension remain unverified.
 > The strict zero-visible-launch requirement remains active and currently NOT MET, with an engineering recommendation to reframe to 'no distraction-content exposure' submitted and pending CEO approval.
 > For the comprehensive decision evaluation comparing consumer Accessibility against Device Owner app suspension, see:
 > **[`DECISION_MEMO_PRE_LAUNCH_BLOCKING.md`](DECISION_MEMO_PRE_LAUNCH_BLOCKING.md)**.
