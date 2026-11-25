@@ -1,10 +1,10 @@
 # Architecture Decision Memo: Pre-Launch App Blocking
 
-**To:** Anti-Brainrot Leadership & Product Team  
+**To:** CEO & Product Leadership  
 **From:** Anti-Brainrot Engineering  
 **Date:** 2026-11-25  
 **Subject:** Comparative Evaluation: Consumer Accessibility vs. Device Owner App Suspension for Pre-Launch Interception  
-**Status:** Final Decision Memo  
+**Status:** Recommendation Submitted for CEO Approval (Zero-Visible-Launch Requirement Active & Currently Unmet)  
 **Related Documents:**
 * Feasibility Report: [`technical_feasibility_pre_launch_app_blocking.md`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/technical_feasibility_pre_launch_app_blocking.md)
 * Physical Device Multi-Platform Report: [`physical_device_multiplatform_verification_report.md`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/physical_device_multiplatform_verification_report.md)
@@ -12,50 +12,52 @@
 
 ---
 
-## 1. Context & The Core Question
+## 1. Context & The Core Requirement
 
-Our initial product specification defined a strict requirement:
+Our current product specification establishes a strict requirement:
 > **"No visible native-app launch"**: Anti-Brainrot must intercept distraction applications (YouTube, Instagram, Facebook, Snapchat) without allowing the native target application to open or render any frame on screen.
 
-Recent full-rate video audits on physical hardware (Nothing Phone (1), Android 15 API 35, Commit `8687a62`) established that while Anti-Brainrot guarantees **0% distraction feed and camera content exposure**, the target app’s official splash window is visibly displayed before `BlockingActivity` appears:
-* **YouTube (`v21.46.522`)**: Splash window visible for **~0.50s** in recording (~0.9s from launch injection; 0 video thumbnails or feeds exposed).
-* **Snapchat (`v14.33.2.0`)**: Splash window visible for **~0.77s** in recording (~1.1s from launch injection; 0 camera viewports or chats exposed).
+### Current Physical Hardware Findings (Nothing Phone (1), Android 15 API 35)
+Full-rate video audits from the physical device tests (commit `8687a62`) established the following:
+* **YouTube (`v21.46.522`)**: The official dark splash window is visible in the recording for **~0.50s** (~0.9s from launch injection). Across all 707 decoded frames, **no feed content** (video recommendations, thumbnails, comments, or search bars) was observed before `BlockingActivity` appeared.
+* **Snapchat (`v14.33.2.0`)**: The official bright yellow splash window is visible in the recording for **~0.77s** (~1.1s from launch injection). Across all 630 decoded frames, **no camera viewport, story, or chat content** was observed before `BlockingActivity` appeared.
+* **Facebook (`com.facebook.katana`)**: Not installed on the physical handset; formally marked **`UNAVAILABLE / UNTESTED ON DEVICE`**.
+* **Requirement Status**: Because target splash windows are visibly displayed, the strict **"no visible native-app launch" requirement is NOT MET** by the current implementation. This requirement is not waived or modified; any change to the requirement requires formal CEO approval.
 
-This memo evaluates whether **Device Owner App Suspension** (`setPackagesSuspended`) should replace or augment the **Consumer Accessibility Approach**, compares their feasibility on ordinary consumer phones, and delivers a definitive architectural recommendation.
+This memo evaluates whether **Device Owner App Suspension** (`setPackagesSuspended`) or the **Consumer Accessibility Approach** can fulfill product requirements, compares their technical and operational constraints, and provides an engineering recommendation awaiting CEO decision.
 
 ---
 
-## 2. Option Comparison
+## 2. Technical Evaluation of Approaches
 
 ### Option 1: Current Consumer Accessibility Approach
 * **OS Mechanism:** Standard Android `AccessibilityService` listening for `TYPE_WINDOW_STATE_CHANGED`. Fast in-memory policy evaluation (<1ms) dispatches `BlockingActivity` via `Intent.FLAG_ACTIVITY_NEW_TASK`.
-* **Content Protection:** **100% Effective Against Feeds.** Target distraction feeds, video recommendations, reels trays, stories, and camera viewports are completely shielded (0% content exposure across all validated physical recordings).
-* **Visible Splash Exposure:** **Present.** The target app process is initialized by Android `ActivityTaskManagerService` (ATMS), and its initial splash window is drawn before the accessibility event reaches our service.
-* **Can it meet "No Visible Native-App Launch" on ordinary consumer phones?**  
-  **NO (FAILS).** This is an architectural limitation of Android's accessibility framework. No non-privileged application can intercept intent dispatch before WindowManager draws the initial splash window.
-* **User Onboarding & Friction:** **Moderate / Standard Consumer Flow.** Requires navigating to *Settings $\to$ Accessibility $\to$ Installed Apps $\to$ Anti-Brainrot* to enable the service. No PC, factory reset, or terminal commands required.
-* **UX & Brand Alignment:** **Excellent.** Launches Anti-Brainrot's branded Compose UI presenting mindful choices: 54dp "Open Matiks" duel CTA, "Continue in Filtered Browser", or exit to home.
-* **Device Compatibility:** **Universal.** Works across all modern Android versions (Android 8.0 through 15+) regardless of device OEM, user profiles, or linked accounts.
-* **Google Play Distribution:** **Permitted with Justification.** Fully eligible for Google Play Store distribution under the Accessibility API Policy for digital wellbeing/app management, requiring prominent in-app disclosure and affirmative user consent.
+* **Observed Content Shielding:** In the reviewed physical recordings on Nothing Phone (1) Android 15, no video feed, recommendation, story, or camera viewport content was observed for the tested YouTube and Snapchat runs. Facebook remains untested on physical hardware. Universal protection across untested apps, Android versions, or OEM skins is not claimed.
+* **Visible Splash Exposure:** The target app process is initialized by Android `ActivityTaskManagerService` (ATMS), and its initial splash window is drawn before the accessibility event reaches our service (~0.50s for YouTube, ~0.77s for Snapchat in physical tests).
+* **Meets "No Visible Native-App Launch" on Consumer Phones?**  
+  **NO (NOT MET).** Non-privileged applications cannot hook into ATMS or WindowManager before the target application's window is initialized and drawn.
+* **User Onboarding & Friction:** Moderate consumer flow. The user navigates to *Settings $\to$ Accessibility $\to$ Installed Apps $\to$ Anti-Brainrot* to enable the service.
+* **UX & Brand Value:** Launches Anti-Brainrot's custom Compose UI ("Open Matiks" 54dp CTA, "Continue in Filtered Browser", and mindful interruption prompts).
+* **Google Play Distribution:** Standard consumer distribution path under Google Play's Accessibility API Policy for digital wellbeing/app management, requiring prominent in-app disclosure and affirmative user consent.
 
 ---
 
 ### Option 2: Device Owner App Suspension (`setPackagesSuspended`)
-* **OS Mechanism:** Enterprise MDM API (`DevicePolicyManager.setPackagesSuspended`) executed by a Device Policy Controller (DPC).
-* **Content Protection:** **100% Pre-Launch Suppression.** Intercepts launches inside `system_server` before activity creation or process instantiation.
-* **Visible Splash Exposure:** **Zero.** The OS cancels launch before any window or splash frame can be composited.
-* **Can it meet "No Visible Native-App Launch" on ordinary consumer phones?**  
-  **NO (FAILS FOR CONSUMERS).** While technically capable of zero-frame suppression on a *dedicated enterprise device*, it **cannot be deployed to ordinary consumer phones in standard use**. Android strictly prohibits an app from becoming Device Owner if any user account (Google, WhatsApp, email) exists on the device.
-* **User Onboarding & Setup Friction:** **Catastrophic / Non-Consumer Barrier.**
-  1. **Primary Profile Scope (User 0):** Consumer social apps are installed on User 0. A Profile Owner (work profile) is partitioned to secondary containers (User 10) and has zero authority to suspend User 0 apps. Device Owner on User 0 is mandatory.
-  2. **Zero-Accounts Precondition:** Setting Device Owner via ADB (`adb shell dpm set-device-owner ...`) strictly throws `IllegalStateException: Not allowed to set the device owner because there are already some accounts on the device`.
-  3. **Setup Path:** The user must either **factory-reset their phone** and scan a QR code 6 times during OOBE setup before logging into Google, or remove every personal account and tether to a PC via USB debugging. Over 99.5% of consumer users will abandon setup.
-* **UX & Brand Alignment:** **Severe Downgrade.** When a suspended app is tapped, Android displays the rigid system dialog **`ActionDisabledByAdminDialog`** ("Can't open app / Action disabled by admin") with a single "OK" button. Anti-Brainrot cannot display its "Open Matiks" CTA or clean-web redirection. *(Note: Intercepting this admin dialog via accessibility creates a hybrid architecture that compounds setup friction and still flashes the OS dialog).*
-* **Device Compatibility Limits:**
-  - Cannot suspend active admin or critical system packages (dialer, installer, emergency services).
-  - Mutually exclusive with existing MDM software (e.g. Google Family Link, Microsoft Intune, corporate work profiles).
-  - OEM skins (MIUI/HyperOS, ColorOS, OneUI) frequently restrict third-party DPC services unless certified enterprise partners.
-* **Google Play Distribution:** **Prohibited / Incompatible.** Google Play does not permit general consumer apps to self-promote to Device Owner or bundle DPC provisioning scripts. The app would be unpublishable on the consumer Play Store.
+* **OS Mechanism:** Enterprise MDM API (`DevicePolicyManager.setPackagesSuspended`) invoked by an active Device Policy Controller (DPC).
+* **Documented Guarantee & Prototype Evidence:**
+  - *Android Documentation Guarantee:* Under official Android documentation, suspended packages cannot start activities; launch intents are blocked by the OS framework, and the system displays `ActionDisabledByAdminDialog`.
+  - *Empirical Prototype Evidence:* On an Android 13 API 33 emulator (`RUN-DPC-20261108-V2`), `setPackagesSuspended()` was validated on the `com.instagram.android` test fixture, preventing fixture activity launch with 0 fixture frames rendered. This empirical prototype demonstrates API behavior under test conditions; it is not generalized as a universal guarantee across all Android OEM variants or hardware.
+* **Meets "No Visible Native-App Launch" on Ordinary Consumer Phones?**  
+  **NO (INCOMPATIBLE WITH STANDARD CONSUMER ONBOARDING).** While the API guarantees activity blocking when Device Owner is active, ordinary consumer devices in active daily use cannot be provisioned as Device Owner without specialized, high-friction setup.
+* **Provisioning Models & User Onboarding:**
+  1. *Enterprise Production Provisioning (QR / Zero-Touch / NFC):* Device Owner enrollment must occur during initial setup (OOBE) on an unprovisioned or factory-reset device, *before* personal user accounts are added.
+  2. *Development / ADB Provisioning:* On an already-configured device, setting Device Owner via USB debugging (`dpm set-device-owner`) requires that no user accounts exist on the device, failing with `IllegalStateException` if accounts are present.
+  3. *Profile Owner Nuance:* On personally-owned devices (BYOD), a Profile Owner manages only the work profile container and cannot control applications in the personal profile (User 0), where consumer social apps reside. While organization-owned managed profiles (COPE on Android 11+) possess specific delegated parent-profile capabilities, consumer devices do not operate under enterprise COPE management.
+  4. *Consumer Friction:* Requiring a factory reset during OOBE or developer USB ADB setup introduces severe onboarding friction compared to standard consumer in-app settings guidance.
+* **UX Impact:** When a suspended package is launched, the OS framework displays `ActionDisabledByAdminDialog` ("Can't open app / Action disabled by admin") with an "OK" button. Anti-Brainrot's custom Compose UI ("Open Matiks", clean-web redirection) cannot be presented by this API directly.
+* **Google Play Distribution & Review Status:**
+  - DPC applications can be published on Google Play (e.g. enterprise EMM agents). However, installing an app from Google Play does not and cannot grant Device Owner authority automatically; Device Owner requires out-of-band provisioning (OOBE QR enrollment or ADB).
+  - The review outcome and policy reception of a consumer-facing digital wellbeing app requiring out-of-band Device Owner provisioning on Google Play is **unknown and unverified**.
 
 ---
 
@@ -63,45 +65,41 @@ This memo evaluates whether **Device Owner App Suspension** (`setPackagesSuspend
 
 | Dimension | Option 1: Consumer Accessibility (Current) | Option 2: Device Owner App Suspension |
 | :--- | :--- | :--- |
-| **Distraction Content Exposure (Feeds/Camera)** | **0% Exposed (Fully Protected)** | **0% Exposed (Fully Protected)** |
-| **Target App Splash Window Visible?** | **Yes (~0.5s–~0.8s on physical device)** | **No (0 frames rendered)** |
-| **Meets Strict "No Visible Launch" Goal on Consumer Phones?** | **NO (OS architecture limitation)** | **NO (Setup/account barriers prevent consumer use)** |
-| **Mindful Compose UI ("Open Matiks" CTA)** | **Yes (Native Compose screen)** | **No (Rigid OS `ActionDisabledByAdminDialog`)** |
-| **Clean-Web Browser Redirection** | **Yes (Direct in-app handoff)** | **No (OS blocks activity dispatch)** |
-| **Consumer Onboarding Friction** | **Moderate (In-settings switch toggle)** | **Catastrophic (Factory reset or USB ADB + zero accounts)** |
-| **Target User Scope** | **Primary personal profile (User 0)** | **Primary personal profile (User 0)** |
-| **Google Play Store Viability** | **Viable (Standard store distribution)** | **Unviable (Enterprise / sideload only)** |
-| **Work Profile / Family Link Compatibility** | **Compatible** | **Incompatible (Mutual exclusion)** |
+| **Observed Content Shielding (Feeds/Camera)** | **No feed/camera content observed in tested YouTube & Snapchat runs; Facebook untested** | **Documented OS activity block; 0 fixture frames in emulator prototype** |
+| **Target App Splash Window Visible?** | **Yes (~0.5s–~0.8s observed on Nothing Phone (1))** | **No (OS cancels launch prior to window composition)** |
+| **Meets Current "No Visible Launch" Requirement?** | **NO (Requirement currently NOT MET)** | **Technically yes if provisioned; unviable consumer setup** |
+| **Presents Branded "Open Matiks" / Clean-Web UI** | **Yes (Native Compose screen with 54dp CTA)** | **No (Rigid OS `ActionDisabledByAdminDialog`)** |
+| **Setup & Onboarding Model** | **Standard in-settings toggle (Accessibility)** | **Out-of-band provisioning (Factory reset OOBE or ADB with 0 accounts)** |
+| **Target Application Scope** | **Primary personal profile (User 0)** | **Primary personal profile (User 0)** |
+| **Play Store Distribution Model** | **Direct consumer install via Play Store** | **Play Store install cannot grant DO; requires out-of-band enrollment** |
+| **Play Policy Review Outcome** | **Subject to Accessibility API wellbeing review** | **Unknown / unverified for consumer wellbeing DPC** |
 
 ---
 
-## 4. Definitive Recommendation
+## 4. Engineering Recommendations (Submitted for CEO Approval)
 
-### Recommendation: Retain Option 1 (Consumer Accessibility) and Formally Reframe Product Criteria
+Engineering submits the following recommendations for CEO consideration and decision:
 
-1. **Reframe Product Success Criteria:**
-   The executive and product teams should reframe the product metric from *"zero-visible-launch"* to **"zero-distraction-content exposure"**.
-   - *Reasoning:* On standard consumer Android devices, "zero-visible-launch" is an architectural impossibility without enterprise-level device provisioning.
-   - *Reality:* Our physical device tests prove that Option 1 already achieves 100% feed/camera shielding. Users never see algorithmic video feeds, stories, or chat viewports.
+1. **Recommendation A: Retain Option 1 (Consumer Accessibility) as the Practical Path**
+   - *Rationale:* Consumer Accessibility allows standard Play Store distribution, preserves the branded "Open Matiks" and clean-web redirection experience, and successfully shielded feed and camera content in all tested physical runs.
+   - *Limitation Acknowledged:* It cannot satisfy the strict "no visible native-app launch" requirement because splash screens are visible.
 
-2. **Reject Option 2 (Device Owner) for Consumer Release:**
-   Device Owner app suspension must not be pursued for consumer Anti-Brainrot:
-   - Requiring users to wipe their phones or strip all personal accounts is a fatal onboarding barrier.
-   - Replacing our thoughtful, mindful "Open Matiks" and clean-web redirection UI with a harsh enterprise error box contradicts our product identity.
-   - It would permanently disqualify Anti-Brainrot from standard Google Play Store distribution.
+2. **Recommendation B (Proposed Product Decision): Consider Formally Reframing the Acceptance Criteria**
+   - Engineering recommends that CEO/Product consider reframing the acceptance criteria from *"no visible native-app launch"* to **"no distraction-content exposure"** (confirming that algorithmic feeds, recommendations, reels, stories, and cameras never render).
+   - **Decision Status:** **PENDING CEO APPROVAL.** The "no visible native-app launch" requirement remains in effect as **NOT MET** until the CEO formally decides to reframe or retain it.
 
-3. **Retain DPC Prototype Code as Specialized Reference Only:**
-   The existing DPC prototype files (`test_fixtures/dpc_prototype/`) remain valuable technical artifacts demonstrating that engineering thoroughly evaluated OS capabilities. No further DPC code should be merged into production.
+3. **Recommendation C: Reject Option 2 (Device Owner) for Consumer Release**
+   - *Rationale:* Out-of-band provisioning (OOBE QR setup after factory reset or account-free ADB setup) is incompatible with ordinary consumer onboarding, and the system error dialog (`ActionDisabledByAdminDialog`) eliminates Anti-Brainrot's core mindful redirection value.
 
 ---
 
-## 5. Unresolved Assumptions & Risk Register
+## 5. Unresolved Assumptions & Risks
 
-1. **User Perception of Splash Screen Interception:**
-   - *Assumption:* Consumers will accept a transient ~0.5s–~0.8s target app splash window as long as the distraction feed is never shown and the mindful blocker immediately takes over.
-   - *Mitigation:* In-app messaging sets expectations that Anti-Brainrot acts as a mindful shield redirecting launches.
-2. **Google Play Accessibility API Policy Compliance:**
-   - *Assumption:* Google Play review will accept Anti-Brainrot's non-disability Accessibility usage under digital wellbeing guidelines.
-   - *Requirement:* Production release must maintain prominent in-app disclosure prior to the settings redirect, affirmative user opt-in, and strict on-device data processing guarantees.
-3. **Official Facebook Physical Verification:**
-   - *Status:* Remains `UNAVAILABLE / UNTESTED ON DEVICE` until official `com.facebook.katana` is installed and verified on the Nothing Phone (1).
+1. **CEO Decision on Acceptance Criteria:**
+   - Whether the product will retain the strict "no visible native-app launch" goal (which cannot be met on consumer Android without Device Owner setup) or formally reframe to "no distraction-content exposure".
+2. **User Perception of Splash Screen Interception:**
+   - Whether users find a ~0.5s–~0.8s splash screen acceptable if no feeds/cameras are exposed and the mindful redirect immediately appears.
+3. **Google Play Accessibility API Policy Review:**
+   - Play Store approval is subject to Google Play policy team evaluation of non-disability Accessibility usage with prominent in-app disclosure and affirmative consent.
+4. **Facebook Hardware Verification:**
+   - Official Facebook app behavior remains `UNAVAILABLE / UNTESTED ON DEVICE` until installed and verified on physical hardware.

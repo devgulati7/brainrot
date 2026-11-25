@@ -119,9 +119,9 @@ Android enforces a strict architectural division between **Device Owner** (DO) a
        ```
      * **Zero-Accounts Precondition**: Setting a Device Owner via ADB fails with `IllegalStateException` if **any** user accounts (Google, email, WhatsApp, etc.) are already registered on the device. All accounts must be completely removed prior to provisioning.
 2. **Profile Owner Scope (Managed Work Profile)**:
-   - Profile Owner controls only its own managed work profile container (a distinct secondary Android user ID, e.g. User 10).
-   - Profile Owner setup can be initiated at runtime via Intent without factory resetting the device. However, **Profile Owner authority is strictly partitioned to the managed profile and does NOT give control over the same apps installed in the personal profile (User 0)**.
-   - Consequently, Profile Owner cannot be used to block the user's primary personal social media apps. Profile Owner setup is neither identical to nor interchangeable with Device Owner provisioning.
+   - On personally-owned devices (BYOD), a Profile Owner manages only its own work profile container and cannot control applications in the personal profile (User 0), where consumer social apps reside.
+   - On organization-owned devices with managed profiles (such as Android 11+ COPE), Profile Owners possess specific delegated parent-profile capabilities (e.g. `setPersonalAppsSuspended()` on Android 11+). However, ordinary consumer devices do not operate under enterprise COPE management.
+   - Consequently, ordinary personal work profiles cannot be used to manage personal social media apps on consumer handsets.
 3. **Consumer Classification**: Because Device Owner provisioning requires either factory-reset QR enrollment or USB ADB shell commands on a device stripped of all accounts, it **cannot be described or deployed as an ordinary consumer onboarding flow**. It is viable only for dedicated enterprise/parental managed hardware or specialized technical users.
 
 #### 1F. Empirical Validation on Disposable API 33 Emulator (`RUN-DPC-20261108-V2`)
@@ -297,7 +297,8 @@ The product options are distinct and carry specific technical and user onboardin
 > The consumer reactive path does not satisfy the strict pre-launch zero-opening product goal. Product management and executive leadership must decide whether to position Anti-Brainrot as a specialized Device Owner tool (accepting high onboarding friction) or reframe the product promise as rapid reactive redirection within consumer Google Play constraints, without weakening the engineering acceptance standard.
 >
 > **Physical Device Audit Reconciliation & Decision Memo (2026-11-25)**:
-> Subsequent physical hardware audits on the Nothing Phone (1) (Android 15 API 35, Commit `8687a62`) confirmed that the reactive consumer Accessibility path achieves **100% feed and camera content shielding (0% exposure)**, but visibly renders the target app splash screen (~0.50s on YouTube, ~0.77s on Snapchat; ~0.9s–~1.1s latency).
+> Subsequent physical hardware audits on the Nothing Phone (1) (Android 15 API 35, Commit `8687a62`) confirmed that in reviewed launch recordings for YouTube and Snapchat, no feed, recommendation, story, or camera viewport content was observed before `BlockingActivity`, but target app splash screens were visibly rendered (~0.50s on YouTube, ~0.77s on Snapchat; ~0.9s–~1.1s latency). Facebook remains untested on hardware.
+> The strict zero-visible-launch requirement remains active and currently NOT MET, with an engineering recommendation to reframe to 'no distraction-content exposure' submitted and pending CEO approval.
 > For the comprehensive decision evaluation comparing consumer Accessibility against Device Owner app suspension, see:
 > **[`DECISION_MEMO_PRE_LAUNCH_BLOCKING.md`](DECISION_MEMO_PRE_LAUNCH_BLOCKING.md)**.
 
