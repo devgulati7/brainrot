@@ -53,8 +53,10 @@ class InstagramReelGestureFilterTest {
         if (trimmed.contains("/direct/")) {
             val closeBtns = doc.select("svg[aria-label=Close], [aria-label=Close]")
             for (closeBtn in closeBtns) {
-                // 1. Check for semantic dialog / modal container enclosing this close button
-                var container: Element? = closeBtn.closest("[role=dialog], [role=presentation], [aria-modal=true]")
+                // 1. Check for semantic dialog / modal container enclosing this close button.
+                // Note: role="presentation" is intentionally excluded because frameworks (e.g. React/Instagram)
+                // frequently apply it to general layout wrappers that enclose both the viewer and the chat history.
+                var container: Element? = closeBtn.closest("[role=dialog], [aria-modal=true]")
                 if (container == null) {
                     // 2. Find lowest common ancestor containing video, stopping before page layout boundaries
                     var curr = closeBtn.parent()
@@ -391,6 +393,41 @@ class InstagramReelGestureFilterTest {
         val doc = Jsoup.parse(html)
         assertTrue(
             "Real shared Reel modal must be detected even when an unrelated Close button appears earlier in the document",
+            isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/")
+        )
+    }
+
+    @Test
+    fun testDom_ordinaryVideoLightbox_withinPresentationLayoutWrapper_remainsUnblocked() {
+        // Frameworks like React/Instagram frequently place role="presentation" on general layout wrappers.
+        // If such a wrapper encloses both an ordinary video lightbox and an unrelated Reel link in the chat,
+        // role="presentation" must NOT be treated as a modal boundary, preventing false classification.
+        val html = """
+            <html><body>
+                <div class="page-layout-wrapper" role="presentation">
+                    <main role="main">
+                        <div class="chat-thread">
+                            <div class="message-bubble">
+                                <span>Check out this cool Reel:</span>
+                                <a href="/reel/DfhCob9NQ6F/">https://instagram.com/reel/DfhCob9NQ6F/</a>
+                            </div>
+                        </div>
+                        <div class="media-lightbox-overlay">
+                            <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                            <div class="media-content">
+                                <video src="personal_dog_video.mp4" controls></video>
+                                <div class="media-controls">
+                                    <span>0:15 / 0:30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse(
+            "Ordinary video lightbox within a role='presentation' layout wrapper must remain UNBLOCKED",
             isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/")
         )
     }

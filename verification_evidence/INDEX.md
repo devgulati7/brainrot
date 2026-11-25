@@ -47,7 +47,7 @@ verification_evidence/
 ├── gradle_logs/
 │   ├── gradle_test_output.log                # Full raw Gradle stdout/stderr for cleanTest testDebugUnitTest (all 81 unit tests)
 │   └── gradle_assemble_output.log            # Full raw Gradle stdout/stderr for assembleDebug
-├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (109 tests total)
+├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (110 tests total)
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyMatrixTest.xml
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyTest.xml
 │   ├── TEST-com.antibrainrot.app.browser.FilteringBridgeSecurityTest.xml
@@ -226,7 +226,7 @@ verification_evidence/
 ### Friend-Shared Reel Flow & Bidirectional Gesture Interception Fix (Physical Nothing Phone (1))
 * **Flow Tested:** Signed-in test account on Nothing Phone (1), opened friend chat thread, tapped friend-shared Reel attachment.
 * **Bug Reproduction & Root Cause:** Mobile web Instagram opens an in-chat full-screen modal viewer (`svg[aria-label="Close"]` + `<video>`) without changing the URL pathname (`/direct/t/{id}/`). Previously, `isDirectReelPage()` only recognized `/reels?/{id}`, returning false and leaving the gesture listener unbound. Furthermore, touch handling only checked upward swipes (`deltaY > 30`), allowing downward swiping (`deltaY < -25`) to scroll the page and expose 15+ endless suggested Reels. Additionally, searching up to 15 ancestors from a single close button risked traversing into parent layout containers that enclose underlying chat history.
-* **Fix Implemented:** Updated `FilterScripts.kt` to iterate across all candidate Close buttons in the document and strictly scope Reel detection to the active viewer container enclosing each button (either via semantic dialog overlays `[role="dialog"], [role="presentation"], [aria-modal="true"]` or the lowest common ancestor containing `<video>` bounded before page layout tags `<main>`, `<section>`, `[role="main"]`, or `<body>`). Reel markers (`a[href*="/reel/"]`, `a[href*="/reels/"]`, or `[aria-label*="reel" i]`) are evaluated exclusively within this container; content outside the active modal (such as Reel links in the chat feed) is never inspected. Bidirectional swipes (`Math.abs(deltaY) > 25`), fast flings (`|vy| > 0.30 px/ms`), and wheel/keyboard scrolls are intercepted.
+* **Fix Implemented:** Updated `FilterScripts.kt` to iterate across all candidate Close buttons in the document and strictly scope Reel detection to the active viewer container enclosing each button (either via semantic dialog overlays `[role="dialog"]` and `[aria-modal="true"]`, with `role="presentation"` strictly excluded to prevent false positives from general layout wrappers, or the lowest common ancestor containing `<video>` bounded before page layout tags `<main>`, `<section>`, `[role="main"]`, or `<body>`). Reel markers (`a[href*="/reel/"]`, `a[href*="/reels/"]`, or `[aria-label*="reel" i]`) are evaluated exclusively within this container; content outside the active modal (such as Reel links in the chat feed) is never inspected. Bidirectional swipes (`Math.abs(deltaY) > 25`), fast flings (`|vy| > 0.30 px/ms`), and wheel/keyboard scrolls are intercepted.
 * **Physical Device Retest Results:**
   - Downward swipe on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
   - Upward advance on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
@@ -245,7 +245,7 @@ verification_evidence/
   - **Direct Messaging (`/direct/inbox/`)**: **PASS** (scrollable, no blocked overlay)
 
 ### Unit Test Execution
-* Full suite: `./gradlew testDebugUnitTest` executed with **109 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest` with 21 tests covering route matching, gesture simulation, and authentic DOM selector specification).
+* Full suite: `./gradlew testDebugUnitTest` executed with **110 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest` with 22 tests covering route matching, gesture simulation, and authentic DOM selector specification).
 
 ---
 

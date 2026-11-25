@@ -65,8 +65,10 @@ object FilterScripts {
                         const closeBtns = document.querySelectorAll('svg[aria-label="Close"], [aria-label="Close"]');
                         for (let b = 0; b < closeBtns.length; b++) {
                             const closeBtn = closeBtns[b];
-                            // 1. Check for semantic dialog / modal container enclosing this close button
-                            let container = closeBtn.closest('[role="dialog"], [role="presentation"], [aria-modal="true"]');
+                            // 1. Check for semantic dialog / modal container enclosing this close button.
+                            // Note: role="presentation" is intentionally excluded because frameworks (e.g. React/Instagram)
+                            // frequently apply it to general layout wrappers that enclose both the viewer and the chat history.
+                            let container = closeBtn.closest('[role="dialog"], [aria-modal="true"]');
                             if (!container) {
                                 // 2. Find lowest common ancestor containing video, stopping before page layout boundaries
                                 let curr = closeBtn.parentElement;
