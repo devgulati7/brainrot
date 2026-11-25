@@ -232,8 +232,8 @@ verification_evidence/
   - Upward advance on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
   - Normal routes (Direct Messages inbox, profile, Explore): **100% scrollable, 0 block triggers verified on handset**.
 * **Non-Reel Message Attachments & Lightbox Scoping Status:**
-  - Ordinary single/multi-video DM attachments, lightboxes with chat-level Reel links, and audio shares/voice notes: **PASS via DOM Selector Specification Suite** (`InstagramReelGestureFilterTest.kt`), verifying bounded container isolation and 0 false blocks.
-  - *Physical Handset Verification for Incoming Non-Reel Video/Voice Shares:* **PENDING** (live handset testing with incoming personal video/voice note messages has not been performed on the device).
+  - Ordinary single/multi-video DM attachments, lightboxes with chat-level Reel links, and audio shares/voice notes: **PASS via DOM Selector Specification Suite** (`InstagramReelGestureFilterTest.kt`), which specifies selector contracts and container isolation using representative, hand-written HTML fixtures parsed with Jsoup (these tests specify selector behavior and do not prove compatibility with Instagram's live DOM).
+  - *Physical Handset Verification for Incoming Non-Reel Video/Voice Shares:* **PENDING** (live handset testing with incoming personal video/voice note messages has not been performed on the physical device).
 * **Clean Hardware Recording (Zero Private Messages):** [`recordings/friend_chat_reel_verification_clean.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/friend_chat_reel_verification_clean.mp4) (16.4s, 900x2000, H.264)
 * **Extracted Verification Frames:** [`demo_frames/physical_chat_reel/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/physical_chat_reel/) (`01_shared_reel_playing.png`, `02_downward_swipe_blocked.png`, `03_shared_reel_reopened.png`, `04_upward_advance_blocked.png`)
 
@@ -245,7 +245,7 @@ verification_evidence/
   - **Direct Messaging (`/direct/inbox/`)**: **PASS** (scrollable, no blocked overlay)
 
 ### Unit Test Execution
-* Full suite: `./gradlew testDebugUnitTest` executed with **110 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest` with 22 tests covering route matching, gesture simulation, and authentic DOM selector specification).
+* Full suite: `./gradlew testDebugUnitTest` executed with **110 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest` with 22 tests covering route matching, gesture simulation, and DOM selector specification using representative hand-written HTML fixtures).
 
 ---
 

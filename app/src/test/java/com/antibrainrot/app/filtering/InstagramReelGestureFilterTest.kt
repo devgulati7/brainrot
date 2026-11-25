@@ -19,10 +19,11 @@ import java.util.regex.Pattern
  * 3. Normal scrolling on unaffected routes (profiles, Explore/Search, Direct messages) is never disabled.
  *
  * NOTE ON JSOUP TEST COVERAGE:
- * The Jsoup tests in this file serve as a dedicated DOM Selector Specification Test Suite. They specify
- * and verify CSS selector contracts, modal boundary resolution, and subtree isolation against authentic
- * HTML DOM trees. They model and specify the selector decisions used by the production script in FilterScripts.kt,
- * rather than serving as end-to-end browser runtime integration coverage.
+ * The Jsoup tests in this file serve as a dedicated DOM Selector Specification Test Suite. They use
+ * representative, hand-written HTML fixtures parsed with Jsoup to specify and verify CSS selector contracts,
+ * modal boundary resolution, and subtree isolation logic used by the production script in FilterScripts.kt.
+ * These tests specify selector behavior and do not prove compatibility with Instagram's live DOM, nor
+ * do they serve as end-to-end browser runtime integration coverage.
  */
 class InstagramReelGestureFilterTest {
 
@@ -33,7 +34,7 @@ class InstagramReelGestureFilterTest {
      * This method specifies and verifies the exact selector contracts and modal boundary
      * resolution logic executed in the browser by FilterScripts.kt.
      *
-     * It parses and traverses authentic HTML DOM trees using Jsoup to assert:
+     * It parses and traverses representative, hand-written HTML fixtures using Jsoup to assert:
      * 1. Direct Reel URL matching (/reel/{id} or /reels/{id}).
      * 2. Iteration across ALL candidate close buttons in the document to prevent earlier
      *    banners or toasts from masking active viewer modals.
@@ -204,12 +205,12 @@ class InstagramReelGestureFilterTest {
         assertTrue("Modal with Reel label must be recognized as Reel viewer", isReelWithLabel)
     }
 
-    // ==========================================
-    // FOCUSED REAL HTML DOM & CSS SELECTOR TESTS
-    // ==========================================
+    // ==============================================================
+    // DOM SELECTOR SPECIFICATION TESTS (HAND-WRITTEN HTML FIXTURES)
+    // ==============================================================
 
     @Test
-    fun testDom_realSharedReelModal_matchesReelPage() {
+    fun testDom_sharedReelModalFixture_matchesReelPage() {
         val html = """
             <html><body>
                 <div class="instagram-app-root">
@@ -228,7 +229,7 @@ class InstagramReelGestureFilterTest {
             </body></html>
         """.trimIndent()
         val doc = Jsoup.parse(html)
-        assertTrue("Real shared Reel modal with scoped Reel links/labels must be matched", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+        assertTrue("Shared Reel modal fixture with scoped Reel links/labels must be matched", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
     }
 
     @Test
@@ -365,7 +366,7 @@ class InstagramReelGestureFilterTest {
     }
 
     @Test
-    fun testDom_realReelModal_withUnrelatedCloseButtonEarlierInDocument_isDetected() {
+    fun testDom_sharedReelModalFixture_withUnrelatedCloseButtonEarlierInDocument_isDetected() {
         val html = """
             <html><body>
                 <div class="cookie-banner-announcement">
@@ -393,7 +394,7 @@ class InstagramReelGestureFilterTest {
         """.trimIndent()
         val doc = Jsoup.parse(html)
         assertTrue(
-            "Real shared Reel modal must be detected even when an unrelated Close button appears earlier in the document",
+            "Shared Reel modal fixture must be detected even when an unrelated Close button appears earlier in the document",
             isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/")
         )
     }
