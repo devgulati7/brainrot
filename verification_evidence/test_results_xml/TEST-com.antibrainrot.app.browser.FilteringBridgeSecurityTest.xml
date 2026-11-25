@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-25T16:40:42" hostname="LAPTOP-M1BS94VO" time="0.054">
+<testsuite name="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-25T16:49:03" hostname="LAPTOP-M1BS94VO" time="0.06">
   <properties/>
-  <testcase name="testPlatformOriginsCatalogCoverage" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.002"/>
-  <testcase name="testCrossFrameAndSubframe_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.005"/>
-  <testcase name="testAllowedPlatformOrigin_validCount_acceptedAndDispatched" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.017"/>
-  <testcase name="testUnapprovedOrigin_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.008"/>
-  <testcase name="testRepeatedMessages_rateLimited" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.011"/>
-  <testcase name="testInvalidAndOutOfRangeCounts_ignored" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.009"/>
+  <testcase name="testPlatformOriginsCatalogCoverage" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.003"/>
+  <testcase name="testCrossFrameAndSubframe_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.004"/>
+  <testcase name="testAllowedPlatformOrigin_validCount_acceptedAndDispatched" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.02"/>
+  <testcase name="testUnapprovedOrigin_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.011"/>
+  <testcase name="testRepeatedMessages_rateLimited" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.015"/>
+  <testcase name="testInvalidAndOutOfRangeCounts_ignored" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.006"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

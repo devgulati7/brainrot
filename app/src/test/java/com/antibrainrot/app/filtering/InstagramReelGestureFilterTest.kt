@@ -37,9 +37,10 @@ class InstagramReelGestureFilterTest {
      * 1. Direct Reel URL matching (/reel/{id} or /reels/{id}).
      * 2. Iteration across ALL candidate close buttons in the document to prevent earlier
      *    banners or toasts from masking active viewer modals.
-     * 3. Modal container resolution: queries nearest semantic dialog overlay ([role="dialog"],
-     *    [role="presentation"], [aria-modal="true"]) or nearest ancestor containing <video>
-     *    bounded before page layout boundaries (<main>, <section>, <body>).
+     * 3. Modal container resolution: queries nearest semantic dialog overlay ([role="dialog"]
+     *    or [aria-modal="true"]) or nearest ancestor containing <video> bounded before
+     *    page layout boundaries (<main>, <section>, <body>). Note: role="presentation" is
+     *    intentionally excluded because general layout wrappers may enclose both the viewer and chat feed.
      * 4. Strict subtree scoping: Reel markers (a[href*="/reel/"], a[href*="/reels/"],
      *    [aria-label*="reel" i]) are queried EXCLUSIVELY within the resolved modal container.
      *    Content outside the container (such as unrelated Reel links in the chat feed)
