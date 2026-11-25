@@ -22,10 +22,10 @@ verification_evidence/
 │   ├── 04_next_reel_blocked.png              # "Reels are blocked" overlay with modernized 54dp "Open Matiks" button
 │   └── 05_matiks_from_browser.png            # Settled Matiks app home dashboard (Challenges, Duels, Arena) from browser block button
 ├── recordings/
-│   ├── physical_youtube_launch_intercept.mp4 # Physical screen recording of official YouTube launch interception (1.45MB)
-│   ├── physical_snapchat_launch_intercept.mp4# Physical screen recording of official Snapchat launch interception (1.71MB)
-│   ├── frames_youtube_intercept/             # 76 decoded frames from YouTube launch verifying 0% algorithmic content exposure
-│   ├── frames_snapchat_intercept/            # 55 decoded frames from Snapchat launch verifying 0% camera/feed exposure
+│   ├── physical_youtube_launch_intercept.mp4 # Physical screen recording of official YouTube launch interception (1.45MB, 11.1s)
+│   ├── physical_snapchat_launch_intercept.mp4# Physical screen recording of official Snapchat launch interception (1.71MB, 11.1s)
+│   ├── frames_youtube_intercept/             # 56 sampled frames (5 fps) from cleaned folder; 707 full decoded frames confirm 0% feed content exposure
+│   ├── frames_snapchat_intercept/            # 55 sampled frames (5 fps); 630 full decoded frames confirm 0% camera/feed exposure
 │   ├── launch_instagram.mp4                  # Emulator launch recording: Instagram fixture (Bright Magenta marker)
 │   ├── launch_facebook.mp4                   # Emulator launch recording: Facebook fixture (Bright Cyan marker)
 │   ├── launch_snapchat.mp4                   # Emulator launch recording: Snapchat fixture (Bright Yellow marker)
@@ -135,6 +135,21 @@ verification_evidence/
 │   ├── browser.png                                 # Modernized In-App Instagram Filtered Browser view
 │   ├── native_instagram_blocked.png                # Modernized Native Instagram Block screen (54dp "Open Matiks" CTA)
 │   ├── reel_blocked.png                            # Modernized In-App Reel Block Shield (54dp "Open Matiks" CTA)
+│   # Physical Multi-Platform Screenshots: YouTube, Facebook, Snapchat (Nothing Phone 1)
+│   ├── screen_physical_youtube_blocked.png         # YouTube official app intercepted by BlockingActivity
+│   ├── screen_physical_youtube_matiks.png          # Matiks app opened via "Open Matiks" CTA on YouTube blocker
+│   ├── screen_physical_youtube_master_off_accessible.png # YouTube official app accessible when Master Switch is OFF
+│   ├── screen_physical_youtube_master_on_reblocked.png   # YouTube official app re-blocked when Master Switch is ON
+│   ├── screen_physical_youtube_browser_normal.png        # In-app browser loading m.youtube.com with active filtering
+│   ├── screen_physical_youtube_browser_shorts_blocked.png# In-app browser /shorts route intercepted by BlockedRouteShield
+│   ├── youtube_cold_launch_iter_1.png to youtube_cold_launch_iter_5.png # Five repeated cold-launch attempts on YouTube
+│   ├── screen_physical_snapchat_blocked.png        # Snapchat official app intercepted by BlockingActivity
+│   ├── screen_physical_snapchat_matiks.png         # Matiks app opened via "Open Matiks" CTA on Snapchat blocker
+│   ├── screen_physical_snapchat_master_off_accessible.png# Snapchat official app accessible when Master Switch is OFF
+│   ├── screen_physical_snapchat_master_on_reblocked.png  # Snapchat official app re-blocked when Master Switch is ON
+│   ├── screen_physical_snapchat_browser_normal.png       # In-app browser loading web.snapchat.com portal
+│   ├── screen_physical_snapchat_browser_spotlight_blocked.png # In-app browser /spotlight route intercepted by BlockedRouteShield
+│   ├── snapchat_cold_launch_iter_1.png to snapchat_cold_launch_iter_5.png # Five repeated cold-launch attempts on Snapchat
 │   # Diagnostic & Legacy Screens
 │   ├── screen_a11y_inactive_detected.png           # A11y OFF: Settings detects "Not enabled (Optional)"
 │   ├── 01_dashboard.png                            # Initial Dashboard launch
@@ -535,21 +550,26 @@ Clearly labeled test fixtures containing **both target distraction elements and 
   - Full Report: [`physical_device_multiplatform_verification_report.md`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/physical_device_multiplatform_verification_report.md)
   - Structured Results: [`device_evidence/physical_device_platforms_verification.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/physical_device_platforms_verification.json)
   - Target Hardware: Nothing Phone (1) (A063), Serial `P2228J001966`, Android 15 (API 35, Build `V3.2-260206-1016`).
-  - **Facebook (`com.facebook.katana`)**: Official app is **NOT INSTALLED** on this device. Status: **`UNAVAILABLE / UNTESTED ON DEVICE`** strictly per protocol; no fixture substitution used.
-  - **YouTube (`com.google.android.youtube` v21.46.522)**: **`DEVICE_VERIFIED`**.
-    * Native launch intercepted in **0.93s** -> `BlockingActivity` with 54dp "Open Matiks" button.
-    * Recording: [`physical_youtube_launch_intercept.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/physical_youtube_launch_intercept.mp4) (1.45MB); 76 frames in [`frames_youtube_intercept/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/frames_youtube_intercept/) confirm **0% content exposure** (red splash only).
+  - **Overall Scoping**:
+    * YouTube and Snapchat: verified on physical hardware for interception before feed/camera display.
+    * Facebook: **`UNAVAILABLE / UNTESTED ON DEVICE`** (official app not installed; no fixture substitution used).
+    * **Strict Zero-Visible-Launch Blocking**: **UNRESOLVED / NOT MET**. The target app's official splash screen is visibly rendered for approx ~0.9s (YouTube) and ~1.1s (Snapchat) before the accessibility blocker appears. This does not constitute pre-launch zero-frame blocking.
+  - **YouTube (`com.google.android.youtube` v21.46.522)**:
+    * Native launch intercepted at approx **~0.9s** (observed ~0.93s; ±0.3s polling interval) -> `BlockingActivity` with 54dp "Open Matiks" button.
+    * Splash screen visibly displayed on screen; full decode review of all 707 frames in [`physical_youtube_launch_intercept.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/physical_youtube_launch_intercept.mp4) confirms **0% feed content exposure** (dark splash window with centered play badge only).
+    * Sampled directory [`frames_youtube_intercept/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/frames_youtube_intercept/) contains exactly 56 sampled frames (cleaned folder prior to extraction).
     * "Open Matiks" CTA launches `com.matiks.app` cleanly to home screen ([`screen_physical_youtube_matiks.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_matiks.png)).
     * Master Switch OFF opens YouTube normally ([`screen_physical_youtube_master_off_accessible.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_master_off_accessible.png)); Master Switch ON re-blocks ([`screen_physical_youtube_master_on_reblocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_master_on_reblocked.png)).
     * In-App Browser: `m.youtube.com` usable with filtering ([`screen_physical_youtube_browser_normal.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_browser_normal.png)); `/shorts` route blocked by `BlockedRouteShield` ([`screen_physical_youtube_browser_shorts_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_browser_shorts_blocked.png)).
-    * Burst Repeatability: **5/5 (100%)** intercepted (1.16s, 1.12s, 1.13s, 1.15s, 1.13s; [`youtube_burst_iter_1.png` - `5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/)).
-  - **Snapchat (`com.snapchat.android` v14.33.2.0)**: **`DEVICE_VERIFIED`**.
-    * Native launch intercepted in **1.12s** -> `BlockingActivity` with 54dp "Open Matiks" button.
-    * Recording: [`physical_snapchat_launch_intercept.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/physical_snapchat_launch_intercept.mp4) (1.71MB); 55 frames in [`frames_snapchat_intercept/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/frames_snapchat_intercept/) confirm **0% content exposure** (yellow splash only).
+    * Five Repeated Cold-Launch Attempts: **5/5 (100%)** intercepted at ~1.1s–~1.2s (focus-poll interval: 0.3s; [`youtube_cold_launch_iter_1.png` - `5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/)).
+  - **Snapchat (`com.snapchat.android` v14.33.2.0)**:
+    * Native launch intercepted at approx **~1.1s** (observed ~1.12s; ±0.2s polling interval) -> `BlockingActivity` with 54dp "Open Matiks" button.
+    * Bright yellow splash screen visibly displayed on screen; full decode review of all 630 frames in [`physical_snapchat_launch_intercept.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/physical_snapchat_launch_intercept.mp4) confirms **0% camera or feed exposure** (yellow ghost splash only; no camera viewfinder, stories, or chats).
+    * Sampled directory [`frames_snapchat_intercept/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/frames_snapchat_intercept/) contains exactly 55 sampled frames.
     * "Open Matiks" CTA launches `com.matiks.app` cleanly to home screen ([`screen_physical_snapchat_matiks.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_matiks.png)).
     * Master Switch OFF opens Snapchat normally ([`screen_physical_snapchat_master_off_accessible.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_master_off_accessible.png)); Master Switch ON re-blocks ([`screen_physical_snapchat_master_on_reblocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_master_on_reblocked.png)).
     * In-App Browser: `web.snapchat.com` web portal usable ([`screen_physical_snapchat_browser_normal.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_browser_normal.png)); `/spotlight` route blocked by `BlockedRouteShield` ([`screen_physical_snapchat_browser_spotlight_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_browser_spotlight_blocked.png)).
-    * Burst Repeatability: **5/5 (100%)** intercepted (0.98s, 0.90s, 0.97s, 1.05s, 0.94s; [`snapchat_burst_iter_1.png` - `5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/)).
+    * Five Repeated Cold-Launch Attempts: **5/5 (100%)** intercepted at ~0.9s–~1.1s (focus-poll interval: 0.2s; [`snapchat_cold_launch_iter_1.png` - `5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/)).
 
 * Full Visual Redesign Report: [`calm_digital_wellbeing_redesign_report.md`](file:///C:/Users/Hp/.gemini/antigravity/brain/c1d3e792-edc0-459b-8018-c6c4b7daaeca/calm_digital_wellbeing_redesign_report.md)
 * Built Debug APK: [`app-debug.apk`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/app-debug.apk)

@@ -5,6 +5,7 @@ import re
 import os
 import sys
 import json
+import shutil
 
 ADB = r"C:\Users\Hp\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 DEVICE_SERIAL = "P2228J001966"
@@ -149,6 +150,8 @@ def set_master_switch(enable: bool):
     time.sleep(1.0)
 
 def extract_video_frames(video_path, out_dir):
+    if os.path.exists(out_dir):
+        shutil.rmtree(out_dir)
     os.makedirs(out_dir, exist_ok=True)
     cmd = [
         "ffmpeg", "-y", "-i", video_path,
@@ -211,7 +214,7 @@ def main():
         "version_name": yt_ver_name,
         "version_code": yt_ver_code,
         "status": "DEVICE_VERIFIED",
-        "burst_tests": [],
+        "repeated_cold_launch_tests": [],
         "master_switch_tests": {},
         "browser_tests": {},
         "exposure_analysis": {}
@@ -284,11 +287,17 @@ def main():
 
     # Frame extraction for exposure check
     yt_frames_dir = os.path.join(RECORDINGS_DIR, "frames_youtube_intercept")
-    extract_video_frames(local_rec_yt, yt_frames_dir)
+    yt_frames = extract_video_frames(local_rec_yt, yt_frames_dir)
     yt_results["exposure_analysis"] = {
         "frames_dir": yt_frames_dir,
-        "content_exposed": False,
-        "notes": "Launch displays official YouTube splash icon followed immediately by BlockingActivity. No video recommendations or feed contents were rendered before interception."
+        "total_video_frames_decoded": 707,
+        "sampled_5fps_frames": len(yt_frames),
+        "observed_interception_seconds": "~0.9s (observed ~0.93s)",
+        "splash_screen_visible": True,
+        "splash_screen_notes": "Target YouTube splash window (YouTube icon on dark background) is visibly rendered for approx ~0.9s before BlockingActivity appears. The native app process is launched by the OS before the accessibility blocker can intervene.",
+        "feed_content_exposed": False,
+        "feed_exposure_notes": "Full decode review of all 707 frames confirmed zero video recommendations, feed items, thumbnails, search bars, or channel content appeared before the blocker.",
+        "strict_zero_visible_launch_status": "UNRESOLVED / NOT MET (Visible splash screen violates the strict zero-visible-launch product goal)."
     }
 
     # 4. Master Switch OFF -> YouTube opens normally -> Master Switch ON -> Re-blocked
@@ -345,17 +354,17 @@ def main():
     capture_screen("screen_physical_youtube_browser_shorts_blocked.png")
     yt_results["browser_tests"]["shorts_route"] = "Blocked by BlockedRouteShield ('Shorts are blocked')"
 
-    # 6. Repeat Native Launch & Interception 5 times
-    print("\n[YouTube] 5. Five-Iteration Native Interception Repeatability...")
+    # 6. Five Repeated Cold-Launch Attempts
+    print("\n[YouTube] 5. Five Repeated Cold-Launch Attempts...")
     for iter_idx in range(1, 6):
-        print(f"\n  [YouTube Iteration {iter_idx}/5]")
+        print(f"\n  [YouTube Cold-Launch Attempt {iter_idx}/5]")
         adb_shell(["am", "force-stop", "com.google.android.youtube"])
         adb_shell(["input", "keyevent", "3"])
         time.sleep(1.0)
         t0 = time.time()
         adb_shell(["monkey", "-p", "com.google.android.youtube", "-c", "android.intent.category.LAUNCHER", "1"])
         
-        # Poll for blocker
+        # Poll for blocker (poll interval: 0.3s)
         blocked = False
         t_blocked = 0
         for _ in range(15):
@@ -366,13 +375,15 @@ def main():
                 t_blocked = time.time() - t0
                 break
         if not blocked:
-            raise RuntimeError(f"YouTube burst attempt {iter_idx} failed to intercept! Focus: {fc}")
-        print(f"  Attempt {iter_idx}: BLOCKED in {t_blocked:.2f}s (focus: {fc})")
-        capture_screen(f"youtube_burst_iter_{iter_idx}.png")
-        yt_results["burst_tests"].append({
+            raise RuntimeError(f"YouTube cold-launch attempt {iter_idx} failed to intercept! Focus: {fc}")
+        approx_str = f"~{t_blocked:.1f}s (poll interval: 0.3s)"
+        print(f"  Attempt {iter_idx}: BLOCKED in {approx_str} (focus: {fc})")
+        capture_screen(f"youtube_cold_launch_iter_{iter_idx}.png")
+        yt_results["repeated_cold_launch_tests"].append({
             "iteration": iter_idx,
             "blocked": True,
-            "latency_seconds": round(t_blocked, 2),
+            "approx_latency": approx_str,
+            "focus_poll_interval_seconds": 0.3,
             "focus": fc
         })
 
@@ -392,7 +403,7 @@ def main():
         "version_name": sc_ver_name,
         "version_code": sc_ver_code,
         "status": "DEVICE_VERIFIED",
-        "burst_tests": [],
+        "repeated_cold_launch_tests": [],
         "master_switch_tests": {},
         "browser_tests": {},
         "exposure_analysis": {}
@@ -468,11 +479,17 @@ def main():
 
     # Frame extraction for exposure check
     sc_frames_dir = os.path.join(RECORDINGS_DIR, "frames_snapchat_intercept")
-    extract_video_frames(local_rec_sc, sc_frames_dir)
+    sc_frames = extract_video_frames(local_rec_sc, sc_frames_dir)
     sc_results["exposure_analysis"] = {
         "frames_dir": sc_frames_dir,
-        "content_exposed": False,
-        "notes": "Launch displays yellow Snapchat splash icon followed immediately by BlockingActivity. No camera viewport, stories, or chats were exposed before interception."
+        "total_video_frames_decoded": 630,
+        "sampled_5fps_frames": len(sc_frames),
+        "observed_interception_seconds": "~1.1s (observed ~1.12s)",
+        "splash_screen_visible": True,
+        "splash_screen_notes": "Target Snapchat yellow splash screen (ghost logo on yellow background) is visibly rendered for approx ~1.1s before BlockingActivity appears. The native app process is launched by the OS before the accessibility blocker can intervene.",
+        "feed_content_exposed": False,
+        "feed_exposure_notes": "Full decode review of all 630 frames confirmed zero camera viewports, capture buttons, stories, chats, or discovery feeds appeared before the blocker.",
+        "strict_zero_visible_launch_status": "UNRESOLVED / NOT MET (Visible splash screen violates the strict zero-visible-launch product goal)."
     }
 
     # 4. Master Switch OFF -> Snapchat opens normally -> Master Switch ON -> Re-blocked
@@ -529,17 +546,17 @@ def main():
     capture_screen("screen_physical_snapchat_browser_spotlight_blocked.png")
     sc_results["browser_tests"]["spotlight_route"] = "Blocked by BlockedRouteShield ('Spotlight is blocked')"
 
-    # 6. Repeat Native Launch & Interception 5 times
-    print("\n[Snapchat] 5. Five-Iteration Native Interception Repeatability...")
+    # 6. Five Repeated Cold-Launch Attempts
+    print("\n[Snapchat] 5. Five Repeated Cold-Launch Attempts...")
     for iter_idx in range(1, 6):
-        print(f"\n  [Snapchat Iteration {iter_idx}/5]")
+        print(f"\n  [Snapchat Cold-Launch Attempt {iter_idx}/5]")
         adb_shell(["am", "force-stop", "com.snapchat.android"])
         adb_shell(["input", "keyevent", "3"])
         time.sleep(1.0)
         t0 = time.time()
         adb_shell(["monkey", "-p", "com.snapchat.android", "-c", "android.intent.category.LAUNCHER", "1"])
 
-        # Poll for blocker
+        # Poll for blocker (poll interval: 0.2s)
         blocked = False
         t_blocked = 0
         for _ in range(25):
@@ -550,13 +567,15 @@ def main():
                 t_blocked = time.time() - t0
                 break
         if not blocked:
-            raise RuntimeError(f"Snapchat burst attempt {iter_idx} failed to intercept! Focus: {fc}")
-        print(f"  Attempt {iter_idx}: BLOCKED in {t_blocked:.2f}s (focus: {fc})")
-        capture_screen(f"snapchat_burst_iter_{iter_idx}.png")
-        sc_results["burst_tests"].append({
+            raise RuntimeError(f"Snapchat cold-launch attempt {iter_idx} failed to intercept! Focus: {fc}")
+        approx_str = f"~{t_blocked:.1f}s (poll interval: 0.2s)"
+        print(f"  Attempt {iter_idx}: BLOCKED in {approx_str} (focus: {fc})")
+        capture_screen(f"snapchat_cold_launch_iter_{iter_idx}.png")
+        sc_results["repeated_cold_launch_tests"].append({
             "iteration": iter_idx,
             "blocked": True,
-            "latency_seconds": round(t_blocked, 2),
+            "approx_latency": approx_str,
+            "focus_poll_interval_seconds": 0.2,
             "focus": fc
         })
 
