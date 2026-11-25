@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         val platform = intent?.getStringExtra(EXTRA_OPEN_PLATFORM)
         val url = intent?.getStringExtra(EXTRA_OPEN_URL)
-        android.util.Log.d("MainActivity", "onNewIntent: platform=$platform, url=$url")
+        android.util.Log.d("MainActivity", "onNewIntent: platform=$platform, hasUrl=${!url.isNullOrBlank()}")
         if (!platform.isNullOrBlank()) {
             openPlatformState.value = Triple(platform, url, System.currentTimeMillis())
         }
@@ -89,7 +89,7 @@ fun AppNavigation(
 
     LaunchedEffect(navTarget) {
         val target = navTarget ?: return@LaunchedEffect
-        android.util.Log.d("MainActivity", "Navigating to browser for platform=${target.first}, url=${target.second}")
+        android.util.Log.d("MainActivity", "Navigating to browser for platform=${target.first}, hasUrl=${!target.second.isNullOrBlank()}")
         navController.navigate(Screen.Browser.createRoute(target.first, target.second)) {
             popUpTo(Screen.Dashboard.route) { inclusive = false }
             launchSingleTop = false

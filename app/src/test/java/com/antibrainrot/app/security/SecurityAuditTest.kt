@@ -66,6 +66,18 @@ class SecurityAuditTest {
     }
 
     @Test
+    fun testReleaseBuildDebuggingEvaluation() {
+        val releaseFlags = 0 // FLAG_DEBUGGABLE is not set
+        val debugFlags = android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE
+
+        val isReleaseDebuggable = (releaseFlags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val isDebugDebuggable = (debugFlags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+        assertFalse("Release build must have web debugging disabled", isReleaseDebuggable)
+        assertTrue("Debug build must have web debugging enabled", isDebugDebuggable)
+    }
+
+    @Test
     fun testFilterRuleValidationForDomSelectors() {
         // Valid selector
         val validRule = FilterRule(

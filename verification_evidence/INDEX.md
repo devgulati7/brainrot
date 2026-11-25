@@ -47,7 +47,7 @@ verification_evidence/
 ├── gradle_logs/
 │   ├── gradle_test_output.log                # Full raw Gradle stdout/stderr for cleanTest testDebugUnitTest (all 81 unit tests)
 │   └── gradle_assemble_output.log            # Full raw Gradle stdout/stderr for assembleDebug
-├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (98 tests total)
+├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (101 tests total)
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyMatrixTest.xml
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyTest.xml
 │   ├── TEST-com.antibrainrot.app.browser.FilteringBridgeSecurityTest.xml
@@ -224,9 +224,9 @@ verification_evidence/
 > **Verification Scope Limitation**: Evidence and verification in this section are strictly scoped to the native Instagram interception and in-app Instagram Reel blocking flows on this Nothing Phone (1) running Android 15. This does not verify YouTube, Facebook, or Snapchat on physical devices.
 
 ### Friend-Shared Reel Flow & Bidirectional Gesture Interception Fix (Physical Nothing Phone (1))
-* **Flow Tested:** Real Instagram account (`dev_gulati7`) on Nothing Phone (1), opened chat with friend Aditya Singh Thakur (`/direct/t/17849447591650147/`), tapped friend-shared Reel attachment.
+* **Flow Tested:** Signed-in test account on Nothing Phone (1), opened friend chat thread, tapped friend-shared Reel attachment.
 * **Bug Reproduction & Root Cause:** Mobile web Instagram opens an in-chat full-screen modal viewer (`svg[aria-label="Close"]` + `<video>`) without changing the URL pathname (`/direct/t/{id}/`). Previously, `isDirectReelPage()` only recognized `/reels?/{id}`, returning false and leaving the gesture listener unbound. Furthermore, touch handling only checked upward swipes (`deltaY > 30`), allowing downward swiping (`deltaY < -25`) to scroll the page and expose 15+ endless suggested Reels.
-* **Fix Implemented:** Updated `FilterScripts.kt` to recognize in-chat modal viewers (`path.indexOf('/direct/') !== -1 && closeButton && videoElement`), intercept bidirectional vertical swipes (`Math.abs(deltaY) > 25`), detect fast flings (`|vy| > 0.30 px/ms`), and intercept wheel/keyboard scrolls. Normal routes remain explicitly unblocked.
+* **Fix Implemented:** Updated `FilterScripts.kt` to recognize in-chat Reel modal viewers (containing close button, video, and Reel-specific links/audio/iconography or prefetched items), intercept bidirectional vertical swipes (`Math.abs(deltaY) > 25`), detect fast flings (`|vy| > 0.30 px/ms`), and intercept wheel/keyboard scrolls, while distinguishing ordinary DM video attachments from Reels. Normal routes remain explicitly unblocked.
 * **Physical Device Retest Results:**
   - Downward swipe on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
   - Upward advance on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
@@ -237,12 +237,12 @@ verification_evidence/
 ### Non-Reel Route Scrollability Verification
 * In `FilterScripts.kt`, gesture and swipe blocking is strictly scoped to direct Reel viewing pages and in-chat Reel modal viewers via `isDirectReelPage()`.
 * Automated on-device scroll testing confirmed that normal Instagram routes remain 100% unblocked and scrollable:
-  - **Profile (`/instagram/`, `/dev_gulati7/`)**: **PASS** (scrollable, no blocked overlay)
+  - **Profile (`/instagram/`, signed-in test account profile)**: **PASS** (scrollable, no blocked overlay)
   - **Explore / Search (`/explore/`)**: **PASS** (scrollable, no blocked overlay)
   - **Direct Messaging (`/direct/inbox/`)**: **PASS** (scrollable, no blocked overlay)
 
 ### Unit Test Execution
-* Full suite: `./gradlew testDebugUnitTest` executed with **98 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest`).
+* Full suite: `./gradlew testDebugUnitTest` executed with **101 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest`).
 
 ---
 

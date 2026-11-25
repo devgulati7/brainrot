@@ -23,9 +23,10 @@ All requirements from the UI modernization review audit were implemented and phy
 8. **Swipe Scope Strictly Scoped:** In `FilterScripts.kt`, upward-swipe and wheel handlers are restricted strictly to direct Reel viewing pages (`^\/reels?\/[A-Za-z0-9_-]+\/?$`). General Instagram profile, search/explore, and direct messaging pages remain 100% scrollable and unblocked.
 9. **Confirmed Reel Route:** The direct shared Reel route `https://www.instagram.com/reel/DfhCob9NQ6F/` was tested. The single shared Reel loads and plays cleanly. Swiping up immediately halts playback and displays the "Reels are blocked" shield before any content from subsequent Reels is exposed.
 10. **UI-Based Dynamic Targeting:** All button taps in the demo script dynamically discover element bounds using UI Automator node dumps (`uiautomator dump` XML parsing) rather than fixed coordinates, failing immediately if a target is absent.
-11. **Fresh Unit Test Verification:** The complete test suite was executed via Gradle (`./gradlew testDebugUnitTest`), achieving **98 completed tests with 0 failures and 0 errors** (100% pass rate across 19 test suites, including dedicated `InstagramReelGestureFilterTest`).
+11. **Fresh Unit Test Verification:** The complete test suite was executed via Gradle (`./gradlew testDebugUnitTest`), achieving **101 completed tests with 0 failures and 0 errors** (100% pass rate across 19 test suites, including dedicated `InstagramReelGestureFilterTest`).
 12. **Concise 25.0s Demo Video:** The clean muted demo video was trimmed to exactly **25.0 seconds** ([`instagram_matiks_demo_25s_muted.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/instagram_matiks_demo_25s_muted.mp4)), preserving every critical flow step (Instagram launch, block overlay, Open Matiks tap, Matiks splash, browser single Reel playback, advance swipe, Reel block overlay, Open Matiks tap, and fully settled Matiks dashboard) while eliminating dead time. The raw unedited hardware recording ([`instagram_matiks_demo_raw.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/instagram_matiks_demo_raw.mp4)) remains completely untouched.
 13. **Bidirectional & Modal Gesture Blocking on Friend-Shared Reels:** Resolved physical-device reproduction where tapping a Reel inside Instagram Direct (`/direct/t/{id}/`) opened an in-chat full-screen modal viewer (`svg[aria-label="Close"]` + `<video>`) where downward scrolling previously moved the page and bypassed blocking. Implemented bidirectional gesture interception (`Math.abs(deltaY) > 25`), fling velocity detection (`>0.30 px/ms`), wheel, keyboard, and scroll observers with strict route scoping. Verified on physical Nothing Phone (1): downward and upward swipes blocked instantly with zero next-Reel content exposure, while unaffected routes (direct message inbox/threads, profiles, Explore) remain 100% scrollable.
+14. **Security & Privacy Hardening:** Gated `WebView.setWebContentsDebuggingEnabled` strictly to debuggable builds via `ApplicationInfo.FLAG_DEBUGGABLE` in `WebViewSecurityConfig.kt` (verified disabled in release); removed broad console forwarding to Logcat from `SafeWebChromeClient.kt`; eliminated `window.location.href` logging and sanitized route warning logs to prevent leaking thread IDs, Reel URLs, or message content; refined modal detection to ensure ordinary DM video attachments are never misclassified as Reels; and sanitized all committed report metadata to use generic labels.
 
 > [!IMPORTANT]
 > **Verification Scope Limitation**: The conclusions and evidence in this report are strictly scoped to the native Instagram interception and in-app Instagram Reel blocking flows on this physical Nothing Phone (1) running Android 15. This work does not verify YouTube, Facebook, or Snapchat on physical devices.
@@ -85,14 +86,14 @@ To verify that gesture interception is strictly limited to direct single Reel pa
 
 ### 3.4 Physical Friend-Chat-to-Reel Flow Reproduction, Bug Analysis & Bidirectional Gesture Interception Fix
 
-- **Hardware Context:** Nothing Phone (1) (`P2228J001966`, Android 15 API 35) running production build with user's signed-in Instagram account (`dev_gulati7`).
-- **Target Flow:** Opened Instagram Direct chat with friend (`Aditya Singh Thakur`, thread `17849447591650147`) and tapped the friend-shared Reel attachment.
+- **Hardware Context:** Nothing Phone (1) (`P2228J001966`, Android 15 API 35) running production build with signed-in test account.
+- **Target Flow:** Opened Instagram Direct chat with friend (friend chat thread) and tapped the friend-shared Reel attachment.
 - **Bug Reproduction & Root Cause:**
   1. *SPA Modal Architecture:* In the mobile Instagram web client, tapping a Reel shared within a direct message thread opens an in-chat full-screen modal viewer (`svg[aria-label="Close"]` + `<video>`) without changing the URL path (the route remains `/direct/t/{id}/` rather than `/reel/{id}`).
   2. *Bypass of Route Guard:* The prior `isDirectReelPage()` implementation only matched `^\/reels?\/[A-Za-z0-9_-]+\/?$`, returning `false` on `/direct/t/` routes. Consequently, touch gesture listeners were never bound to the in-chat Reel modal viewer.
-  3. *Unidirectional Gesture Gap:* The prior touch listener only checked `deltaY > 30` (upward swipes). Downward swiping (`deltaY < -25`) on a shared Reel moved the page, completely bypassed blocking, loaded 52 hidden elements, and exposed 15+ subsequent suggested Reels (`AAmaxxing`, `Tanveer Ahmed`, `Badi aayi video banane vaali`, `BiggBoss20`).
+  3. *Unidirectional Gesture Gap:* The prior touch listener only checked `deltaY > 30` (upward swipes). Downward swiping (`deltaY < -25`) on a shared Reel moved the page, completely bypassed blocking, loaded 52 hidden elements, and exposed 15+ subsequent suggested Reels.
 - **Comprehensive Solution Implemented in `FilterScripts.kt`:**
-  1. *Modal Route Detection:* Enhanced `isDirectReelPage()` to check `path.indexOf('/direct/') !== -1 && document.querySelector('svg[aria-label="Close"], [aria-label="Close"]') && document.querySelector('video')`, accurately scoping protection to in-chat shared Reel modals while preserving normal scrollability of direct message chat history.
+  1. *Modal Route Detection:* Enhanced `isDirectReelPage()` to recognize direct Reel URL routes (`/reel/{id}`, `/reels/{id}`) as well as in-chat shared Reel modals (containing close button, video, and Reel-specific links/audio/iconography or prefetched items), while ensuring ordinary DM video messages and chat histories are not classified as Reels.
   2. *Bidirectional Gesture Interception:* Evaluates `absDeltaY = Math.abs(rawDeltaY) > 25` with vertical dominance `absDeltaY > deltaX * 1.2`. Swiping downward immediately triggers `triggerNextReelBlock('swipe_down_detected')` and swiping upward immediately triggers `triggerNextReelBlock('swipe_up_detected')`, calling `preventDefault()` and `stopPropagation()` on every event before Instagram can advance or expose next-Reel DOM nodes.
   3. *Fast Fling Interception:* On `touchend`, evaluates vertical fling velocity (`Math.abs(vy) > 0.30 px/ms`). High-velocity flings in either direction trigger `triggerNextReelBlock('fling_down_detected')` or `fling_up_detected`.
   4. *Wheel, Keyboard, and Viewport Fallbacks:* Intercepts mouse wheel scrolls (`Math.abs(e.deltaY) > 15`), arrow/page navigation keys (`ArrowDown`, `ArrowUp`, `PageDown`, `PageUp`, `Space`), and monitors viewport scroll positions.
@@ -102,7 +103,7 @@ To verify that gesture interception is strictly limited to direct single Reel pa
   - *Upward Advance Attempt:* **PASS** — Intercepted instantly (`swipe_up_detected`). Block shield rendered with zero exposure of subsequent Reels.
   - *Unaffected Routes Verified on Physical Phone:*
     - Direct Messages inbox (`/direct/inbox/`) and message lists: **PASS** (100% normal scrolling, 0 block triggers).
-    - User Profile (`/dev_gulati7/`): **PASS** (100% normal scrolling, 0 block triggers).
+    - User Profile route: **PASS** (100% normal scrolling, 0 block triggers).
     - Explore / Search (`/explore/`): **PASS** (100% normal scrolling, 0 block triggers).
 - **Privacy & Evidence Scoping:** All captured recordings and frames are strictly focused on the Reel playback and blocking behavior. Zero private chat messages, friend messages, or conversational texts were captured or retained.
 - **Key Evidence:**
@@ -125,17 +126,17 @@ BUILD SUCCESSFUL in 2m 12s
 ```
 
 **Results Breakdown:**
-- Total Tests Run: **98**
+- Total Tests Run: **101**
 - Failures: **0**
 - Errors: **0**
 - Ignored: **0**
 - Success Rate: **100%**
 - Key Tested Suites (19 total suites):
-  - `InstagramReelGestureFilterTest` (11/11 passed, verifying route matching, modal detection, bidirectional triggers, and fling velocity thresholds)
+  - `InstagramReelGestureFilterTest` (13/13 passed, verifying route matching, modal detection distinguishing Reel viewers from ordinary DM video attachments, bidirectional triggers, and fling velocity thresholds)
   - `FilterEngineTest` (14/14 passed, including route filtering recall and single Reel allowance)
   - `FilteringBridgeSecurityTest` (10/10 passed)
   - `BlockingPolicyMatrixTest` & `BlockingPolicyTest` (20/20 passed)
-  - `SecurityAuditTest` & `UrlValidatorTest` (15/15 passed)
+  - `SecurityAuditTest` & `UrlValidatorTest` (16/16 passed, including release build web debugging disabled verification)
 
 ---
 

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.blocking.BlockingPolicyTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:17:28" hostname="LAPTOP-M1BS94VO" time="0.044">
+<testsuite name="com.antibrainrot.app.blocking.BlockingPolicyTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:38:43" hostname="LAPTOP-M1BS94VO" time="0.072">
   <properties/>
-  <testcase name="testYouTubeMusicNotIdentifiedAsTarget" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
-  <testcase name="testCalculateEffectiveUsageSeconds" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
-  <testcase name="testPlatformScopePriorityPlatformsSegregation" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.011"/>
-  <testcase name="testIdentifyTikTokPlatform" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
+  <testcase name="testYouTubeMusicNotIdentifiedAsTarget" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
+  <testcase name="testCalculateEffectiveUsageSeconds" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
+  <testcase name="testPlatformScopePriorityPlatformsSegregation" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.039"/>
+  <testcase name="testIdentifyTikTokPlatform" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
   <testcase name="testIsLimitReachedBoundaryConditions" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
   <testcase name="testShouldNotBlockWhenPlatformDisabledInConfig" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
   <testcase name="testShouldNotBlockNonTargetApp" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
   <testcase name="testIdentifyTargetPackages" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
-  <testcase name="testStartupWithMasterSwitchOffHonoredImmediately" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.003"/>
-  <testcase name="testFocusModeAndLimitsDoNotTriggerBlockingWhenMasterBlockingDisabled" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.0"/>
+  <testcase name="testStartupWithMasterSwitchOffHonoredImmediately" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.005"/>
+  <testcase name="testFocusModeAndLimitsDoNotTriggerBlockingWhenMasterBlockingDisabled" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
   <testcase name="testPreloadFailureOrTimeoutDefaultsToSafeNonBlocking" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
-  <testcase name="testRapidBurstLaunchesRegression" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.003"/>
+  <testcase name="testRapidBurstLaunchesRegression" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.006"/>
   <testcase name="testAllFourPlatformsAccessibleWhenMasterAppBlockingDisabled" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
-  <testcase name="testStartupWithIndividualPlatformDisabledHonoredImmediately" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.016"/>
+  <testcase name="testStartupWithIndividualPlatformDisabledHonoredImmediately" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.008"/>
   <testcase name="testMasterSwitchToggleRegression_On_Off_On" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.001"/>
-  <testcase name="testAllFourPlatformsBlockedWhenMasterAppBlockingEnabled" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.002"/>
+  <testcase name="testAllFourPlatformsBlockedWhenMasterAppBlockingEnabled" classname="com.antibrainrot.app.blocking.BlockingPolicyTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

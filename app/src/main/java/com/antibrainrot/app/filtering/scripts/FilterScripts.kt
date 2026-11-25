@@ -61,10 +61,19 @@ object FilterScripts {
                     }
                     // 2. Direct shared Reel viewer modal overlay inside direct messages (/direct/...)
                     if (path.indexOf('/direct/') !== -1) {
-                        const hasReelOverlay = !!document.querySelector('svg[aria-label="Close"], [aria-label="Close"]') &&
-                                              document.querySelectorAll('video').length > 0;
-                        if (hasReelOverlay) {
-                            return true;
+                        const hasClose = !!document.querySelector('svg[aria-label="Close"], [aria-label="Close"]');
+                        const videos = document.querySelectorAll('video');
+                        if (hasClose && videos.length > 0) {
+                            // Distinguish shared Reel modal from ordinary DM video attachments:
+                            // An Instagram Reel viewer modal contains Reel route links, audio/music tracks,
+                            // Reel iconography, or pre-fetched scrollable video items (>=2).
+                            // Ordinary DM video messages lack these markers and must not be classified as Reels.
+                            const hasReelLink = !!document.querySelector('a[href*="/reel/"], a[href*="/reels/"], a[href*="/audio/"]');
+                            const hasReelIcon = !!document.querySelector('svg[aria-label*="Reel" i], svg[aria-label*="Audio" i], [aria-label*="Reel" i]');
+                            const hasMultipleReelVideos = videos.length >= 2;
+                            if (hasReelLink || hasReelIcon || hasMultipleReelVideos) {
+                                return true;
+                            }
                         }
                     }
                     return false;
@@ -84,7 +93,7 @@ object FilterScripts {
                             if (window.location.pathname === window.__antiBrainrotAllowedReelPath) {
                                 return false; // Allowed initial reel!
                             } else {
-                                console.warn('[AntiBrainrot] Subsequent Reel URL blocked:', currentUrl);
+                                console.warn('[AntiBrainrot] Subsequent Reel URL blocked');
                                 triggerNextReelBlock('url_changed_to_subsequent_reel');
                                 return true;
                             }
@@ -99,7 +108,7 @@ object FilterScripts {
 
                     for (let i = 0; i < blockedPatterns.length; i++) {
                         if (blockedPatterns[i].test(currentUrl)) {
-                            console.warn('[AntiBrainrot] Blocked route detected:', currentUrl);
+                            console.warn('[AntiBrainrot] Blocked route detected');
                             window.location.replace('https://antibrainrot.local/blocked?platform=' + encodeURIComponent('${platformId.id}') + '&url=' + encodeURIComponent(currentUrl));
                             return true;
                         }
@@ -263,7 +272,6 @@ object FilterScripts {
                             }));
                         }
                         console.log('[AntiBrainrotCount] ' + window.__antiBrainrotHiddenCount);
-                        console.log('[AntiBrainrotDebug] url=' + window.location.href + ' path=' + window.location.pathname + ' isReel=' + isDirectReelPage());
                     } catch(e) {}
                 }
 

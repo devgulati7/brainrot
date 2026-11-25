@@ -1,6 +1,7 @@
 package com.antibrainrot.app.security
 
 import android.annotation.SuppressLint
+import android.content.pm.ApplicationInfo
 import android.os.Build
 import android.webkit.CookieManager
 import android.webkit.WebSettings
@@ -16,7 +17,10 @@ object WebViewSecurityConfig {
 
         // JavaScript is required for SPA navigation and DOM filtering
         settings.javaScriptEnabled = true
-        WebView.setWebContentsDebuggingEnabled(true)
+
+        // Gated to debuggable builds only: release builds must have WebView debugging disabled
+        val isDebuggable = (webView.context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        WebView.setWebContentsDebuggingEnabled(isDebuggable)
 
         // Disable file access to prevent local file exfiltration
         settings.allowFileAccess = false

@@ -19,12 +19,22 @@ class InstagramReelGestureFilterTest {
 
     private val directReelRegex = Pattern.compile("^/reels?/[A-Za-z0-9_-]+/?$", Pattern.CASE_INSENSITIVE)
 
-    private fun isDirectReelPage(path: String, hasChatReelOverlay: Boolean = false): Boolean {
+    private fun isDirectReelPage(
+        path: String,
+        hasClose: Boolean = false,
+        videoCount: Int = 0,
+        hasReelLink: Boolean = false,
+        hasReelIcon: Boolean = false
+    ): Boolean {
         if (directReelRegex.matcher(path.trim()).matches()) {
             return true
         }
-        if (path.contains("/direct/") && hasChatReelOverlay) {
-            return true
+        if (path.contains("/direct/")) {
+            if (hasClose && videoCount > 0) {
+                if (hasReelLink || hasReelIcon || videoCount >= 2) {
+                    return true
+                }
+            }
         }
         return false
     }
@@ -68,19 +78,62 @@ class InstagramReelGestureFilterTest {
         )
 
         for (path in unaffectedPaths) {
-            assertFalse("Path '$path' must NOT be classified as direct Reel page when no modal overlay is active", isDirectReelPage(path, hasChatReelOverlay = false))
+            assertFalse("Path '$path' must NOT be classified as direct Reel page when no modal overlay is active", isDirectReelPage(path))
         }
     }
 
     @Test
-    fun testChatSharedReelModal_matchesOnlyWhenOverlayActive() {
-        val chatThreadPath = "/direct/t/17849447591650147/"
+    fun testChatSharedReelModal_matchesOnlyWhenReelMarkersPresent() {
+        val chatThreadPath = "/direct/t/friend_chat_thread_12345/"
 
         // In chat thread without reel overlay (normal messaging):
-        assertFalse("Normal chat thread must NOT be treated as direct Reel", isDirectReelPage(chatThreadPath, hasChatReelOverlay = false))
+        assertFalse("Normal chat thread must NOT be treated as direct Reel", isDirectReelPage(chatThreadPath))
 
         // When friend-shared Reel attachment is tapped and overlay opens:
-        assertTrue("Chat thread with active Reel modal overlay MUST be recognized as direct Reel viewing", isDirectReelPage(chatThreadPath, hasChatReelOverlay = true))
+        assertTrue(
+            "Chat thread with active Reel modal overlay MUST be recognized as direct Reel viewing",
+            isDirectReelPage(chatThreadPath, hasClose = true, videoCount = 3, hasReelLink = true, hasReelIcon = true)
+        )
+    }
+
+    @Test
+    fun testOrdinaryDmVideoAttachment_notClassifiedAsReel() {
+        val chatThreadPath = "/direct/t/friend_chat_thread_12345/"
+
+        // Ordinary personal video attachment: 1 video, may have close button, but NO reel links, NO audio icons, only 1 video
+        val isReel = isDirectReelPage(
+            path = chatThreadPath,
+            hasClose = true,
+            videoCount = 1,
+            hasReelLink = false,
+            hasReelIcon = false
+        )
+        assertFalse("Ordinary DM video attachment must NOT be classified as a Reel", isReel)
+    }
+
+    @Test
+    fun testSharedReelModal_distinguishedFromOrdinaryDmVideo() {
+        val chatThreadPath = "/direct/t/friend_chat_thread_12345/"
+
+        // Friend-shared Reel viewer modal with Reel link
+        val isReelWithLink = isDirectReelPage(
+            path = chatThreadPath,
+            hasClose = true,
+            videoCount = 1,
+            hasReelLink = true,
+            hasReelIcon = false
+        )
+        assertTrue("Modal with Reel link must be recognized as Reel viewer", isReelWithLink)
+
+        // Friend-shared Reel viewer modal with prefetched videos (>=2)
+        val isReelWithMultipleVideos = isDirectReelPage(
+            path = chatThreadPath,
+            hasClose = true,
+            videoCount = 2,
+            hasReelLink = false,
+            hasReelIcon = false
+        )
+        assertTrue("Modal with prefetched Reel videos must be recognized as Reel viewer", isReelWithMultipleVideos)
     }
 
     @Test

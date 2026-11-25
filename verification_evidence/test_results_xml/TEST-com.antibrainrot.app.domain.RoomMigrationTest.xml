@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.domain.RoomMigrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:17:28" hostname="LAPTOP-M1BS94VO" time="0.028">
+<testsuite name="com.antibrainrot.app.domain.RoomMigrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:38:43" hostname="LAPTOP-M1BS94VO" time="0.031">
   <properties/>
-  <testcase name="testMigration1To2AltersTablesWithDefaults" classname="com.antibrainrot.app.domain.RoomMigrationTest" time="0.028"/>
+  <testcase name="testMigration1To2AltersTablesWithDefaults" classname="com.antibrainrot.app.domain.RoomMigrationTest" time="0.031"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
