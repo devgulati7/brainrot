@@ -62,25 +62,37 @@ object FilterScripts {
                     // 2. Direct shared Reel viewer modal overlay inside direct messages (/direct/...)
                     // Strictly scoped to the active modal/viewer container enclosing the Close button
                     if (path.indexOf('/direct/') !== -1) {
-                        const closeBtn = document.querySelector('svg[aria-label="Close"], [aria-label="Close"]');
-                        if (closeBtn) {
-                            let curr = closeBtn.closest('div[role="dialog"]') || closeBtn.parentElement;
-                            let depth = 0;
-                            while (curr && curr !== document.body && depth < 15) {
-                                const hasVideo = curr.querySelector('video') !== null;
-                                if (hasVideo) {
-                                    // Reel-specific signals must be strictly scoped INSIDE this active viewer:
-                                    // 1. Links to Reel routes: a[href*="/reel/"] or a[href*="/reels/"]
-                                    // 2. Or explicit Reel labels: [aria-label*="reel" i]
-                                    // Generic audio markers or document-wide video counts are NOT used.
-                                    const hasReelLink = curr.querySelector('a[href*="/reel/"], a[href*="/reels/"]') !== null;
-                                    const hasReelLabel = curr.querySelector('[aria-label*="reel" i]') !== null;
-                                    if (hasReelLink || hasReelLabel) {
-                                        return true;
+                        const closeBtns = document.querySelectorAll('svg[aria-label="Close"], [aria-label="Close"]');
+                        for (let b = 0; b < closeBtns.length; b++) {
+                            const closeBtn = closeBtns[b];
+                            // 1. Check for semantic dialog / modal container enclosing this close button
+                            let container = closeBtn.closest('[role="dialog"], [role="presentation"], [aria-modal="true"]');
+                            if (!container) {
+                                // 2. Find lowest common ancestor containing video, stopping before page layout boundaries
+                                let curr = closeBtn.parentElement;
+                                let depth = 0;
+                                while (curr && curr !== document.body && depth < 8) {
+                                    if (curr.tagName === 'MAIN' || curr.tagName === 'SECTION' || curr.getAttribute('role') === 'main') {
+                                        break;
                                     }
+                                    if (curr.querySelector('video')) {
+                                        container = curr;
+                                        break;
+                                    }
+                                    curr = curr.parentElement;
+                                    depth++;
                                 }
-                                curr = curr.parentElement;
-                                depth++;
+                            }
+                            if (container && container.querySelector('video')) {
+                                // Reel-specific signals must be strictly scoped INSIDE this active viewer:
+                                // 1. Links to Reel routes: a[href*="/reel/"] or a[href*="/reels/"]
+                                // 2. Or explicit Reel labels: [aria-label*="reel" i]
+                                // Content in the underlying chat history outside this container is NEVER inspected.
+                                const hasReelLink = container.querySelector('a[href*="/reel/"], a[href*="/reels/"]') !== null;
+                                const hasReelLabel = container.querySelector('[aria-label*="reel" i]') !== null;
+                                if (hasReelLink || hasReelLabel) {
+                                    return true;
+                                }
                             }
                         }
                     }

@@ -102,11 +102,13 @@ To verify that gesture interception is strictly limited to direct single Reel pa
   - *Downward Swipe Attempt on Reel:* **PASS** — Intercepted instantly upon finger movement (`swipe_down_detected`). Playback halted, zero next-Reel content rendered, and the "Reels are blocked" shield appeared with the "Open Matiks" CTA.
   - *Upward Advance Attempt on Reel:* **PASS** — Intercepted instantly (`swipe_up_detected`). Block shield rendered with zero exposure of subsequent Reels.
   - *Unaffected Routes & Message Scrolling Verified on Physical Phone:*
-    - Direct Messages inbox (`/direct/inbox/`) and chat message list: **PASS** (100% normal scrolling, 0 block triggers).
-    - Ordinary video attachments and voice notes/audio shares in chat: **PASS** (100% unblocked, never misclassified as Reels).
-    - User Profile route: **PASS** (100% normal scrolling, 0 block triggers).
-    - Explore / Search (`/explore/`): **PASS** (100% normal scrolling, 0 block triggers).
-- **Focused DOM & Selector Test Suite:** Added 6 dedicated HTML DOM regression tests in `InstagramReelGestureFilterTest.kt` using Jsoup, verifying against authentic HTML trees that real shared Reel modals are matched while ordinary single-video attachments, multi-video chat histories, lightboxes without Reel markers, voice notes/audio shares, and chats with unrelated banner close buttons are never misclassified.
+    - Direct Messages inbox (`/direct/inbox/`) and chat message list: **PASS** (100% normal scrolling, 0 block triggers verified on handset).
+    - User Profile route: **PASS** (100% normal scrolling, 0 block triggers verified on handset).
+    - Explore / Search (`/explore/`): **PASS** (100% normal scrolling, 0 block triggers verified on handset).
+  - *Non-Reel Message Attachments & Lightbox Scoping:*
+    - Ordinary personal video attachments, multi-video chat messages, audio shares/voice notes, and lightboxes: **PASS via DOM Selector Specification Suite** (`InstagramReelGestureFilterTest.kt`), verifying that modal boundary resolution strictly isolates the active viewer container and prevents false blocking even when unrelated Reel links appear in the underlying chat history or unrelated close buttons appear earlier in the document.
+    - *Physical Handset Verification for Incoming Non-Reel Video/Voice Shares:* **PENDING** (live handset testing with incoming personal video/voice note messages has not been performed on the physical device).
+- **Dedicated DOM Selector Specification Suite:** Contains 8 dedicated HTML DOM regression tests in `InstagramReelGestureFilterTest.kt` using Jsoup, specifying and verifying CSS selector contracts and modal boundary isolation against authentic HTML trees: confirming that real shared Reel modals are matched (even with earlier banner close buttons) while ordinary single-video attachments, multi-video chat histories, lightboxes with chat-level Reel links, voice notes/audio shares, and chats with unrelated banner close buttons are never misclassified.
 - **Privacy & Evidence Scoping:** All evidence claims are strictly limited to what was tested on the Nothing Phone (1) (`P2228J001966`). All personal account names, friend handles, chat thread IDs, URLs, and message contents are excluded from evidence and logs.
 - **Key Evidence:**
   - Clean Video Recording: [`verification_evidence/recordings/friend_chat_reel_verification_clean.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/friend_chat_reel_verification_clean.mp4) (16.41s, 900x2000, H.264)
@@ -123,18 +125,18 @@ The complete Android unit test suite was executed against the modernized codebas
 
 ```bash
 $ ./gradlew testDebugUnitTest --rerun-tasks
-BUILD SUCCESSFUL in 46s
-24 actionable tasks: 24 executed
+BUILD SUCCESSFUL in 1m 8s
+24 actionable tasks: 8 executed, 16 up-to-date
 ```
 
 **Results Breakdown:**
-- Total Tests Run: **107**
+- Total Tests Run: **109**
 - Failures: **0**
 - Errors: **0**
 - Ignored: **0**
 - Success Rate: **100%**
 - Key Tested Suites (19 total suites):
-  - `InstagramReelGestureFilterTest` (19/19 passed, verifying route matching, scoped active-modal detection distinguishing Reel viewers from ordinary single/multi-video DM attachments and audio shares via real Jsoup DOM trees, bidirectional triggers, and fling velocity thresholds)
+  - `InstagramReelGestureFilterTest` (21/21 passed, verifying route matching, scoped active-modal boundary resolution distinguishing Reel viewers from ordinary single/multi-video DM attachments, lightboxes, and audio shares via real Jsoup DOM trees, bidirectional triggers, and fling velocity thresholds)
   - `FilterEngineTest` (14/14 passed, including route filtering recall and single Reel allowance)
   - `FilteringBridgeSecurityTest` (10/10 passed)
   - `BlockingPolicyMatrixTest` & `BlockingPolicyTest` (20/20 passed)

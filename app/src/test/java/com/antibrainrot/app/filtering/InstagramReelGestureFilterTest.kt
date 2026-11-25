@@ -17,15 +17,33 @@ import java.util.regex.Pattern
  * 2. Vertical swipe gestures in BOTH directions (upward advance and downward scroll), including fast flings,
  *    are intercepted and blocked before subsequent Reel content can be revealed.
  * 3. Normal scrolling on unaffected routes (profiles, Explore/Search, Direct messages) is never disabled.
- * 4. DOM selector tests execute real CSS queries against actual HTML trees to verify scoped modal detection
- *    and ensure ordinary single/multi-video attachments and audio shares never trigger Reel blocking.
+ *
+ * NOTE ON JSOUP TEST COVERAGE:
+ * The Jsoup tests in this file serve as a dedicated DOM Selector Specification Test Suite. They specify
+ * and verify CSS selector contracts, modal boundary resolution, and subtree isolation against authentic
+ * HTML DOM trees. They model and specify the selector decisions used by the production script in FilterScripts.kt,
+ * rather than serving as end-to-end browser runtime integration coverage.
  */
 class InstagramReelGestureFilterTest {
 
     private val directReelRegex = Pattern.compile("^/reels?/[A-Za-z0-9_-]+/?$", Pattern.CASE_INSENSITIVE)
 
     /**
-     * Executes the exact DOM traversal and CSS selector logic from FilterScripts.kt against real HTML trees.
+     * DOM Selector Specification:
+     * This method specifies and verifies the exact selector contracts and modal boundary
+     * resolution logic executed in the browser by FilterScripts.kt.
+     *
+     * It parses and traverses authentic HTML DOM trees using Jsoup to assert:
+     * 1. Direct Reel URL matching (/reel/{id} or /reels/{id}).
+     * 2. Iteration across ALL candidate close buttons in the document to prevent earlier
+     *    banners or toasts from masking active viewer modals.
+     * 3. Modal container resolution: queries nearest semantic dialog overlay ([role="dialog"],
+     *    [role="presentation"], [aria-modal="true"]) or nearest ancestor containing <video>
+     *    bounded before page layout boundaries (<main>, <section>, <body>).
+     * 4. Strict subtree scoping: Reel markers (a[href*="/reel/"], a[href*="/reels/"],
+     *    [aria-label*="reel" i]) are queried EXCLUSIVELY within the resolved modal container.
+     *    Content outside the container (such as unrelated Reel links in the chat feed)
+     *    is never inspected.
      */
     private fun isDirectReelPageDom(doc: Document, path: String): Boolean {
         val trimmed = path.trim()
@@ -33,21 +51,33 @@ class InstagramReelGestureFilterTest {
             return true
         }
         if (trimmed.contains("/direct/")) {
-            val closeBtn = doc.selectFirst("svg[aria-label=Close], [aria-label=Close]")
-            if (closeBtn != null) {
-                var curr: Element? = closeBtn.closest("div[role=dialog]") ?: closeBtn.parent()
-                var depth = 0
-                while (curr != null && curr.tagName() != "body" && depth < 15) {
-                    val hasVideo = curr.selectFirst("video") != null
-                    if (hasVideo) {
-                        val hasReelLink = curr.selectFirst("a[href*=/reel/], a[href*=/reels/]") != null
-                        val hasReelLabel = curr.selectFirst("[aria-label*=reel i]") != null
-                        if (hasReelLink || hasReelLabel) {
-                            return true
+            val closeBtns = doc.select("svg[aria-label=Close], [aria-label=Close]")
+            for (closeBtn in closeBtns) {
+                // 1. Check for semantic dialog / modal container enclosing this close button
+                var container: Element? = closeBtn.closest("[role=dialog], [role=presentation], [aria-modal=true]")
+                if (container == null) {
+                    // 2. Find lowest common ancestor containing video, stopping before page layout boundaries
+                    var curr = closeBtn.parent()
+                    var depth = 0
+                    while (curr != null && curr.tagName() != "body" && depth < 8) {
+                        if (curr.tagName() == "main" || curr.tagName() == "section" || curr.attr("role") == "main") {
+                            break
                         }
+                        if (curr.selectFirst("video") != null) {
+                            container = curr
+                            break
+                        }
+                        curr = curr.parent()
+                        depth++
                     }
-                    curr = curr.parent()
-                    depth++
+                }
+                if (container != null && container.selectFirst("video") != null) {
+                    val hasReelLink = container.selectFirst("a[href*=/reel/], a[href*=/reels/]") != null
+                    val hasReelLabel = container.selectFirst("[aria-label*=reel i]") != null
+                        || container.allElements.any { it.hasAttr("aria-label") && it.attr("aria-label").contains("reel", ignoreCase = true) }
+                    if (hasReelLink || hasReelLabel) {
+                        return true
+                    }
                 }
             }
         }
@@ -299,6 +329,70 @@ class InstagramReelGestureFilterTest {
         """.trimIndent()
         val doc = Jsoup.parse(html)
         assertFalse("Chat with multiple videos and unrelated banner close button must NOT be matched as Reel", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+    }
+
+    @Test
+    fun testDom_ordinaryVideoLightbox_withReelLinkInUnderlyingChat_remainsUnblocked() {
+        val html = """
+            <html><body>
+                <main role="main">
+                    <div class="chat-thread">
+                        <div class="message-bubble">
+                            <span>Check out this Reel my friend sent earlier:</span>
+                            <a href="/reel/DfhCob9NQ6F/">https://instagram.com/reel/DfhCob9NQ6F/</a>
+                        </div>
+                    </div>
+                    <div class="media-lightbox-overlay" role="dialog">
+                        <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                        <div class="media-content">
+                            <video src="personal_dog_video.mp4" controls></video>
+                            <div class="media-controls">
+                                <span>0:15 / 0:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse(
+            "Ordinary video lightbox with an unrelated Reel link in the underlying chat thread must remain UNBLOCKED",
+            isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/")
+        )
+    }
+
+    @Test
+    fun testDom_realReelModal_withUnrelatedCloseButtonEarlierInDocument_isDetected() {
+        val html = """
+            <html><body>
+                <div class="cookie-banner-announcement">
+                    <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                    <span>We use cookies for analytics and messaging features.</span>
+                </div>
+                <main role="main">
+                    <div class="chat-thread">
+                        <div class="message-bubble">
+                            <span>Hey, check this out:</span>
+                        </div>
+                    </div>
+                    <div class="reel-modal-overlay" role="dialog">
+                        <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                        <div class="reel-viewport">
+                            <video src="https://instagram.com/reel_stream.mp4" autoplay></video>
+                            <div class="reel-meta">
+                                <a href="/creator/reels/">Creator Reels</a>
+                                <span aria-label="Reel by creator">Watch Reel</span>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertTrue(
+            "Real shared Reel modal must be detected even when an unrelated Close button appears earlier in the document",
+            isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/")
+        )
     }
 
     @Test

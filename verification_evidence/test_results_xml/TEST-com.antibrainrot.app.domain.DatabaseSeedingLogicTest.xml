@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.domain.DatabaseSeedingLogicTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-25T16:01:28" hostname="LAPTOP-M1BS94VO" time="0.003">
+<testsuite name="com.antibrainrot.app.domain.DatabaseSeedingLogicTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-25T16:28:05" hostname="LAPTOP-M1BS94VO" time="0.009">
   <properties/>
-  <testcase name="testRuleMigrationUpgradesSelectorWhilePreservingUserToggle" classname="com.antibrainrot.app.domain.DatabaseSeedingLogicTest" time="0.002"/>
-  <testcase name="testSeedingPreservesCustomizedPlatformSettings" classname="com.antibrainrot.app.domain.DatabaseSeedingLogicTest" time="0.001"/>
+  <testcase name="testRuleMigrationUpgradesSelectorWhilePreservingUserToggle" classname="com.antibrainrot.app.domain.DatabaseSeedingLogicTest" time="0.004"/>
+  <testcase name="testSeedingPreservesCustomizedPlatformSettings" classname="com.antibrainrot.app.domain.DatabaseSeedingLogicTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
