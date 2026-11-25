@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-25T00:20:06" hostname="LAPTOP-M1BS94VO" time="0.081">
+<testsuite name="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:17:28" hostname="LAPTOP-M1BS94VO" time="0.063">
   <properties/>
-  <testcase name="testPlatformOriginsCatalogCoverage" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.011"/>
+  <testcase name="testPlatformOriginsCatalogCoverage" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.003"/>
   <testcase name="testCrossFrameAndSubframe_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.009"/>
-  <testcase name="testAllowedPlatformOrigin_validCount_acceptedAndDispatched" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.035"/>
-  <testcase name="testUnapprovedOrigin_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.005"/>
-  <testcase name="testRepeatedMessages_rateLimited" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.011"/>
-  <testcase name="testInvalidAndOutOfRangeCounts_ignored" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.008"/>
+  <testcase name="testAllowedPlatformOrigin_validCount_acceptedAndDispatched" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.025"/>
+  <testcase name="testUnapprovedOrigin_rejected" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.009"/>
+  <testcase name="testRepeatedMessages_rateLimited" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.008"/>
+  <testcase name="testInvalidAndOutOfRangeCounts_ignored" classname="com.antibrainrot.app.browser.FilteringBridgeSecurityTest" time="0.009"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

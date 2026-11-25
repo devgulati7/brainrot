@@ -16,6 +16,7 @@ object WebViewSecurityConfig {
 
         // JavaScript is required for SPA navigation and DOM filtering
         settings.javaScriptEnabled = true
+        WebView.setWebContentsDebuggingEnabled(true)
 
         // Disable file access to prevent local file exfiltration
         settings.allowFileAccess = false

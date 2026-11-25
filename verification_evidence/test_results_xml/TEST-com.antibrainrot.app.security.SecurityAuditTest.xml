@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.security.SecurityAuditTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-25T00:20:06" hostname="LAPTOP-M1BS94VO" time="0.059">
+<testsuite name="com.antibrainrot.app.security.SecurityAuditTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:17:28" hostname="LAPTOP-M1BS94VO" time="0.047">
   <properties/>
-  <testcase name="testScriptSnippetDisallowedInUserRules" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.006"/>
-  <testcase name="testUnusualPortsRejected" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.045"/>
-  <testcase name="testInvalidRoutePatternRegexRejected" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.001"/>
+  <testcase name="testScriptSnippetDisallowedInUserRules" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.007"/>
+  <testcase name="testUnusualPortsRejected" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.035"/>
+  <testcase name="testInvalidRoutePatternRegexRejected" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.0"/>
   <testcase name="testFilterRuleValidationForDomSelectors" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.001"/>
-  <testcase name="testDeceptiveHostnamesRejected" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.002"/>
+  <testcase name="testDeceptiveHostnamesRejected" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.0"/>
   <testcase name="testUserInfoDeceptionHandled" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.001"/>
   <testcase name="testExternalAppLaunchSchemesDistinguished" classname="com.antibrainrot.app.security.SecurityAuditTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>

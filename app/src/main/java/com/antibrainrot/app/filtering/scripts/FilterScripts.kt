@@ -55,8 +55,19 @@ object FilterScripts {
 
                 function isDirectReelPage() {
                     const path = (window.location.pathname || '').trim();
-                    // Strictly match direct single reel viewing URL: /reel/<shortcode>/ or /reels/<shortcode>/
-                    return /^\/reels?\/[A-Za-z0-9_-]+\/?$/i.test(path);
+                    // 1. Direct Reel URL route: /reel/<shortcode>/ or /reels/<shortcode>/
+                    if (/^\/reels?\/[A-Za-z0-9_-]+\/?$/i.test(path)) {
+                        return true;
+                    }
+                    // 2. Direct shared Reel viewer modal overlay inside direct messages (/direct/...)
+                    if (path.indexOf('/direct/') !== -1) {
+                        const hasReelOverlay = !!document.querySelector('svg[aria-label="Close"], [aria-label="Close"]') &&
+                                              document.querySelectorAll('video').length > 0;
+                        if (hasReelOverlay) {
+                            return true;
+                        }
+                    }
+                    return false;
                 }
 
                 // 2. Client-side Route Filter
@@ -252,6 +263,7 @@ object FilterScripts {
                             }));
                         }
                         console.log('[AntiBrainrotCount] ' + window.__antiBrainrotHiddenCount);
+                        console.log('[AntiBrainrotDebug] url=' + window.location.href + ' path=' + window.location.pathname + ' isReel=' + isDirectReelPage());
                     } catch(e) {}
                 }
 
@@ -290,42 +302,93 @@ object FilterScripts {
                 if ('${platformId.id}' === 'instagram' && !window.__antiBrainrotReelHandlerInstalled) {
                     window.__antiBrainrotReelHandlerInstalled = true;
 
-                    // 1. Gesture detection: vertical upward swipe ONLY on direct Reel viewing pages
-                    // that attempts to advance to the next reel
+                    // 1. Gesture detection: vertical swipe gestures (both upward and downward) ONLY on direct Reel viewing pages
+                    // to prevent advancing to another Reel or moving the page
                     let touchStartY = 0;
                     let touchStartX = 0;
+                    let touchStartTime = 0;
 
                     window.addEventListener('touchstart', function(e) {
                         if (!isDirectReelPage()) return;
                         if (e.touches && e.touches.length > 0) {
                             touchStartY = e.touches[0].clientY;
                             touchStartX = e.touches[0].clientX;
+                            touchStartTime = Date.now();
                         }
                     }, { passive: true, capture: true });
 
                     window.addEventListener('touchmove', function(e) {
                         if (!isDirectReelPage()) return;
                         if (e.touches && e.touches.length > 0) {
-                            const deltaY = touchStartY - e.touches[0].clientY;
-                            const deltaX = Math.abs(touchStartX - e.touches[0].clientX);
-                            // If user is swiping up to scroll/advance to the next reel:
-                            if (deltaY > 35 && deltaY > deltaX * 1.5) {
-                                e.preventDefault();
+                            const currentY = e.touches[0].clientY;
+                            const currentX = e.touches[0].clientX;
+                            const rawDeltaY = touchStartY - currentY;
+                            const absDeltaY = Math.abs(rawDeltaY);
+                            const deltaX = Math.abs(touchStartX - currentX);
+
+                            // Intercept vertical swipes in both directions (upward advance or downward scroll)
+                            // 25px displacement with vertical dominance catches normal swipes and early flings
+                            if (absDeltaY > 25 && absDeltaY > deltaX * 1.2) {
+                                if (e.cancelable) e.preventDefault();
                                 e.stopPropagation();
-                                triggerNextReelBlock('swipe_up_detected');
+                                triggerNextReelBlock(rawDeltaY > 0 ? 'swipe_up_detected' : 'swipe_down_detected');
                             }
                         }
                     }, { passive: false, capture: true });
 
-                    // 2. Mouse wheel / trackpad scroll down ONLY on direct Reel viewing pages
+                    // Fast fling detection on touchend
+                    window.addEventListener('touchend', function(e) {
+                        if (!isDirectReelPage()) return;
+                        if (e.changedTouches && e.changedTouches.length > 0) {
+                            const endY = e.changedTouches[0].clientY;
+                            const endX = e.changedTouches[0].clientX;
+                            const rawDeltaY = touchStartY - endY;
+                            const absDeltaY = Math.abs(rawDeltaY);
+                            const deltaX = Math.abs(touchStartX - endX);
+                            const elapsed = Math.max(1, Date.now() - touchStartTime);
+                            const velocityY = absDeltaY / elapsed; // px per ms
+
+                            // Catch fast flings: high velocity (>0.30 px/ms with vertical bias) or displacement >25px
+                            if ((absDeltaY > 25 && absDeltaY > deltaX * 1.2) || (velocityY > 0.30 && absDeltaY > deltaX)) {
+                                triggerNextReelBlock(rawDeltaY > 0 ? 'fling_up_detected' : 'fling_down_detected');
+                            }
+                        }
+                    }, { passive: true, capture: true });
+
+                    // 2. Mouse wheel / trackpad scroll in BOTH directions ONLY on direct Reel viewing pages
                     window.addEventListener('wheel', function(e) {
                         if (!isDirectReelPage()) return;
-                        if (e.deltaY > 20) {
-                            e.preventDefault();
+                        if (Math.abs(e.deltaY) > 15) {
+                            if (e.cancelable) e.preventDefault();
                             e.stopPropagation();
-                            triggerNextReelBlock('wheel_scroll_detected');
+                            triggerNextReelBlock(e.deltaY > 0 ? 'wheel_scroll_down_detected' : 'wheel_scroll_up_detected');
                         }
                     }, { passive: false, capture: true });
+
+                    // 3. Keyboard navigation (Arrow keys, Page Up/Down, Space)
+                    window.addEventListener('keydown', function(e) {
+                        if (!isDirectReelPage()) return;
+                        const key = e.key || e.code;
+                        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Space'].indexOf(key) !== -1) {
+                            const target = e.target;
+                            const isInput = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+                            if (!isInput) {
+                                if (e.cancelable) e.preventDefault();
+                                e.stopPropagation();
+                                triggerNextReelBlock('key_scroll_detected_' + key);
+                            }
+                        }
+                    }, { passive: false, capture: true });
+
+                    // 4. Viewport scroll change safety net
+                    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+                    window.addEventListener('scroll', function() {
+                        if (!isDirectReelPage()) return;
+                        const currentScrollY = window.scrollY || window.pageYOffset || 0;
+                        if (Math.abs(currentScrollY - lastScrollY) > 15) {
+                            triggerNextReelBlock('window_scroll_detected');
+                        }
+                    }, { passive: true, capture: true });
                 }
 
                 // Apply initial sweep

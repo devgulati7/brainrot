@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:17:28" hostname="LAPTOP-M1BS94VO" time="0.061">
+  <properties/>
+  <testcase name="testGestureSimulation_smallStationaryTapPreserved" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.002"/>
+  <testcase name="testGestureSimulation_fastFlingDownwardTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testUnaffectedRoutes_notMatchedAsDirectReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testFilterScript_containsBothUpwardAndDownwardSwipeDetection" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.047"/>
+  <testcase name="testGestureSimulation_downwardSwipeTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testDirectReelRoutePattern_matchesOnlySpecificReelPages" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testFilterScript_allGestureListenersGuardedByDirectReelPage" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.007"/>
+  <testcase name="testGestureSimulation_fastFlingUpwardTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testGestureSimulation_horizontalSwipePreserved" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testChatSharedReelModal_matchesOnlyWhenOverlayActive" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testGestureSimulation_upwardSwipeTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

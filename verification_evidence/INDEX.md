@@ -22,8 +22,14 @@ verification_evidence/
 │   ├── 02_matiks_from_native.png             # Matiks app launch from native block screen
 │   ├── 03_shared_reel_playing.png            # Direct single Reel playing in in-app filtered browser
 │   ├── 04_next_reel_blocked.png              # "Reels are blocked" overlay with modernized 54dp "Open Matiks" button
-│   └── 05_matiks_from_browser.png            # Settled Matiks app home dashboard (Challenges, Duels, Arena) from browser block button
+│   ├── 05_matiks_from_browser.png            # Settled Matiks app home dashboard (Challenges, Duels, Arena) from browser block button
+│   └── physical_chat_reel/                   # 4 validation frames from physical friend-chat-to-Reel flow
+│       ├── 01_shared_reel_playing.png        # Friend-shared Reel playing cleanly inside in-chat modal viewer
+│       ├── 02_downward_swipe_blocked.png     # Downward swipe attempt blocked immediately by "Reels are blocked" overlay
+│       ├── 03_shared_reel_reopened.png       # Friend-shared Reel re-opened for upward advance test
+│       └── 04_upward_advance_blocked.png     # Upward advance swipe attempt blocked immediately by "Reels are blocked" overlay
 ├── recordings/
+│   ├── friend_chat_reel_verification_clean.mp4 # Physical screen recording of friend-chat-to-Reel flow on Nothing Phone (1) (16.4s, zero private messages)
 │   ├── physical_youtube_launch_intercept.mp4 # Physical screen recording of official YouTube launch interception (1.45MB, 11.1s, SHA-256: 85D8C997...)
 │   ├── physical_snapchat_launch_intercept.mp4# Physical screen recording of official Snapchat launch interception (1.71MB, 11.1s, SHA-256: 4238FC70...)
 │   ├── frames_youtube_intercept/             # 56 sampled reference frames (5 fps) from cleaned folder
@@ -41,7 +47,7 @@ verification_evidence/
 ├── gradle_logs/
 │   ├── gradle_test_output.log                # Full raw Gradle stdout/stderr for cleanTest testDebugUnitTest (all 81 unit tests)
 │   └── gradle_assemble_output.log            # Full raw Gradle stdout/stderr for assembleDebug
-├── test_results_xml/                         # 18 JUnit XML result files from app/build/test-results/testDebugUnitTest (81 tests total)
+├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (98 tests total)
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyMatrixTest.xml
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyTest.xml
 │   ├── TEST-com.antibrainrot.app.browser.FilteringBridgeSecurityTest.xml
@@ -57,6 +63,7 @@ verification_evidence/
 │   ├── TEST-com.antibrainrot.app.domain.TimeAndLimitsTest.xml
 │   ├── TEST-com.antibrainrot.app.filtering.DoubleEncodingTest.xml
 │   ├── TEST-com.antibrainrot.app.filtering.FilterEngineTest.xml
+│   ├── TEST-com.antibrainrot.app.filtering.InstagramReelGestureFilterTest.xml
 │   ├── TEST-com.antibrainrot.app.filtering.RedirectFilterTest.xml
 │   ├── TEST-com.antibrainrot.app.security.SecurityAuditTest.xml
 │   └── TEST-com.antibrainrot.app.security.UrlValidatorTest.xml
@@ -216,15 +223,26 @@ verification_evidence/
 > [!IMPORTANT]
 > **Verification Scope Limitation**: Evidence and verification in this section are strictly scoped to the native Instagram interception and in-app Instagram Reel blocking flows on this Nothing Phone (1) running Android 15. This does not verify YouTube, Facebook, or Snapchat on physical devices.
 
+### Friend-Shared Reel Flow & Bidirectional Gesture Interception Fix (Physical Nothing Phone (1))
+* **Flow Tested:** Real Instagram account (`dev_gulati7`) on Nothing Phone (1), opened chat with friend Aditya Singh Thakur (`/direct/t/17849447591650147/`), tapped friend-shared Reel attachment.
+* **Bug Reproduction & Root Cause:** Mobile web Instagram opens an in-chat full-screen modal viewer (`svg[aria-label="Close"]` + `<video>`) without changing the URL pathname (`/direct/t/{id}/`). Previously, `isDirectReelPage()` only recognized `/reels?/{id}`, returning false and leaving the gesture listener unbound. Furthermore, touch handling only checked upward swipes (`deltaY > 30`), allowing downward swiping (`deltaY < -25`) to scroll the page and expose 15+ endless suggested Reels.
+* **Fix Implemented:** Updated `FilterScripts.kt` to recognize in-chat modal viewers (`path.indexOf('/direct/') !== -1 && closeButton && videoElement`), intercept bidirectional vertical swipes (`Math.abs(deltaY) > 25`), detect fast flings (`|vy| > 0.30 px/ms`), and intercept wheel/keyboard scrolls. Normal routes remain explicitly unblocked.
+* **Physical Device Retest Results:**
+  - Downward swipe on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
+  - Upward advance on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
+  - Normal routes (Direct Messages inbox, profile, Explore): **100% scrollable, 0 block triggers**.
+* **Clean Hardware Recording (Zero Private Messages):** [`recordings/friend_chat_reel_verification_clean.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/friend_chat_reel_verification_clean.mp4) (16.4s, 900x2000, H.264)
+* **Extracted Verification Frames:** [`demo_frames/physical_chat_reel/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/demo_frames/physical_chat_reel/) (`01_shared_reel_playing.png`, `02_downward_swipe_blocked.png`, `03_shared_reel_reopened.png`, `04_upward_advance_blocked.png`)
+
 ### Non-Reel Route Scrollability Verification
-* In `FilterScripts.kt`, gesture and swipe blocking is strictly scoped to direct Reel viewing pages via `isDirectReelPage()` (`/^\/reels?\/[A-Za-z0-9_-]+\/?$/i`).
+* In `FilterScripts.kt`, gesture and swipe blocking is strictly scoped to direct Reel viewing pages and in-chat Reel modal viewers via `isDirectReelPage()`.
 * Automated on-device scroll testing confirmed that normal Instagram routes remain 100% unblocked and scrollable:
-  - **Profile (`/instagram/`)**: **PASS** (scrollable, no blocked overlay)
+  - **Profile (`/instagram/`, `/dev_gulati7/`)**: **PASS** (scrollable, no blocked overlay)
   - **Explore / Search (`/explore/`)**: **PASS** (scrollable, no blocked overlay)
   - **Direct Messaging (`/direct/inbox/`)**: **PASS** (scrollable, no blocked overlay)
 
 ### Unit Test Execution
-* Full suite: `./gradlew testDebugUnitTest` executed with **87 tests completed, 0 failures, 0 errors, 100% success rate**.
+* Full suite: `./gradlew testDebugUnitTest` executed with **98 tests completed across 19 suites, 0 failures, 0 errors, 100% success rate** (including dedicated `InstagramReelGestureFilterTest`).
 
 ---
 

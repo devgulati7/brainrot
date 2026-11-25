@@ -21,6 +21,13 @@ class SafeWebChromeClient(
         }
     }
 
+    override fun onConsoleMessage(consoleMessage: android.webkit.ConsoleMessage?): Boolean {
+        if (consoleMessage != null) {
+            android.util.Log.d("AntiBrainrotConsole", "[${consoleMessage.messageLevel()}] ${consoleMessage.message()} (line ${consoleMessage.lineNumber()})")
+        }
+        return super.onConsoleMessage(consoleMessage)
+    }
+
     override fun onCreateWindow(
         view: WebView?,
         isDialog: Boolean,
