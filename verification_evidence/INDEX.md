@@ -9,7 +9,10 @@ This folder contains all primary logs, unit test XML outputs, device database ex
 ```
 verification_evidence/
 ├── INDEX.md                                  # This file: maps claims and test scenarios to evidence files
+├── physical_device_multiplatform_verification_report.md # Physical device verification report for YouTube, Facebook & Snapchat on Nothing Phone (1)
 ├── physical_device_instagram_demo_report.md  # Physical device verification report for Instagram blocking & Matiks flows on Nothing Phone (1)
+├── device_evidence/
+│   └── physical_device_platforms_verification.json # Structured multi-platform verification results (YouTube, Facebook, Snapchat)
 ├── instagram_matiks_demo_25s_muted.mp4       # Validated clean muted 25.0s demo video (Flows 1 & 2)
 ├── instagram_matiks_demo_raw.mp4             # Raw physical screen recording (5.5MB, 28.8s) pulled directly from device
 ├── demo_frames/                              # 5 key validation frames extracted from demo video
@@ -18,48 +21,15 @@ verification_evidence/
 │   ├── 03_shared_reel_playing.png            # Direct single Reel playing in in-app filtered browser
 │   ├── 04_next_reel_blocked.png              # "Reels are blocked" overlay with modernized 54dp "Open Matiks" button
 │   └── 05_matiks_from_browser.png            # Settled Matiks app home dashboard (Challenges, Duels, Arena) from browser block button
-├── technical_feasibility_pre_launch_app_blocking.md # Technical feasibility report on Android pre-launch app blocking
-├── PHYSICAL_DEVICE_TEST_HANDOFF.md           # Handoff guide for physical device testing of Instagram, Facebook, Snapchat
-├── PHYSICAL_DEVICE_ACCEPTANCE_CHECKLIST.md      # Actionable physical-device acceptance checklist (covers 7 test points & failure protocol)
-├── app-debug.apk                             # Current debug APK (v1.0.0, versionCode 1, SHA-256: 107786736E9EAD8021CC75FF9122C59E11FD7890E2A2B2B58089858EE8159AC4) for device installation
-├── dpc_prototype/                            # Device Owner DPC & Hybrid prototype validation evidence (API 33 emulator-5556)
-│   ├── dpc_prototype_validation_results.json # Structured V2 validation report (RUN-DPC-20261108-V2, 4/4 valid recordings >=3.0s)
-│   ├── dpc_prototype_validation_results_v1.json # Archived V1 validation report (RUN-DPC-20261108-V1)
-│   ├── hybrid_prototype_validation_results.json # Structured hybrid validation report (RUN-HYBRID-20261109-V2, 3/3 valid recordings >=3.0s, 0 magenta frames, production browser opened)
-│   ├── screen_dpc_suspended_launch_attempt.png # OS ActionDisabledByAdminDialog presented upon launch of suspended package
-│   ├── screen_dpc_unsuspended_launch.png     # Target activity launched and focused after unsuspension
-│   ├── screen_dpc_hidden_launch_attempt.png  # Launcher screen remains; launch aborted without UI dialog when hidden
-│   ├── screen_dpc_unhidden_launch.png        # Target activity launched and focused after unhiding
-│   ├── screen_hybrid_launcher_icon_tap.png   # Hybrid prototype: custom redirection UI displayed upon real launcher icon tap at (125, 410) via UI Automator
-│   ├── screen_hybrid_notification_tap.png    # Hybrid prototype: custom redirection UI displayed upon real notification PendingIntent tap at (534, 759)
-│   ├── screen_hybrid_launcher_simulation.png # Hybrid prototype: custom redirection UI displayed upon launcher-intent simulation (am start)
-│   ├── screen_hybrid_production_browser_opened.png # Hybrid prototype: production browser screen opened upon tapping "Open Clean Web Version"
-│   ├── screen_hybrid_launcher_launch.png     # Archived V1 hybrid screenshot (launcher simulation)
-│   ├── screen_hybrid_non_launcher_launch.png # Archived V1 hybrid screenshot (non-launcher simulation)
-│   ├── screen_hybrid_clean_web_clicked.png   # Archived V1 hybrid screenshot (button click label change)
-│   ├── videos/                               # Validated MP4 recordings (RUN-DPC-20261108-V2 and RUN-HYBRID-20261109-V2, all >=3.0s)
-│   │   ├── rec_suspended_launch.mp4          # Launch attempt under suspension (7.55s, 21 frames, 0 exposure frames, VALID)
-│   │   ├── rec_unsuspended_launch.mp4        # Launch attempt after unsuspend (5.17s, 19 frames, VALID)
-│   │   ├── rec_hidden_launch.mp4             # Launch attempt while hidden (12.32s, 16 frames, 0 exposure frames, VALID)
-│   │   ├── rec_unhidden_launch.mp4           # Launch attempt after unhide (6.73s, 16 frames, VALID)
-│   │   ├── rec_hybrid_launcher_icon_tap.mp4  # Real launcher icon tap via UI Automator (20.40s, 39 frames, 0 magenta frames, VALID)
-│   │   ├── rec_hybrid_notification_tap.mp4   # Real notification PendingIntent tap (21.74s, 33 frames, 0 magenta frames, VALID)
-│   │   └── rec_hybrid_launcher_simulation.mp4 # Launcher-intent simulation am start (9.19s, 21 frames, 0 magenta frames, VALID)
-│   ├── frames/                               # Decoded frame review directories (-vsync 0)
-│   │   ├── suspended_launch/
-│   │   ├── unsuspended_launch/
-│   │   ├── hidden_launch/
-│   │   ├── unhidden_launch/
-│   │   ├── hybrid_launcher_icon_tap/
-│   │   ├── hybrid_notification_tap/
-│   │   └── hybrid_launcher_simulation/
-│   ├── videos_v1/                            # Archived V1 screen recordings (4.60s, 2.38s, 0.00s, 2.08s)
-│   └── frames_v1/                            # Archived V1 frame review directories
-├── recordings/                               # MP4 screen recordings of target launches for frame-by-frame exposure analysis
-│   ├── launch_instagram.mp4                  # Launch recording: Instagram fixture (Bright Magenta marker)
-│   ├── launch_facebook.mp4                   # Launch recording: Facebook fixture (Bright Cyan marker)
-│   ├── launch_snapchat.mp4                   # Launch recording: Snapchat fixture (Bright Yellow marker)
-│   └── launch_youtube.mp4                    # Launch recording: YouTube official app
+├── recordings/
+│   ├── physical_youtube_launch_intercept.mp4 # Physical screen recording of official YouTube launch interception (1.45MB)
+│   ├── physical_snapchat_launch_intercept.mp4# Physical screen recording of official Snapchat launch interception (1.71MB)
+│   ├── frames_youtube_intercept/             # 76 decoded frames from YouTube launch verifying 0% algorithmic content exposure
+│   ├── frames_snapchat_intercept/            # 55 decoded frames from Snapchat launch verifying 0% camera/feed exposure
+│   ├── launch_instagram.mp4                  # Emulator launch recording: Instagram fixture (Bright Magenta marker)
+│   ├── launch_facebook.mp4                   # Emulator launch recording: Facebook fixture (Bright Cyan marker)
+│   ├── launch_snapchat.mp4                   # Emulator launch recording: Snapchat fixture (Bright Yellow marker)
+│   └── launch_youtube.mp4                    # Emulator launch recording: YouTube official app
 ├── gradle_logs/
 │   ├── gradle_test_output.log                # Full raw Gradle stdout/stderr for cleanTest testDebugUnitTest (all 81 unit tests)
 │   └── gradle_assemble_output.log            # Full raw Gradle stdout/stderr for assembleDebug
@@ -560,6 +530,26 @@ Clearly labeled test fixtures containing **both target distraction elements and 
   - Replaces "zero latency" phrasing with explicit two-tier latency reporting:
     1. **Synchronous Policy Evaluation Fast Path**: In-memory evaluation executes in **< 1 ms** on main accessibility thread.
     2. **Blocker Display & UI Transition Latency**: Measured 300 ms – 1,200 ms on cold launch, up to 4,711 ms on emulator Recents task switching.
+
+* **Physical Device Multi-Platform Verification (YouTube, Facebook, Snapchat) on Nothing Phone (1)**:
+  - Full Report: [`physical_device_multiplatform_verification_report.md`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/physical_device_multiplatform_verification_report.md)
+  - Structured Results: [`device_evidence/physical_device_platforms_verification.json`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/device_evidence/physical_device_platforms_verification.json)
+  - Target Hardware: Nothing Phone (1) (A063), Serial `P2228J001966`, Android 15 (API 35, Build `V3.2-260206-1016`).
+  - **Facebook (`com.facebook.katana`)**: Official app is **NOT INSTALLED** on this device. Status: **`UNAVAILABLE / UNTESTED ON DEVICE`** strictly per protocol; no fixture substitution used.
+  - **YouTube (`com.google.android.youtube` v21.46.522)**: **`DEVICE_VERIFIED`**.
+    * Native launch intercepted in **0.93s** -> `BlockingActivity` with 54dp "Open Matiks" button.
+    * Recording: [`physical_youtube_launch_intercept.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/physical_youtube_launch_intercept.mp4) (1.45MB); 76 frames in [`frames_youtube_intercept/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/frames_youtube_intercept/) confirm **0% content exposure** (red splash only).
+    * "Open Matiks" CTA launches `com.matiks.app` cleanly to home screen ([`screen_physical_youtube_matiks.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_matiks.png)).
+    * Master Switch OFF opens YouTube normally ([`screen_physical_youtube_master_off_accessible.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_master_off_accessible.png)); Master Switch ON re-blocks ([`screen_physical_youtube_master_on_reblocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_master_on_reblocked.png)).
+    * In-App Browser: `m.youtube.com` usable with filtering ([`screen_physical_youtube_browser_normal.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_browser_normal.png)); `/shorts` route blocked by `BlockedRouteShield` ([`screen_physical_youtube_browser_shorts_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_youtube_browser_shorts_blocked.png)).
+    * Burst Repeatability: **5/5 (100%)** intercepted (1.16s, 1.12s, 1.13s, 1.15s, 1.13s; [`youtube_burst_iter_1.png` - `5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/)).
+  - **Snapchat (`com.snapchat.android` v14.33.2.0)**: **`DEVICE_VERIFIED`**.
+    * Native launch intercepted in **1.12s** -> `BlockingActivity` with 54dp "Open Matiks" button.
+    * Recording: [`physical_snapchat_launch_intercept.mp4`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/physical_snapchat_launch_intercept.mp4) (1.71MB); 55 frames in [`frames_snapchat_intercept/`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/recordings/frames_snapchat_intercept/) confirm **0% content exposure** (yellow splash only).
+    * "Open Matiks" CTA launches `com.matiks.app` cleanly to home screen ([`screen_physical_snapchat_matiks.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_matiks.png)).
+    * Master Switch OFF opens Snapchat normally ([`screen_physical_snapchat_master_off_accessible.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_master_off_accessible.png)); Master Switch ON re-blocks ([`screen_physical_snapchat_master_on_reblocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_master_on_reblocked.png)).
+    * In-App Browser: `web.snapchat.com` web portal usable ([`screen_physical_snapchat_browser_normal.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_browser_normal.png)); `/spotlight` route blocked by `BlockedRouteShield` ([`screen_physical_snapchat_browser_spotlight_blocked.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/screen_physical_snapchat_browser_spotlight_blocked.png)).
+    * Burst Repeatability: **5/5 (100%)** intercepted (0.98s, 0.90s, 0.97s, 1.05s, 0.94s; [`snapchat_burst_iter_1.png` - `5.png`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/screenshots/)).
 
 * Full Visual Redesign Report: [`calm_digital_wellbeing_redesign_report.md`](file:///C:/Users/Hp/.gemini/antigravity/brain/c1d3e792-edc0-459b-8018-c6c4b7daaeca/calm_digital_wellbeing_redesign_report.md)
 * Built Debug APK: [`app-debug.apk`](file:///d:/Documents/GitHub/whatever/brainrot/verification_evidence/app-debug.apk)

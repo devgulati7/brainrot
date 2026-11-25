@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.filtering.FilterEngineTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-03T05:19:18" hostname="LAPTOP-M1BS94VO" time="0.082">
+<testsuite name="com.antibrainrot.app.filtering.FilterEngineTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-25T00:20:06" hostname="LAPTOP-M1BS94VO" time="0.085">
   <properties/>
-  <testcase name="testApprovedSubdomainRemainsAccessible" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
+  <testcase name="testApprovedSubdomainRemainsAccessible" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
   <testcase name="testDisabledFilteringPreservesAllRoutes" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
-  <testcase name="testFacebookReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.03"/>
-  <testcase name="testExternalIntentSchemeBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testFacebookLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.015"/>
-  <testcase name="testLookalikeDomainIsRejected" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
-  <testcase name="testSnapchatLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>
-  <testcase name="testYouTubeShortsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.009"/>
-  <testcase name="testYouTubeLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testSnapchatSpotlightRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.005"/>
-  <testcase name="testInstagramLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testFilteringDisabledStillRejectsUnapprovedDomain" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testUnapprovedDomainBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
-  <testcase name="testInstagramReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <testcase name="testFacebookReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.014"/>
+  <testcase name="testExternalIntentSchemeBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <testcase name="testFacebookLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>
+  <testcase name="testLookalikeDomainIsRejected" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
+  <testcase name="testSnapchatLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.006"/>
+  <testcase name="testYouTubeShortsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <testcase name="testYouTubeLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.008"/>
+  <testcase name="testSnapchatSpotlightRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.01"/>
+  <testcase name="testInstagramLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.021"/>
+  <testcase name="testFilteringDisabledStillRejectsUnapprovedDomain" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
+  <testcase name="testUnapprovedDomainBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.008"/>
+  <testcase name="testInstagramReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.007"/>
   <system-out><![CDATA[Facebook Reels Recall: 100.0% (20/20)
 Facebook Preservation: 100.0% (20/20)
 Snapchat Preservation: 100.0% (20/20)

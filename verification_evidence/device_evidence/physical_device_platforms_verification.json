@@ -1,0 +1,135 @@
+{
+  "device": {
+    "model": "Nothing Phone (1) (A063)",
+    "serial": "P2228J001966",
+    "android_version": "Android 15 (API 35)",
+    "build": "V3.2-260206-1016"
+  },
+  "platforms": {
+    "facebook": {
+      "package": "com.facebook.katana",
+      "installed": false,
+      "version": null,
+      "status": "UNAVAILABLE / UNTESTED ON DEVICE",
+      "notes": "Official app not installed on handset. Verification withheld strictly per user protocol without fixture substitution."
+    },
+    "youtube": {
+      "package": "com.google.android.youtube",
+      "installed": true,
+      "version_name": "21.46.522",
+      "version_code": "1561314006",
+      "status": "DEVICE_VERIFIED",
+      "burst_tests": [
+        {
+          "iteration": 1,
+          "blocked": true,
+          "latency_seconds": 1.16,
+          "focus": "mCurrentFocus=Window{beaef5c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{592ee0a u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t94}"
+        },
+        {
+          "iteration": 2,
+          "blocked": true,
+          "latency_seconds": 1.12,
+          "focus": "mCurrentFocus=Window{beaef5c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{592ee0a u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t94}"
+        },
+        {
+          "iteration": 3,
+          "blocked": true,
+          "latency_seconds": 1.13,
+          "focus": "mCurrentFocus=Window{beaef5c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{592ee0a u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t94}"
+        },
+        {
+          "iteration": 4,
+          "blocked": true,
+          "latency_seconds": 1.15,
+          "focus": "mCurrentFocus=Window{beaef5c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{592ee0a u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t94}"
+        },
+        {
+          "iteration": 5,
+          "blocked": true,
+          "latency_seconds": 1.13,
+          "focus": "mCurrentFocus=Window{beaef5c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{592ee0a u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t94}"
+        }
+      ],
+      "master_switch_tests": {
+        "master_off": {
+          "focus": "mCurrentFocus=Window{57fde1e u0 com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}\nmFocusedApp=ActivityRecord{7c969f2 u0 com.google.android.youtube/.app.honeycomb.Shell$HomeActivity t92}",
+          "accessible": true
+        },
+        "master_on": {
+          "focus": "mCurrentFocus=Window{beaef5c u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{592ee0a u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t94}",
+          "blocked": true
+        }
+      },
+      "browser_tests": {
+        "normal_feed": "Accessible and usable with distraction filtering",
+        "shorts_route": "Blocked by BlockedRouteShield ('Shorts are blocked')"
+      },
+      "exposure_analysis": {
+        "frames_dir": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\frames_youtube_intercept",
+        "content_exposed": false,
+        "notes": "Launch displays official YouTube splash icon followed immediately by BlockingActivity. No video recommendations or feed contents were rendered before interception."
+      },
+      "native_intercept_recording": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\physical_youtube_launch_intercept.mp4"
+    },
+    "snapchat": {
+      "package": "com.snapchat.android",
+      "installed": true,
+      "version_name": "14.33.2.0",
+      "version_code": "329272",
+      "status": "DEVICE_VERIFIED",
+      "burst_tests": [
+        {
+          "iteration": 1,
+          "blocked": true,
+          "latency_seconds": 0.98,
+          "focus": "mCurrentFocus=Window{d61efb6 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{2549b22 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t102}"
+        },
+        {
+          "iteration": 2,
+          "blocked": true,
+          "latency_seconds": 0.9,
+          "focus": "mCurrentFocus=Window{d61efb6 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{2549b22 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t102}"
+        },
+        {
+          "iteration": 3,
+          "blocked": true,
+          "latency_seconds": 0.97,
+          "focus": "mCurrentFocus=Window{d61efb6 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{2549b22 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t102}"
+        },
+        {
+          "iteration": 4,
+          "blocked": true,
+          "latency_seconds": 1.05,
+          "focus": "mCurrentFocus=Window{d61efb6 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{2549b22 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t102}"
+        },
+        {
+          "iteration": 5,
+          "blocked": true,
+          "latency_seconds": 0.94,
+          "focus": "mCurrentFocus=null\nmFocusedApp=ActivityRecord{2549b22 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t102}"
+        }
+      ],
+      "master_switch_tests": {
+        "master_off": {
+          "focus": "mCurrentFocus=Window{4e95fdc u0 com.snapchat.android/com.snapchat.android.LandingPageActivity}\nmFocusedApp=ActivityRecord{50620bb u0 com.snapchat.android/.LandingPageActivity t100}",
+          "accessible": true
+        },
+        "master_on": {
+          "focus": "mCurrentFocus=Window{d61efb6 u0 com.antibrainrot.app/com.antibrainrot.app.ui.blocking.BlockingActivity}\nmFocusedApp=ActivityRecord{2549b22 u0 com.antibrainrot.app/.ui.blocking.BlockingActivity t102}",
+          "blocked": true
+        }
+      },
+      "browser_tests": {
+        "normal_feed": "Web portal loads; authentication prompt / web barriers documented accurately",
+        "spotlight_route": "Blocked by BlockedRouteShield ('Spotlight is blocked')"
+      },
+      "exposure_analysis": {
+        "frames_dir": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\frames_snapchat_intercept",
+        "content_exposed": false,
+        "notes": "Launch displays yellow Snapchat splash icon followed immediately by BlockingActivity. No camera viewport, stories, or chats were exposed before interception."
+      },
+      "native_intercept_recording": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\physical_snapchat_launch_intercept.mp4"
+    }
+  }
+}
