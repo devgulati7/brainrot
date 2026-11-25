@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:38:43" hostname="LAPTOP-M1BS94VO" time="0.095">
+<testsuite name="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-11-25T16:01:28" hostname="LAPTOP-M1BS94VO" time="0.21">
   <properties/>
-  <testcase name="testOrdinaryDmVideoAttachment_notClassifiedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.003"/>
-  <testcase name="testSharedReelModal_distinguishedFromOrdinaryDmVideo" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
-  <testcase name="testGestureSimulation_smallStationaryTapPreserved" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
-  <testcase name="testGestureSimulation_fastFlingDownwardTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testOrdinaryDmVideoAttachment_notClassifiedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.002"/>
+  <testcase name="testSharedReelModal_distinguishedFromOrdinaryDmVideo" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testDom_realSharedReelModal_matchesReelPage" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.08"/>
+  <testcase name="testGestureSimulation_smallStationaryTapPreserved" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testGestureSimulation_fastFlingDownwardTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testDom_voiceNotesAndAudioShares_notMatchedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.002"/>
   <testcase name="testUnaffectedRoutes_notMatchedAsDirectReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.003"/>
-  <testcase name="testFilterScript_containsBothUpwardAndDownwardSwipeDetection" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.059"/>
-  <testcase name="testChatSharedReelModal_matchesOnlyWhenReelMarkersPresent" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.007"/>
-  <testcase name="testGestureSimulation_downwardSwipeTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.004"/>
+  <testcase name="testFilterScript_containsBothUpwardAndDownwardSwipeDetection" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.084"/>
+  <testcase name="testChatSharedReelModal_matchesOnlyWhenReelMarkersPresent" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testDom_singleOrdinaryDmVideoAttachment_notMatchedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testDom_multiVideoChatWithUnrelatedCloseButton_notMatchedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testGestureSimulation_downwardSwipeTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
   <testcase name="testDirectReelRoutePattern_matchesOnlySpecificReelPages" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
-  <testcase name="testFilterScript_allGestureListenersGuardedByDirectReelPage" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.015"/>
-  <testcase name="testGestureSimulation_fastFlingUpwardTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
-  <testcase name="testGestureSimulation_horizontalSwipePreserved" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
-  <testcase name="testGestureSimulation_upwardSwipeTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testFilterScript_allGestureListenersGuardedByDirectReelPage" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.013"/>
+  <testcase name="testDom_ordinaryVideoInLightbox_withoutReelMarkers_notMatchedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testGestureSimulation_fastFlingUpwardTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.002"/>
+  <testcase name="testDom_multiVideoDmAttachments_notMatchedAsReel" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.001"/>
+  <testcase name="testGestureSimulation_horizontalSwipePreserved" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.0"/>
+  <testcase name="testGestureSimulation_upwardSwipeTriggersBlock" classname="com.antibrainrot.app.filtering.InstagramReelGestureFilterTest" time="0.004"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

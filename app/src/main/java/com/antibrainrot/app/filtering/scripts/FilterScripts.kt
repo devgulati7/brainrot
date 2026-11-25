@@ -60,19 +60,27 @@ object FilterScripts {
                         return true;
                     }
                     // 2. Direct shared Reel viewer modal overlay inside direct messages (/direct/...)
+                    // Strictly scoped to the active modal/viewer container enclosing the Close button
                     if (path.indexOf('/direct/') !== -1) {
-                        const hasClose = !!document.querySelector('svg[aria-label="Close"], [aria-label="Close"]');
-                        const videos = document.querySelectorAll('video');
-                        if (hasClose && videos.length > 0) {
-                            // Distinguish shared Reel modal from ordinary DM video attachments:
-                            // An Instagram Reel viewer modal contains Reel route links, audio/music tracks,
-                            // Reel iconography, or pre-fetched scrollable video items (>=2).
-                            // Ordinary DM video messages lack these markers and must not be classified as Reels.
-                            const hasReelLink = !!document.querySelector('a[href*="/reel/"], a[href*="/reels/"], a[href*="/audio/"]');
-                            const hasReelIcon = !!document.querySelector('svg[aria-label*="Reel" i], svg[aria-label*="Audio" i], [aria-label*="Reel" i]');
-                            const hasMultipleReelVideos = videos.length >= 2;
-                            if (hasReelLink || hasReelIcon || hasMultipleReelVideos) {
-                                return true;
+                        const closeBtn = document.querySelector('svg[aria-label="Close"], [aria-label="Close"]');
+                        if (closeBtn) {
+                            let curr = closeBtn.closest('div[role="dialog"]') || closeBtn.parentElement;
+                            let depth = 0;
+                            while (curr && curr !== document.body && depth < 15) {
+                                const hasVideo = curr.querySelector('video') !== null;
+                                if (hasVideo) {
+                                    // Reel-specific signals must be strictly scoped INSIDE this active viewer:
+                                    // 1. Links to Reel routes: a[href*="/reel/"] or a[href*="/reels/"]
+                                    // 2. Or explicit Reel labels: [aria-label*="reel" i]
+                                    // Generic audio markers or document-wide video counts are NOT used.
+                                    const hasReelLink = curr.querySelector('a[href*="/reel/"], a[href*="/reels/"]') !== null;
+                                    const hasReelLabel = curr.querySelector('[aria-label*="reel" i]') !== null;
+                                    if (hasReelLink || hasReelLabel) {
+                                        return true;
+                                    }
+                                }
+                                curr = curr.parentElement;
+                                depth++;
                             }
                         }
                     }

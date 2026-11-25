@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.antibrainrot.app.filtering.FilterEngineTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-25T15:38:43" hostname="LAPTOP-M1BS94VO" time="0.047">
+<testsuite name="com.antibrainrot.app.filtering.FilterEngineTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-25T16:01:28" hostname="LAPTOP-M1BS94VO" time="0.131">
   <properties/>
-  <testcase name="testApprovedSubdomainRemainsAccessible" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
-  <testcase name="testDisabledFilteringPreservesAllRoutes" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>
-  <testcase name="testFacebookReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.015"/>
-  <testcase name="testExternalIntentSchemeBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testFacebookLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <testcase name="testApprovedSubdomainRemainsAccessible" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.006"/>
+  <testcase name="testDisabledFilteringPreservesAllRoutes" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.002"/>
+  <testcase name="testFacebookReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.031"/>
+  <testcase name="testExternalIntentSchemeBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>
+  <testcase name="testFacebookLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.017"/>
   <testcase name="testLookalikeDomainIsRejected" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testSnapchatLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.005"/>
-  <testcase name="testYouTubeShortsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>
-  <testcase name="testYouTubeLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.004"/>
-  <testcase name="testSnapchatSpotlightRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
-  <testcase name="testInstagramLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.004"/>
+  <testcase name="testSnapchatLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.006"/>
+  <testcase name="testYouTubeShortsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.017"/>
+  <testcase name="testYouTubeLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.01"/>
+  <testcase name="testSnapchatSpotlightRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.012"/>
+  <testcase name="testInstagramLegitimateContentPreserved" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.011"/>
   <testcase name="testFilteringDisabledStillRejectsUnapprovedDomain" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.001"/>
   <testcase name="testUnapprovedDomainBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.0"/>
   <testcase name="testInstagramReelsRoutesBlocked" classname="com.antibrainrot.app.filtering.FilterEngineTest" time="0.003"/>

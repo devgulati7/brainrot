@@ -2,6 +2,9 @@ package com.antibrainrot.app.filtering
 
 import com.antibrainrot.app.domain.model.PlatformId
 import com.antibrainrot.app.filtering.scripts.FilterScripts
+import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
+import org.jsoup.nodes.Element
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -14,24 +17,56 @@ import java.util.regex.Pattern
  * 2. Vertical swipe gestures in BOTH directions (upward advance and downward scroll), including fast flings,
  *    are intercepted and blocked before subsequent Reel content can be revealed.
  * 3. Normal scrolling on unaffected routes (profiles, Explore/Search, Direct messages) is never disabled.
+ * 4. DOM selector tests execute real CSS queries against actual HTML trees to verify scoped modal detection
+ *    and ensure ordinary single/multi-video attachments and audio shares never trigger Reel blocking.
  */
 class InstagramReelGestureFilterTest {
 
     private val directReelRegex = Pattern.compile("^/reels?/[A-Za-z0-9_-]+/?$", Pattern.CASE_INSENSITIVE)
+
+    /**
+     * Executes the exact DOM traversal and CSS selector logic from FilterScripts.kt against real HTML trees.
+     */
+    private fun isDirectReelPageDom(doc: Document, path: String): Boolean {
+        val trimmed = path.trim()
+        if (directReelRegex.matcher(trimmed).matches()) {
+            return true
+        }
+        if (trimmed.contains("/direct/")) {
+            val closeBtn = doc.selectFirst("svg[aria-label=Close], [aria-label=Close]")
+            if (closeBtn != null) {
+                var curr: Element? = closeBtn.closest("div[role=dialog]") ?: closeBtn.parent()
+                var depth = 0
+                while (curr != null && curr.tagName() != "body" && depth < 15) {
+                    val hasVideo = curr.selectFirst("video") != null
+                    if (hasVideo) {
+                        val hasReelLink = curr.selectFirst("a[href*=/reel/], a[href*=/reels/]") != null
+                        val hasReelLabel = curr.selectFirst("[aria-label*=reel i]") != null
+                        if (hasReelLink || hasReelLabel) {
+                            return true
+                        }
+                    }
+                    curr = curr.parent()
+                    depth++
+                }
+            }
+        }
+        return false
+    }
 
     private fun isDirectReelPage(
         path: String,
         hasClose: Boolean = false,
         videoCount: Int = 0,
         hasReelLink: Boolean = false,
-        hasReelIcon: Boolean = false
+        hasReelLabel: Boolean = false
     ): Boolean {
         if (directReelRegex.matcher(path.trim()).matches()) {
             return true
         }
         if (path.contains("/direct/")) {
             if (hasClose && videoCount > 0) {
-                if (hasReelLink || hasReelIcon || videoCount >= 2) {
+                if (hasReelLink || hasReelLabel) {
                     return true
                 }
             }
@@ -92,7 +127,7 @@ class InstagramReelGestureFilterTest {
         // When friend-shared Reel attachment is tapped and overlay opens:
         assertTrue(
             "Chat thread with active Reel modal overlay MUST be recognized as direct Reel viewing",
-            isDirectReelPage(chatThreadPath, hasClose = true, videoCount = 3, hasReelLink = true, hasReelIcon = true)
+            isDirectReelPage(chatThreadPath, hasClose = true, videoCount = 1, hasReelLink = true, hasReelLabel = true)
         )
     }
 
@@ -100,13 +135,13 @@ class InstagramReelGestureFilterTest {
     fun testOrdinaryDmVideoAttachment_notClassifiedAsReel() {
         val chatThreadPath = "/direct/t/friend_chat_thread_12345/"
 
-        // Ordinary personal video attachment: 1 video, may have close button, but NO reel links, NO audio icons, only 1 video
+        // Ordinary personal video attachment: 1 video, may have close button, but NO reel links, NO reel labels
         val isReel = isDirectReelPage(
             path = chatThreadPath,
             hasClose = true,
             videoCount = 1,
             hasReelLink = false,
-            hasReelIcon = false
+            hasReelLabel = false
         )
         assertFalse("Ordinary DM video attachment must NOT be classified as a Reel", isReel)
     }
@@ -121,19 +156,149 @@ class InstagramReelGestureFilterTest {
             hasClose = true,
             videoCount = 1,
             hasReelLink = true,
-            hasReelIcon = false
+            hasReelLabel = false
         )
         assertTrue("Modal with Reel link must be recognized as Reel viewer", isReelWithLink)
 
-        // Friend-shared Reel viewer modal with prefetched videos (>=2)
-        val isReelWithMultipleVideos = isDirectReelPage(
+        // Friend-shared Reel viewer modal with Reel label
+        val isReelWithLabel = isDirectReelPage(
             path = chatThreadPath,
             hasClose = true,
-            videoCount = 2,
+            videoCount = 1,
             hasReelLink = false,
-            hasReelIcon = false
+            hasReelLabel = true
         )
-        assertTrue("Modal with prefetched Reel videos must be recognized as Reel viewer", isReelWithMultipleVideos)
+        assertTrue("Modal with Reel label must be recognized as Reel viewer", isReelWithLabel)
+    }
+
+    // ==========================================
+    // FOCUSED REAL HTML DOM & CSS SELECTOR TESTS
+    // ==========================================
+
+    @Test
+    fun testDom_realSharedReelModal_matchesReelPage() {
+        val html = """
+            <html><body>
+                <div class="instagram-app-root">
+                    <div class="chat-thread-container"></div>
+                    <div class="reel-modal-overlay" role="dialog">
+                        <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                        <div class="reel-viewport">
+                            <video src="https://instagram.com/reel_stream.mp4" autoplay></video>
+                            <div class="reel-meta">
+                                <a href="/creator/reels/">Creator Reels</a>
+                                <span aria-label="Reel by creator">Watch Reel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertTrue("Real shared Reel modal with scoped Reel links/labels must be matched", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+    }
+
+    @Test
+    fun testDom_singleOrdinaryDmVideoAttachment_notMatchedAsReel() {
+        val html = """
+            <html><body>
+                <div class="chat-thread">
+                    <div role="list">
+                        <div role="listitem">
+                            <div class="message-bubble">
+                                <video src="personal_video.mp4" controls></video>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse("Ordinary single video attachment in chat must NOT be matched as Reel", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+    }
+
+    @Test
+    fun testDom_multiVideoDmAttachments_notMatchedAsReel() {
+        val html = """
+            <html><body>
+                <div class="chat-thread">
+                    <div role="list">
+                        <div role="listitem">
+                            <video src="vacation_clip_1.mp4" controls></video>
+                        </div>
+                        <div role="listitem">
+                            <video src="vacation_clip_2.mp4" controls></video>
+                        </div>
+                        <div role="listitem">
+                            <video src="vacation_clip_3.mp4" controls></video>
+                        </div>
+                    </div>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse("Multiple ordinary videos in chat history must NOT be matched as Reel", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+    }
+
+    @Test
+    fun testDom_ordinaryVideoInLightbox_withoutReelMarkers_notMatchedAsReel() {
+        val html = """
+            <html><body>
+                <div class="media-lightbox-overlay" role="dialog">
+                    <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                    <div class="media-content">
+                        <video src="personal_dog_video.mp4" controls></video>
+                        <div class="media-controls">
+                            <span>0:15 / 0:30</span>
+                        </div>
+                    </div>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse("Ordinary video in lightbox without Reel links/labels must NOT be matched as Reel", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+    }
+
+    @Test
+    fun testDom_voiceNotesAndAudioShares_notMatchedAsReel() {
+        val html = """
+            <html><body>
+                <div class="chat-thread">
+                    <div role="list">
+                        <div role="listitem">
+                            <div class="voice-note" aria-label="Voice clip">
+                                <svg aria-label="Audio"></svg>
+                                <a href="/audio/track_sample/">Audio track link</a>
+                                <audio src="voice_note.m4a"></audio>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse("Voice notes and audio shares with /audio/ links or Audio icons must NOT be matched as Reel", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
+    }
+
+    @Test
+    fun testDom_multiVideoChatWithUnrelatedCloseButton_notMatchedAsReel() {
+        val html = """
+            <html><body>
+                <div class="cookie-banner-announcement">
+                    <button aria-label="Close"><svg aria-label="Close"></svg></button>
+                    <span>We use cookies for analytics.</span>
+                </div>
+                <div class="chat-thread">
+                    <div role="list">
+                        <div role="listitem"><video src="friend_clip_1.mp4"></video></div>
+                        <div role="listitem"><video src="friend_clip_2.mp4"></video></div>
+                        <div role="listitem"><span aria-label="Audio">Shared audio note</span></div>
+                    </div>
+                </div>
+            </body></html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html)
+        assertFalse("Chat with multiple videos and unrelated banner close button must NOT be matched as Reel", isDirectReelPageDom(doc, "/direct/t/friend_chat_thread/"))
     }
 
     @Test

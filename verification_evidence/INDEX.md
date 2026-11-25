@@ -47,7 +47,7 @@ verification_evidence/
 ├── gradle_logs/
 │   ├── gradle_test_output.log                # Full raw Gradle stdout/stderr for cleanTest testDebugUnitTest (all 81 unit tests)
 │   └── gradle_assemble_output.log            # Full raw Gradle stdout/stderr for assembleDebug
-├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (101 tests total)
+├── test_results_xml/                         # 19 JUnit XML result files from app/build/test-results/testDebugUnitTest (107 tests total)
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyMatrixTest.xml
 │   ├── TEST-com.antibrainrot.app.blocking.BlockingPolicyTest.xml
 │   ├── TEST-com.antibrainrot.app.browser.FilteringBridgeSecurityTest.xml
@@ -226,7 +226,7 @@ verification_evidence/
 ### Friend-Shared Reel Flow & Bidirectional Gesture Interception Fix (Physical Nothing Phone (1))
 * **Flow Tested:** Signed-in test account on Nothing Phone (1), opened friend chat thread, tapped friend-shared Reel attachment.
 * **Bug Reproduction & Root Cause:** Mobile web Instagram opens an in-chat full-screen modal viewer (`svg[aria-label="Close"]` + `<video>`) without changing the URL pathname (`/direct/t/{id}/`). Previously, `isDirectReelPage()` only recognized `/reels?/{id}`, returning false and leaving the gesture listener unbound. Furthermore, touch handling only checked upward swipes (`deltaY > 30`), allowing downward swiping (`deltaY < -25`) to scroll the page and expose 15+ endless suggested Reels.
-* **Fix Implemented:** Updated `FilterScripts.kt` to recognize in-chat Reel modal viewers (containing close button, video, and Reel-specific links/audio/iconography or prefetched items), intercept bidirectional vertical swipes (`Math.abs(deltaY) > 25`), detect fast flings (`|vy| > 0.30 px/ms`), and intercept wheel/keyboard scrolls, while distinguishing ordinary DM video attachments from Reels. Normal routes remain explicitly unblocked.
+* **Fix Implemented:** Updated `FilterScripts.kt` to strictly scope Reel modal detection to the active viewer container enclosing the Close button (`closeBtn.closest('div[role="dialog"]') || closeBtn.parentElement`). Only if that active container itself encloses an active `<video>` AND explicit Reel markers (`a[href*="/reel/"]`, `a[href*="/reels/"]`, or `[aria-label*="reel" i]`) is it classified as a direct Reel page. Generic audio markers (`/audio/`, Audio icons) and document-wide `<video>` counts are strictly rejected as Reel proof. Bidirectional swipes (`Math.abs(deltaY) > 25`), fast flings (`|vy| > 0.30 px/ms`), and wheel/keyboard scrolls are intercepted. Ordinary single/multi-video DM attachments and voice notes/audio shares are completely unblocked.
 * **Physical Device Retest Results:**
   - Downward swipe on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
   - Upward advance on shared Reel: **BLOCKED IMMEDIATELY** (0 next-Reel content rendered, "Reels are blocked" overlay displayed).
