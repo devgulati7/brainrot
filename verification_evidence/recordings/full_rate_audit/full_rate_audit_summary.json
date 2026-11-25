@@ -1,0 +1,46 @@
+{
+  "audit_description": "Full-rate reproducible frame audit covering 100% of decoded video frames from physical device recordings.",
+  "platforms": {
+    "youtube": {
+      "video_path": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\physical_youtube_launch_intercept.mp4",
+      "sha256": "85D8C997D956B4E9578CA48B1A57B40627ADF1F4763FA6BB5AE602B49F3AA6ED",
+      "duration_seconds": 11.101522,
+      "avg_fps": 63.68,
+      "resolution": "900x2000",
+      "total_decoded_frames": 707,
+      "ffprobe_json": "ffprobe_youtube.json",
+      "contact_sheets": [
+        "youtube_contact_sheet_01.png",
+        "youtube_contact_sheet_02.png",
+        "youtube_contact_sheet_03.png",
+        "youtube_contact_sheet_04.png",
+        "youtube_contact_sheet_05.png",
+        "youtube_contact_sheet_06.png",
+        "youtube_contact_sheet_07.png",
+        "youtube_contact_sheet_08.png"
+      ],
+      "contact_sheet_count": 8,
+      "tile_layout": "10 columns x 10 rows (100 frames/sheet, 135x300 per frame tile, timestamp & frame-number labeled)"
+    },
+    "snapchat": {
+      "video_path": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\physical_snapchat_launch_intercept.mp4",
+      "sha256": "4238FC7071589BB750DE6E562781B2C37C19CDB0820D5B670BF81589DAB6D6EB",
+      "duration_seconds": 11.077178,
+      "avg_fps": 56.87,
+      "resolution": "900x2000",
+      "total_decoded_frames": 630,
+      "ffprobe_json": "ffprobe_snapchat.json",
+      "contact_sheets": [
+        "snapchat_contact_sheet_01.png",
+        "snapchat_contact_sheet_02.png",
+        "snapchat_contact_sheet_03.png",
+        "snapchat_contact_sheet_04.png",
+        "snapchat_contact_sheet_05.png",
+        "snapchat_contact_sheet_06.png",
+        "snapchat_contact_sheet_07.png"
+      ],
+      "contact_sheet_count": 7,
+      "tile_layout": "10 columns x 10 rows (100 frames/sheet, 135x300 per frame tile, timestamp & frame-number labeled)"
+    }
+  }
+}

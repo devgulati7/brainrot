@@ -1,0 +1,19 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "width": 900,
+      "height": 2000,
+      "r_frame_rate": "90000/1",
+      "avg_frame_rate": "28350000/498473",
+      "duration": "11.077178",
+      "nb_frames": "630"
+    }
+  ],
+  "format": {
+    "duration": "11.077178",
+    "size": "1707832",
+    "bit_rate": "1233405"
+  }
+}

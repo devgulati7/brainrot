@@ -79,12 +79,33 @@
         "frames_dir": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\frames_youtube_intercept",
         "total_video_frames_decoded": 707,
         "sampled_5fps_frames": 56,
-        "observed_interception_seconds": "~0.9s (observed ~0.93s)",
+        "launch_to_blocker_latency": "~0.9s (observed ~0.93s; ±0.3s polling)",
+        "splash_visible_duration_in_recording": "~0.50s (frames 138–169 of 707 at 63.68 fps)",
         "splash_screen_visible": true,
-        "splash_screen_notes": "Target YouTube splash window (YouTube icon on dark background) is visibly rendered for approx ~0.9s before BlockingActivity appears. The native app process is launched by the OS before the accessibility blocker can intervene.",
+        "splash_screen_notes": "Target YouTube splash window (YouTube icon on dark background) is visibly rendered for ~0.50s in recording (approx ~0.9s from launch injection) before BlockingActivity appears. The native app process is initiated by the OS before the accessibility blocker can intervene.",
         "feed_content_exposed": false,
-        "feed_exposure_notes": "Full decode review of all 707 frames confirmed zero video recommendations, feed items, thumbnails, search bars, or channel content appeared before the blocker.",
+        "feed_exposure_notes": "Full decode review of all 707 frames across contact sheets youtube_contact_sheet_01.png to 08.png confirmed zero video recommendations, feed items, thumbnails, search bars, or channel content appeared before the blocker.",
         "strict_zero_visible_launch_status": "UNRESOLVED / NOT MET (Visible splash screen violates the strict zero-visible-launch product goal)."
+      },
+      "full_rate_audit": {
+        "sha256": "85D8C997D956B4E9578CA48B1A57B40627ADF1F4763FA6BB5AE602B49F3AA6ED",
+        "duration_seconds": 11.101522,
+        "avg_fps": 63.68,
+        "resolution": "900x2000",
+        "total_decoded_frames": 707,
+        "ffprobe_json": "full_rate_audit/ffprobe_youtube.json",
+        "contact_sheets": [
+          "full_rate_audit/youtube_contact_sheet_01.png",
+          "full_rate_audit/youtube_contact_sheet_02.png",
+          "full_rate_audit/youtube_contact_sheet_03.png",
+          "full_rate_audit/youtube_contact_sheet_04.png",
+          "full_rate_audit/youtube_contact_sheet_05.png",
+          "full_rate_audit/youtube_contact_sheet_06.png",
+          "full_rate_audit/youtube_contact_sheet_07.png",
+          "full_rate_audit/youtube_contact_sheet_08.png"
+        ],
+        "contact_sheet_count": 8,
+        "tile_layout": "10 columns x 10 rows (100 frames/sheet, 135x300 per frame tile, timestamp & frame-number labeled)"
       },
       "native_intercept_recording": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\physical_youtube_launch_intercept.mp4"
     },
@@ -154,12 +175,32 @@
         "frames_dir": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\frames_snapchat_intercept",
         "total_video_frames_decoded": 630,
         "sampled_5fps_frames": 55,
-        "observed_interception_seconds": "~1.1s (observed ~1.12s)",
+        "launch_to_blocker_latency": "~1.1s (observed ~1.12s; ±0.2s polling)",
+        "splash_visible_duration_in_recording": "~0.77s (frames 100–144 of 630 at 56.87 fps)",
         "splash_screen_visible": true,
-        "splash_screen_notes": "Target Snapchat yellow splash screen (ghost logo on yellow background) is visibly rendered for approx ~1.1s before BlockingActivity appears. The native app process is launched by the OS before the accessibility blocker can intervene.",
+        "splash_screen_notes": "Target Snapchat yellow splash screen (ghost logo on yellow background) is visibly rendered for ~0.77s in recording (approx ~1.1s from launch injection) before BlockingActivity appears. The native app process is initiated by the OS before the accessibility blocker can intervene.",
         "feed_content_exposed": false,
-        "feed_exposure_notes": "Full decode review of all 630 frames confirmed zero camera viewports, capture buttons, stories, chats, or discovery feeds appeared before the blocker.",
+        "feed_exposure_notes": "Full decode review of all 630 frames across contact sheets snapchat_contact_sheet_01.png to 07.png confirmed zero camera viewports, capture buttons, stories, chats, or discovery feeds appeared before the blocker.",
         "strict_zero_visible_launch_status": "UNRESOLVED / NOT MET (Visible splash screen violates the strict zero-visible-launch product goal)."
+      },
+      "full_rate_audit": {
+        "sha256": "4238FC7071589BB750DE6E562781B2C37C19CDB0820D5B670BF81589DAB6D6EB",
+        "duration_seconds": 11.077178,
+        "avg_fps": 56.87,
+        "resolution": "900x2000",
+        "total_decoded_frames": 630,
+        "ffprobe_json": "full_rate_audit/ffprobe_snapchat.json",
+        "contact_sheets": [
+          "full_rate_audit/snapchat_contact_sheet_01.png",
+          "full_rate_audit/snapchat_contact_sheet_02.png",
+          "full_rate_audit/snapchat_contact_sheet_03.png",
+          "full_rate_audit/snapchat_contact_sheet_04.png",
+          "full_rate_audit/snapchat_contact_sheet_05.png",
+          "full_rate_audit/snapchat_contact_sheet_06.png",
+          "full_rate_audit/snapchat_contact_sheet_07.png"
+        ],
+        "contact_sheet_count": 7,
+        "tile_layout": "10 columns x 10 rows (100 frames/sheet, 135x300 per frame tile, timestamp & frame-number labeled)"
       },
       "native_intercept_recording": "D:\\Documents\\GitHub\\whatever\\brainrot\\verification_evidence\\recordings\\physical_snapchat_launch_intercept.mp4"
     }
